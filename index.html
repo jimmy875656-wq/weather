@@ -1,1 +1,848 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070d18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="通勤氣象共識" />
+  <title>三峽・板橋 通勤氣象共識小幫手</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d18'/%3E%3Cpath d='M46 34a10 10 0 0 0-9.6-10A13 13 0 0 0 12 29a9 9 0 0 0 2 17.8h30a8 8 0 0 0 2-12.8z' fill='%2338bdf8' fill-opacity='.25' stroke='%2338bdf8' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M22 50l-2 6m12-6l-2 6m12-6l-2 6' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%89%E5%B3%BD%E3%83%BB%E6%9D%BF%E6%A9%8B%20%E9%80%9A%E5%8B%A4%E6%B0%A3%E8%B1%A1%E5%85%B1%E8%AD%98%22%2C%22short_name%22%3A%22%E9%80%9A%E5%8B%A4%E6%B0%A3%E8%B1%A1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070d18%22%2C%22theme_color%22%3A%22%23070d18%22%7D" />
+  <style>
+    /* ==========================================================================
+       1. 設計系統與全域重置 (深海藍科技深色主題、零外部 CDN)
+       ========================================================================== */
+    :root {
+      --bg-base: #070d18;
+      --bg-grad-1: rgba(56, 189, 248, 0.13);
+      --bg-grad-2: rgba(34, 211, 238, 0.09);
+      --card-bg: rgba(15, 23, 42, 0.86);
+      --card-inner: rgba(7, 13, 24, 0.7);
+      --border-card: rgba(148, 163, 184, 0.16);
+      --border-soft: rgba(148, 163, 184, 0.1);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --cyan: #38bdf8;
+      --cyan-bright: #22d3ee;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --green: #34d399;
+      --rose: #fb7185;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 11px;
+      --radius-full: 9999px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 6%, var(--bg-grad-1), transparent 42%),
+        radial-gradient(circle at 88% 20%, var(--bg-grad-2), transparent 46%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    input {
+      font: inherit;
+      color: inherit;
+    }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ==========================================================================
+       2. 主容器與卡片基礎樣式
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 10px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 13px 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       3. 頂部兩列式導覽列
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pills-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 7px;
+      overflow-x: auto;
+      width: 100%;
+      padding: 1px 0;
+    }
+
+    .city-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: rgba(24, 34, 54, 0.92);
+      border: 1px solid var(--border-card);
+      color: #cbd5e1;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .city-pill:active {
+      transform: scale(0.96);
+    }
+
+    .city-pill.active {
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #062236;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
+
+    .pill-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      margin-left: 2px;
+      background: rgba(15, 23, 42, 0.28);
+      color: inherit;
+      opacity: 0.85;
+    }
+
+    .pill-del:hover {
+      opacity: 1;
+      background: rgba(251, 113, 133, 0.35);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .top-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-md);
+      background: rgba(24, 34, 54, 0.9);
+      border: 1px solid var(--border-card);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .action-btn.accent {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    .spin {
+      animation: spin360 0.85s linear infinite;
+    }
+
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       4. 三峽 vs 板橋 即時通勤對比條
+       ========================================================================== */
+    .commute-card {
+      padding: 9px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .commute-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .commute-side {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .commute-temp {
+      color: var(--cyan);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .commute-state {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .commute-state.wet {
+      color: #7dd3fc;
+    }
+
+    .commute-vs {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .commute-diff-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       5. 主即時共識卡片
+       ========================================================================== */
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-loc-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .hero-loc-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .consensus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-high {
+      background: rgba(52, 211, 153, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+
+    .badge-mid {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.34);
+    }
+
+    .badge-low {
+      background: rgba(251, 113, 133, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.36);
+    }
+
+    .hero-time {
+      font-size: 11px;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .hero-icon {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .hero-temp {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-desc-line {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .hero-sub-line {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .verdict-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-card);
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 11px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .verdict-rain {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.38);
+      color: #e0f2fe;
+    }
+
+    .verdict-warn {
+      background: rgba(251, 191, 36, 0.13);
+      border-color: rgba(251, 191, 36, 0.36);
+      color: #fef3c7;
+    }
+
+    .verdict-clear {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.34);
+      color: #d1fae5;
+    }
+
+    /* 5 家模型平衡網格：6 欄 Grid (上 3 張各 span 2，下 2 張各 span 3) */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .model-card {
+      grid-column: span 2;
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .model-card:nth-child(4),
+    .model-card:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    @media (min-width: 450px) {
+      .models-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .model-card,
+      .model-card:nth-child(4),
+      .model-card:nth-child(5) {
+        grid-column: span 1;
+      }
+    }
+
+    .model-card.wet {
+      background: rgba(56, 189, 248, 0.11);
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .model-card.offline {
+      opacity: 0.5;
+    }
+
+    .mc-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .mc-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mc-temp {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mc-rain {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .model-card.wet .mc-rain {
+      color: var(--cyan);
+    }
+
+    /* 實況回饋與分區自動學習區 */
+    .truth-box {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .truth-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .truth-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .learning-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 11px;
+      font-weight: 700;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .truth-btns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .truth-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: var(--radius-md);
+      background: rgba(24, 34, 54, 0.78);
+      border: 1px solid var(--border-card);
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .truth-btn:active {
+      transform: scale(0.96);
+    }
+
+    .truth-btn.selected {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan-bright);
+      color: #f0f9ff;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.3), inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+    }
+
+    .truth-check {
+      display: none;
+      color: var(--cyan-bright);
+      font-size: 11px;
+      font-weight: 800;
+      margin-left: 1px;
+    }
+
+    .truth-btn.selected .truth-check {
+      display: inline-flex;
+    }
+
+    .cooldown-note {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cooldown-note.show {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       6. 未來 24 小時逐時共識 (68px 卡片 + 8px 間距 + 右側漸層滑動提示)
+       ========================================================================== */
+    .hourly-wrap {
+      position: relative;
+    }
+
+    .hourly-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 4px;
+      width: 28px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0), rgba(15, 23, 42, 0.94));
+      pointer-events: none;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .hourly-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-right: 22px;
+      padding-bottom: 4px;
+    }
+
+    .hour-item {
+      flex: 0 0 68px;
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 9px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hour-item.wet {
+      border-color: rgba(56, 189, 248, 0.34);
+      background: rgba(56, 189, 248, 0.09);
+    }
+
+    .h-time {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .h-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .h-temp {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .h-prob {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .h-prob.dry {
+      color: var(--text-muted);
+    }
+
+    .h-bar-bg {
+      width: 44px;
+      height: 4px;
+      border-radius: var(--radius-full);
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .h-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, #38bdf8, #0284c7);
+    }
+
+    /* ==========================================================================
+       7. 未來 7 天多模型共識預報
+       ========================================================================== */
+    .week-summary {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 13, 24, 0.72);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 9px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .daily-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-wrapper {
+      border-radius: var(--radius-md);
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .day-row {
+      width: 100%;
+      padding: 10px 9px;
+      display: grid;
+      grid-template-columns: 42px 24px 46px minmax(104px, 1fr) 26px 14px;
+      align-items: center;
+      gap: 5px;
+      text-align: left;
+    }
+
+    .day-label-main {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .day-label-date {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-rain-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .day-prob {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-prob.dry {
+      color: var(--text-sub);
+    }
+
+    .day-ratio {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .temp-range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .t-min {
+      font-size: 11px;
+      color: var(--text-sub);
+      width: 22px;
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t-max {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+      width: 24px;
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-dot-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+    }
+
+    .t-bar-track {
+      flex: 1;
+      min-width: 72px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: rgba(148, 163, 184, 0.16);
+      position: relative;
+      overflow: hidd

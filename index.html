@@ -66,6 +66,11 @@
       cursor: pointer;
     }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .hidden { display: none !important; }
 
     /* =========================================================
@@ -154,21 +159,22 @@
     .top-actions-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       height: 34px;
-      padding: 0 12px;
+      padding: 0 10px;
       border-radius: var(--radius-md);
       background: rgba(24, 36, 59, 0.88);
       border: 1px solid var(--border-card);
       color: #e2e8f0;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       transition: transform 0.12s ease, border-color 0.15s ease;
@@ -177,6 +183,11 @@
     .icon-btn.refresh-btn {
       border-color: rgba(56, 189, 248, 0.35);
       color: #bae6fd;
+    }
+    .icon-btn.cwa-active {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
     }
     .spin {
       animation: spin360 0.85s linear infinite;
@@ -488,6 +499,228 @@
     }
 
     /* =========================================================
+       5.5 近程防線：方圓 5 km 氣象署 10 分鐘實測站 + 即時雷達
+    ========================================================= */
+    .cwa-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cwa-verdict {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-lg);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.62);
+      color: #e2e8f0;
+    }
+    .cwa-verdict.dry {
+      border-color: rgba(52, 211, 153, 0.34);
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+    }
+    .cwa-verdict.recent {
+      border-color: rgba(251, 191, 36, 0.38);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+    }
+    .cwa-verdict.wet {
+      border-color: rgba(56, 189, 248, 0.48);
+      background: rgba(14, 165, 233, 0.16);
+      color: #bae6fd;
+    }
+    .cwa-verdict-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .cwa-obs-time {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cwa-crosscheck {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      color: #fde68a;
+      line-height: 1.4;
+    }
+    .cwa-crosscheck.danger {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(251, 113, 133, 0.42);
+      color: #fecdd3;
+    }
+
+    .cwa-station-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .cwa-st-tile {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+    .cwa-st-tile.wet {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(14, 165, 233, 0.15);
+    }
+    .cwa-st-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .cwa-st-dist {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .cwa-st-10m {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cwa-st-10m.wet { color: var(--cyan-bright); }
+    .cwa-st-10m.recent { color: var(--amber); }
+    .cwa-st-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cwa-wx-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+    }
+    .cwa-wx-meta strong {
+      color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .cwa-setup-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.38);
+    }
+    .cwa-setup-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .cwa-setup-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+    .cwa-setup-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .cwa-setup-btn {
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #06283d;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .radar-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+    }
+    .radar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(24, 38, 66, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .radar-toggle-btn:active { transform: scale(0.98); }
+    .radar-ext-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-card);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .radar-frame-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #081224;
+      position: relative;
+    }
+    .radar-frame {
+      width: 100%;
+      height: 290px;
+      border: 0;
+      display: block;
+    }
+    .radar-caption {
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      background: rgba(7, 13, 24, 0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* =========================================================
        6. 未來 24 小時（含第 5 張露邊滑動提示）
     ========================================================= */
     .section-head {
@@ -792,6 +1025,7 @@
     }
     .diag-dot.ok { background: var(--green); }
     .diag-dot.fail { background: var(--rose); }
+    .diag-dot.idle { background: var(--text-muted); }
 
     .widget-toggle-btn {
       width: 100%;
@@ -810,7 +1044,7 @@
     .widget-toggle-btn:active { transform: scale(0.98); }
 
     /* =========================================================
-       9. 4×4 正方形高清晰緊湊小工具模式
+       9. 4×4 正方形高清晰緊湊小工具模式（零高度增加融入測站實測）
     ========================================================= */
     body.is-widget {
       background-attachment: scroll;
@@ -927,14 +1161,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .w-sub strong {
-      color: var(--cyan);
-      font-weight: 800;
-    }
-    .w-sub strong.dry {
-      color: var(--text-secondary);
-      font-weight: 700;
-    }
+    .w-sub strong { color: var(--cyan); font-weight: 800; }
+    .w-sub strong.dry { color: var(--text-secondary); font-weight: 700; }
+    .w-sub .st-ok { color: var(--green); font-weight: 800; }
+    .w-sub .st-recent { color: var(--amber); font-weight: 800; }
+    .w-sub .st-wet { color: var(--cyan-bright); font-weight: 800; }
 
     .w-other-box {
       background: rgba(20, 34, 60, 0.78);
@@ -990,14 +1221,15 @@
       white-space: nowrap;
     }
     .w-other-pop {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--cyan);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .w-other-pop.dry {
-      color: var(--text-muted);
-    }
+    .w-other-pop.dry { color: var(--text-muted); }
+    .w-other-pop.ok { color: var(--green); }
 
     .w-umbrella {
       display: flex;
@@ -1157,7 +1389,7 @@
     }
 
     /* =========================================================
-       10. 彈窗（新增地點 / 命中率與重置）與提示 Toast
+       10. 彈窗（新增地點 / 命中率與重置 / 氣象署授權碼設定）
     ========================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1224,6 +1456,17 @@
       font-size: 13px;
       white-space: nowrap;
     }
+    .secondary-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(14, 165, 233, 0.14);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
     .search-results {
       display: flex;
       flex-direction: column;
@@ -1272,6 +1515,19 @@
       font-size: 12px;
       color: var(--text-secondary);
       line-height: 1.5;
+    }
+    .cwa-steps {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(7, 13, 24, 0.6);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      line-height: 1.55;
+    }
+    .cwa-steps a {
+      color: #38bdf8;
+      text-decoration: underline;
     }
     .danger-btn {
       width: 100%;
@@ -1323,6 +1579,9 @@
           </button>
           <button class="icon-btn" id="btnAddCity" type="button">
             <span id="icoPlus"></span>地點
+          </button>
+          <button class="icon-btn" id="btnCwaConfig" type="button">
+            <span id="icoRadarBtn"></span>氣象署
           </button>
         </div>
         <button class="icon-btn refresh-btn" id="btnRefresh" type="button">
@@ -1394,6 +1653,51 @@
       </div>
     </section>
 
+    <!-- 近程防線：方圓 5 km 氣象署 10 分鐘實測站 + 即時雷達 -->
+    <section class="card cwa-card" id="cwaCard">
+      <div class="section-head" style="margin-bottom:0">
+        <h2 class="section-title"><span id="icoRadar"></span>方圓 5 km 實測與雷達</h2>
+        <button class="learn-pill" id="btnCwaInline" type="button">設定授權碼 ▸</button>
+      </div>
+
+      <!-- 未設定授權碼時的引導框 -->
+      <div class="cwa-setup-box" id="cwaSetupBox">
+        <div class="cwa-setup-text">
+          <span class="cwa-setup-title">尚未串接氣象署 10 分鐘實測站</span>
+          <span class="cwa-setup-desc">貼入免費授權碼，即顯示方圓 5 km 實體雨量與溫濕度，直接抓出模型誤報。</span>
+        </div>
+        <button class="cwa-setup-btn" id="btnOpenCwaFromBox" type="button">貼上授權碼</button>
+      </div>
+
+      <!-- 已設定授權碼時的實測結果區 -->
+      <div class="hidden" id="cwaLiveBox" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="cwa-verdict" id="cwaVerdict">
+          <span class="cwa-verdict-left" id="cwaVerdictText">正在連線氣象署測站...</span>
+          <span class="cwa-obs-time" id="cwaObsTime"></span>
+        </div>
+        <div class="cwa-crosscheck hidden" id="cwaCrossCheck"></div>
+        <div class="cwa-station-grid" id="cwaStationGrid"></div>
+        <div class="cwa-wx-meta hidden" id="cwaWxMeta"></div>
+      </div>
+
+      <!-- 即時動態雷達（免授權碼即可看，點擊展開不拖慢首屏） -->
+      <div class="radar-actions">
+        <button class="radar-toggle-btn" id="btnToggleRadar" type="button">
+          <span id="icoRadarToggle"></span><span id="radarToggleText">展開方圓即時動態雷達</span>
+        </button>
+        <a class="radar-ext-link" href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer">
+          官方雷達 ↗
+        </a>
+      </div>
+      <div class="radar-frame-wrap hidden" id="radarFrameWrap">
+        <iframe class="radar-frame" id="radarFrame" loading="lazy" title="即時雷達回波"></iframe>
+        <div class="radar-caption">
+          <span id="radarCaptionLoc">鎖定中心：三峽</span>
+          <span>點播放可看雨帶移動方向</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 未來 24 小時共識 -->
     <section class="card">
       <div class="section-head">
@@ -1444,7 +1748,7 @@
         </div>
       </div>
 
-      <!-- Row 2: 左右並排雙城主區 -->
+      <!-- Row 2: 左右並排雙城主區（有授權碼時自動融入實測 mm，零高度增加） -->
       <div class="w-split-hero">
         <div class="w-hero-main">
           <div class="w-hero-top">
@@ -1494,6 +1798,27 @@
       <button class="wp-exit" id="btnExitWidget" type="button">↩ 回到完整版</button>
     </div>
   </section>
+
+  <!-- ==================== 氣象署授權碼設定彈窗 ==================== -->
+  <div class="modal-backdrop hidden" id="cwaModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">中央氣象署 10 分鐘實測站</h3>
+        <button class="modal-close" id="closeCwaModal" type="button">✕</button>
+      </div>
+      <div class="cwa-steps">
+        1. 前往 <a href="https://opendata.cwa.gov.tw/userLogin" target="_blank" rel="noopener noreferrer">氣象署開放資料平台</a> 免費註冊登入。<br/>
+        2. 點選「取得授權碼」，複製以 <b>CWA-</b> 開頭的字串。<br/>
+        3. 貼入下方儲存（僅存在你手機本機，不會上傳 GitHub）。
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="cwaKeyInput" type="text" placeholder="貼上 CWA-XXXXXXXX-XXXX-..." autocomplete="off" />
+        <button class="primary-btn" id="btnSaveCwaKey" type="button">儲存</button>
+      </div>
+      <button class="secondary-btn hidden" id="btnCopyWidgetCwaUrl" type="button">複製含測站實測的 4×4 小工具網址</button>
+      <button class="danger-btn hidden" id="btnClearCwaKey" type="button">移除本機授權碼</button>
+    </div>
+  </div>
 
   <!-- ==================== 新增地點彈窗 ==================== -->
   <div class="modal-backdrop hidden" id="addModal">
@@ -1557,6 +1882,7 @@
       const COOLDOWN_MS = 30 * 60 * 1000;
       const STORAGE_KEY_CITIES = 'commute_wx_cities_v3';
       const STORAGE_KEY_LEARN  = 'commute_wx_learn_v3';
+      const STORAGE_KEY_CWA    = 'commute_wx_cwa_key_v1';
 
       /* 沙盒安全儲存（localStorage 失敗時自動退回記憶體） */
       const memStore = {};
@@ -1574,10 +1900,30 @@
           window.localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {}
       }
+      function safeGetStr(key) {
+        try {
+          const v = window.localStorage.getItem(key);
+          if (v !== null) return v;
+        } catch (e) {}
+        return typeof memStore[key] === 'string' ? memStore[key] : '';
+      }
+      function safeSetStr(key, val) {
+        memStore[key] = val;
+        try {
+          if (val) window.localStorage.setItem(key, val);
+          else window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
 
-      /* 解析網址參數（支援 ?widget=1 與 ?city=banqiao / 板橋 / sanxia / 三峽） */
+      /* 解析網址參數（支援 ?widget=1, &city=banqiao, &cwa=CWA-XXXX） */
       const urlParams = new URLSearchParams(window.location.search);
       const isUrlWidget = urlParams.get('widget') === '1' || urlParams.get('widget') === 'true';
+      const urlCwaKey = (urlParams.get('cwa') || '').trim();
+      if (urlCwaKey) safeSetStr(STORAGE_KEY_CWA, urlCwaKey);
+
+      function getCwaKey() {
+        return urlCwaKey || safeGetStr(STORAGE_KEY_CWA).trim();
+      }
 
       function resolveInitialCity(citiesList) {
         const raw = (urlParams.get('city') || '').trim().toLowerCase();
@@ -1598,10 +1944,12 @@
       let activeCityId = resolveInitialCity(cities);
       let widgetMode = isUrlWidget;
       let weatherCache = {};
+      let cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, error: '' };
+      let radarOpen = false;
       let resetConfirmArmed = false;
 
       /* =========================================================
-         2. 精細統一風格內嵌 SVG 圖示庫（新增 trace 陰雲微霧圖示）
+         2. 精細統一風格內嵌 SVG 圖示庫
       ========================================================= */
       function svgWrap(size, body) {
         return '<svg class="svg-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
@@ -1663,6 +2011,7 @@
         refresh: svgWrap(14, '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2"/>'),
         umbrella: svgWrap(15, '<path d="M4 12a8 8 0 0 1 16 0H4Z" stroke="currentColor" stroke-width="2" fill="rgba(56,189,248,0.16)"/><path d="M12 12v6.5a2 2 0 0 1-4 0" stroke="currentColor" stroke-width="2"/>'),
         eye: svgWrap(14, '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="#38bdf8" stroke-width="2"/><circle cx="12" cy="12" r="2.5" stroke="#38bdf8" stroke-width="2"/>'),
+        radar: svgWrap(15, '<circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="1.9"/><circle cx="12" cy="12" r="5" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><path d="M12 12l5.8-5.8" stroke="#22d3ee" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="#22d3ee"/>'),
         clock: svgWrap(15, '<circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="2"/><path d="M12 7v5l3.2 2" stroke="#38bdf8" stroke-width="2"/>'),
         cal: svgWrap(15, '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#38bdf8" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="#38bdf8" stroke-width="2"/>'),
         widget: svgWrap(15, '<rect x="5" y="2.5" width="14" height="19" rx="2.5" stroke="#38bdf8" stroke-width="2"/><path d="M9 18h6" stroke="#38bdf8" stroke-width="2"/>'),
@@ -1673,16 +2022,19 @@
       /* 初始化靜態按鈕圖示 */
       document.getElementById('icoLocate').innerHTML = UI_ICONS.locate;
       document.getElementById('icoPlus').innerHTML = UI_ICONS.plus;
+      document.getElementById('icoRadarBtn').innerHTML = UI_ICONS.radar;
       document.getElementById('icoRefresh').innerHTML = UI_ICONS.refresh;
       document.getElementById('icoUmbrella').innerHTML = UI_ICONS.umbrella;
       document.getElementById('icoEye').innerHTML = UI_ICONS.eye;
+      document.getElementById('icoRadar').innerHTML = UI_ICONS.radar;
+      document.getElementById('icoRadarToggle').innerHTML = UI_ICONS.radar;
       document.getElementById('icoClock').innerHTML = UI_ICONS.clock;
       document.getElementById('icoCal').innerHTML = UI_ICONS.cal;
       document.getElementById('icoWidget').innerHTML = UI_ICONS.widget;
       document.getElementById('wIcoUmb').innerHTML = UI_ICONS.umbrella;
 
       /* =========================================================
-         3. 防過敏三段降雨判定（dry / trace 微量水氣 / rain 實質降雨）
+         3. 防過敏三段降雨判定（dry / trace / rain）
       ========================================================= */
       function isRainWmo(code) {
         if (code == null) return false;
@@ -1692,7 +2044,6 @@
         return code != null && code >= 95 && code <= 99;
       }
 
-      /* 單點（即時或逐時）三段狀態判定：>= 0.2 mm 才算有感雨，0.05~0.19 mm 歸類微量水氣 */
       function detectPointState(mm, code) {
         const p = typeof mm === 'number' && !isNaN(mm) ? mm : null;
         if (p !== null) {
@@ -1703,7 +2054,6 @@
         return isRainWmo(code) ? 'rain' : 'dry';
       }
 
-      /* 單日三段狀態判定：>= 1.0 mm 才算實質下雨日，0.2~0.99 mm 歸類零星微雨 */
       function detectDailyState(mmSum, code) {
         const p = typeof mmSum === 'number' && !isNaN(mmSum) ? mmSum : null;
         if (p !== null) {
@@ -1714,7 +2064,6 @@
         return isRainWmo(code) ? 'rain' : 'dry';
       }
 
-      /* 依實際雨量級距決定圖示（微量水氣改用灰霧雲，不再亮藍雨雲） */
       function getPointIconType(mm, code, state) {
         if (state === 'rain') {
           if (isStormWmo(code)) return 'storm';
@@ -1734,7 +2083,6 @@
         return '0.0 mm';
       }
 
-      /* 降雨機率計算：區分實質雨與微量水氣，徹底消除 <0.1 mm 卻顯示 60% 的過度警報 */
       function calcConsistentPop(rainCount, traceCount, total, weightedEffRatio, auxPop) {
         if (total <= 0) return Math.round(auxPop || 0);
         const aux = typeof auxPop === 'number' && !isNaN(auxPop) ? auxPop : null;
@@ -1872,7 +2220,189 @@
       }
 
       /* =========================================================
-         5. Open-Meteo 5 模型獨立平行抓取 + 備援機制
+         5. 中央氣象署 Opendata（O-A0002-001 雨量站 + O-A0001-001 氣象站）
+      ========================================================= */
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const toRad = d => d * Math.PI / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function extractWgs84(station) {
+        const coords = station && station.GeoInfo && station.GeoInfo.Coordinates;
+        if (Array.isArray(coords)) {
+          const wgs = coords.find(c => String(c.CoordinateName || '').toUpperCase().indexOf('WGS84') >= 0) || coords[0];
+          if (wgs) {
+            const lat = parseFloat(wgs.StationLatitude);
+            const lon = parseFloat(wgs.StationLongitude);
+            if (!isNaN(lat) && !isNaN(lon) && lat > 20 && lat < 27 && lon > 117 && lon < 124) {
+              return { lat: lat, lon: lon };
+            }
+          }
+        }
+        return null;
+      }
+
+      /* CWA 雨量特殊值清理：-998 代表無雨(0.0)，-999/-99 代表儀器異常(null) */
+      function parseCwaRain(val) {
+        const n = parseFloat(val);
+        if (isNaN(n)) return null;
+        if (n === -998 || (n <= -997.5 && n >= -998.5)) return 0;
+        if (n < 0) return null;
+        return n;
+      }
+
+      function parseCwaStations(rainJson, wxJson) {
+        const rainList = [];
+        const rawRain = (rainJson && rainJson.records && rainJson.records.Station) || [];
+        rawRain.forEach(st => {
+          const pos = extractWgs84(st);
+          if (!pos) return;
+          const re = st.RainfallElement || {};
+          const p10 = parseCwaRain(re.Past10Min && re.Past10Min.Precipitation);
+          const p1h = parseCwaRain(re.Past1hr && re.Past1hr.Precipitation);
+          const pNow = parseCwaRain(re.Now && re.Now.Precipitation);
+          if (p10 === null && p1h === null) return;
+          rainList.push({
+            id: st.StationId || '',
+            name: st.StationName || '測站',
+            town: (st.GeoInfo && st.GeoInfo.TownName) || '',
+            obsTime: (st.ObsTime && st.ObsTime.DateTime) || '',
+            lat: pos.lat,
+            lon: pos.lon,
+            p10: p10 !== null ? p10 : 0,
+            p1h: p1h !== null ? p1h : 0,
+            pNow: pNow !== null ? pNow : 0
+          });
+        });
+
+        const wxList = [];
+        const rawWx = (wxJson && wxJson.records && wxJson.records.Station) || [];
+        rawWx.forEach(st => {
+          const pos = extractWgs84(st);
+          if (!pos) return;
+          const we = st.WeatherElement || {};
+          const temp = parseFloat(we.AirTemperature);
+          const hum = parseFloat(we.RelativeHumidity);
+          const wxTxt = typeof we.Weather === 'string' && we.Weather !== '-99' ? we.Weather.trim() : '';
+          if (isNaN(temp) || temp < -50 || temp > 60) return;
+          wxList.push({
+            id: st.StationId || '',
+            name: st.StationName || '氣象站',
+            obsTime: (st.ObsTime && st.ObsTime.DateTime) || '',
+            lat: pos.lat,
+            lon: pos.lon,
+            temp: temp,
+            hum: (!isNaN(hum) && hum >= 0 && hum <= 100) ? Math.round(hum) : null,
+            weather: wxTxt
+          });
+        });
+
+        return { rainList: rainList, wxList: wxList };
+      }
+
+      async function fetchCwaData(force) {
+        const key = getCwaKey();
+        if (!key) {
+          cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, error: '' };
+          return cwaCache;
+        }
+        if (!force && cwaCache.ok && (Date.now() - cwaCache.fetchedAt) < CACHE_TTL_MS) {
+          return cwaCache;
+        }
+
+        const enc = encodeURIComponent(key);
+        const rainUrl = 'https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0002-001?Authorization=' + enc + '&format=JSON';
+        const wxUrl   = 'https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0001-001?Authorization=' + enc + '&format=JSON';
+
+        try {
+          const [rainJson, wxJson] = await Promise.all([
+            fetchWithTimeout(rainUrl, 12000),
+            fetchWithTimeout(wxUrl, 12000).catch(() => null)
+          ]);
+          if (!rainJson || String(rainJson.success).toLowerCase() !== 'true') {
+            throw new Error('AUTH_OR_FORMAT');
+          }
+          const parsed = parseCwaStations(rainJson, wxJson);
+          if (parsed.rainList.length === 0) throw new Error('NO_STATION');
+
+          cwaCache = {
+            fetchedAt: Date.now(),
+            rainStations: parsed.rainList,
+            wxStations: parsed.wxList,
+            ok: true,
+            error: ''
+          };
+          return cwaCache;
+        } catch (err) {
+          cwaCache = {
+            fetchedAt: Date.now(),
+            rainStations: [],
+            wxStations: [],
+            ok: false,
+            error: err && err.message === 'AUTH_OR_FORMAT' ? '授權碼無效或已過期，請檢查 CWA- 字串' : '氣象署連線逾時，請稍後再更新'
+          };
+          return cwaCache;
+        }
+      }
+
+      function getNearestCwaSummary(city) {
+        if (!cwaCache.ok || !city) return null;
+        const rankedRain = cwaCache.rainStations
+          .map(st => ({ st: st, dist: haversineKm(city.lat, city.lon, st.lat, st.lon) }))
+          .sort((a, b) => a.dist - b.dist);
+
+        const within8 = rankedRain.filter(x => x.dist <= 8).slice(0, 3);
+        const pickedRain = within8.length > 0 ? within8 : rankedRain.slice(0, 3);
+        if (pickedRain.length === 0) return null;
+
+        let max10 = 0, max1h = 0;
+        pickedRain.forEach(item => {
+          if (item.st.p10 > max10) max10 = item.st.p10;
+          if (item.st.p1h > max1h) max1h = item.st.p1h;
+        });
+
+        let status = 'dry';
+        let label = '方圓 5 km 實測無雨';
+        let shortBadge = '實測 0.0mm';
+        if (max10 >= 0.5) {
+          status = 'wet';
+          label = '周邊測站正在下雨（10分 ' + max10.toFixed(1) + ' mm）';
+          shortBadge = '實測有雨 ' + max10.toFixed(1) + 'mm';
+        } else if (max10 > 0 || max1h >= 0.5) {
+          status = 'recent';
+          label = '附近剛飄過雨（1小時 ' + max1h.toFixed(1) + ' mm）';
+          shortBadge = '剛飄雨 ' + max1h.toFixed(1) + 'mm';
+        }
+
+        let nearestWx = null;
+        if (cwaCache.wxStations.length > 0) {
+          const bestWx = cwaCache.wxStations
+            .map(st => ({ st: st, dist: haversineKm(city.lat, city.lon, st.lat, st.lon) }))
+            .sort((a, b) => a.dist - b.dist)[0];
+          if (bestWx && bestWx.dist <= 12) nearestWx = bestWx;
+        }
+
+        const obsStr = pickedRain[0].st.obsTime ? pickedRain[0].st.obsTime.slice(11, 16) : '';
+        return {
+          status: status,
+          label: label,
+          shortBadge: shortBadge,
+          max10: max10,
+          max1h: max1h,
+          obsTime: obsStr,
+          stations: pickedRain,
+          nearestWx: nearestWx
+        };
+      }
+
+      /* =========================================================
+         6. Open-Meteo 5 模型獨立平行抓取 + 備援機制
       ========================================================= */
       async function fetchWithTimeout(url, ms) {
         const ctrl = new AbortController();
@@ -1987,7 +2517,7 @@
       }
 
       /* =========================================================
-         6. 多模型加權共識計算核心（細分無雨 / 微量水氣 / 實質降雨）
+         7. 多模型加權共識計算核心
       ========================================================= */
       function computeConsensus(bundle) {
         const cityId = bundle.city.id;
@@ -2314,7 +2844,7 @@
       }
 
       /* =========================================================
-         7. 介面渲染（完整版 + 4×4 高清晰小工具模式）
+         8. 介面渲染（完整版 + 氣象署實測 + 雷達 + 4×4 小工具）
       ========================================================= */
       function formatTwTime(ts) {
         const d = new Date(ts);
@@ -2378,7 +2908,7 @@
       }
 
       function buildHourlySubText(hourly) {
-        if (!hourly || hourly.length === 0) return '載入中...';
+        if (!hourly || hourly.length === 0) return { text: '載入中...', alert: false };
         const rainHrs = hourly.filter(h => h.isRain).length;
         const traceHrs = hourly.filter(h => h.isTrace).length;
         if (rainHrs === 0) {
@@ -2412,6 +2942,107 @@
         return { text: '約 ' + rainHrs + ' 小時有感降雨', alert: true };
       }
 
+      function renderCwaSection(city, cons) {
+        const hasKey = !!getCwaKey();
+        const topBtn = document.getElementById('btnCwaConfig');
+        const inlineBtn = document.getElementById('btnCwaInline');
+        const setupBox = document.getElementById('cwaSetupBox');
+        const liveBox = document.getElementById('cwaLiveBox');
+
+        topBtn.classList.toggle('cwa-active', hasKey && cwaCache.ok);
+        inlineBtn.textContent = hasKey ? (cwaCache.ok ? '已連線 ⚙' : '檢查授權碼 ⚙') : '設定授權碼 ▸';
+
+        if (!hasKey) {
+          setupBox.classList.remove('hidden');
+          liveBox.classList.add('hidden');
+        } else {
+          setupBox.classList.add('hidden');
+          liveBox.classList.remove('hidden');
+
+          const verdictEl = document.getElementById('cwaVerdict');
+          const verdictTxt = document.getElementById('cwaVerdictText');
+          const obsTimeEl = document.getElementById('cwaObsTime');
+          const crossEl = document.getElementById('cwaCrossCheck');
+          const gridEl = document.getElementById('cwaStationGrid');
+          const wxMetaEl = document.getElementById('cwaWxMeta');
+
+          if (!cwaCache.ok) {
+            verdictEl.className = 'cwa-verdict';
+            verdictTxt.textContent = cwaCache.error || '正在連線氣象署測站...';
+            obsTimeEl.textContent = '';
+            crossEl.classList.add('hidden');
+            gridEl.innerHTML = '';
+            wxMetaEl.classList.add('hidden');
+          } else {
+            const sum = getNearestCwaSummary(city);
+            if (sum) {
+              verdictEl.className = 'cwa-verdict ' + sum.status;
+              const dotCol = sum.status === 'wet' ? '#22d3ee' : (sum.status === 'recent' ? '#fbbf24' : '#34d399');
+              verdictTxt.innerHTML = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + dotCol + ';flex-shrink:0"></span><span>' + sum.label + '</span>';
+              obsTimeEl.textContent = sum.obsTime ? (sum.obsTime + ' 實測') : '';
+
+              /* 交叉比對：模型 vs 實體測站 */
+              if (cons && cons.rainCount >= 3 && sum.status === 'dry') {
+                crossEl.className = 'cwa-crosscheck';
+                crossEl.textContent = '比對提示：國際模型看雨，但周邊 5 km 測站過去 1 小時實測皆為 0.0 mm（可能尚未移入或模型偏敏感）。';
+              } else if (cons && cons.rainCount === 0 && sum.status === 'wet') {
+                crossEl.className = 'cwa-crosscheck danger';
+                crossEl.textContent = '即時警報：國際模型未報雨，但周邊測站 10 分鐘內已測到降雨，出門請直接帶傘！';
+              } else {
+                crossEl.className = 'cwa-crosscheck hidden';
+              }
+
+              gridEl.innerHTML = sum.stations.map(item => {
+                const s = item.st;
+                const isWet = s.p10 >= 0.5;
+                const isRec = !isWet && (s.p10 > 0 || s.p1h >= 0.5);
+                const valCls = isWet ? ' wet' : (isRec ? ' recent' : '');
+                return '<div class="cwa-st-tile' + (isWet ? ' wet' : '') + '">' +
+                  '<div class="cwa-st-name">' + escapeHtml(s.name) + '</div>' +
+                  '<div class="cwa-st-dist">' + item.dist.toFixed(1) + ' km</div>' +
+                  '<div class="cwa-st-10m' + valCls + '">' + s.p10.toFixed(1) + ' mm</div>' +
+                  '<div class="cwa-st-sub">10分 · 1h ' + s.p1h.toFixed(1) + '</div>' +
+                '</div>';
+              }).join('');
+
+              if (sum.nearestWx) {
+                const w = sum.nearestWx.st;
+                const humTxt = w.hum !== null ? (' · 濕度 <strong>' + w.hum + '%</strong>') : '';
+                const condTxt = w.weather ? (' · ' + escapeHtml(w.weather)) : '';
+                wxMetaEl.innerHTML =
+                  '<span>最近氣象站：<strong>' + escapeHtml(w.name) + '</strong>（' + sum.nearestWx.dist.toFixed(1) + ' km）</span>' +
+                  '<span>實測 <strong>' + w.temp.toFixed(1) + '°</strong>' + humTxt + condTxt + '</span>';
+                wxMetaEl.classList.remove('hidden');
+              } else {
+                wxMetaEl.classList.add('hidden');
+              }
+            }
+          }
+        }
+
+        /* 若雷達已展開，同步中心座標至當前城市 */
+        if (radarOpen && city) {
+          updateRadarFrame(city);
+        }
+      }
+
+      function updateRadarFrame(city) {
+        const frame = document.getElementById('radarFrame');
+        const targetUrl = 'https://embed.windy.com/embed2.html' +
+          '?lat=' + city.lat.toFixed(4) +
+          '&lon=' + city.lon.toFixed(4) +
+          '&detailLat=' + city.lat.toFixed(4) +
+          '&detailLon=' + city.lon.toFixed(4) +
+          '&width=440&height=290&zoom=11&level=surface&overlay=radar&product=radar' +
+          '&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=' +
+          '&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
+        if (frame.getAttribute('data-city') !== city.id) {
+          frame.setAttribute('data-city', city.id);
+          frame.src = targetUrl;
+        }
+        document.getElementById('radarCaptionLoc').textContent = '鎖定中心：' + city.name;
+      }
+
       function renderActiveCity() {
         const city = cities.find(c => c.id === activeCityId) || cities[0];
         const bundle = weatherCache[city.id];
@@ -2435,7 +3066,7 @@
         umbEl.className = 'umbrella-banner ' + (cons.umbrellaType === 'rain' ? '' : cons.umbrellaType);
         document.getElementById('umbrellaText').textContent = cons.umbrellaText;
 
-        /* 5 模型 3+2 平衡網格（微量水氣改低調標示，不誤亮深藍雨框） */
+        /* 5 模型 3+2 平衡網格 */
         const gridEl = document.getElementById('modelsGrid');
         const list = bundle.models;
         gridEl.innerHTML = list.map((m, idx) => {
@@ -2468,7 +3099,10 @@
           btn.innerHTML = item.icon + '<span>' + item.label + '</span>' + (isSel ? '<span class="fb-check">✓</span>' : '');
         });
 
-        /* 未來 24 小時（明確顯示轉雨／趨緩時間點） */
+        /* 方圓 5 km 實測與雷達區 */
+        renderCwaSection(city, cons);
+
+        /* 未來 24 小時 */
         const hrInfo = buildHourlySubText(cons.hourly);
         const hrSubEl = document.getElementById('hourlySub');
         hrSubEl.textContent = hrInfo.text;
@@ -2529,18 +3163,22 @@
           '</div>';
         }).join('');
 
-        /* 底部連線診斷 */
+        /* 底部連線診斷（含氣象署狀態） */
         const okCount = bundle.allResults.filter(r => r.ok).length;
-        document.getElementById('diagTitle').textContent = '已連線 ' + okCount + '/' + MODELS.length + ' 模型（有感降雨門檻 ≥0.2 mm/h）';
-        document.getElementById('diagChips').innerHTML = bundle.allResults.map(r => {
-          return '<span class="diag-chip"><span class="diag-dot ' + (r.ok ? 'ok' : 'fail') + '"></span>' + r.name + '</span>';
-        }).join('');
+        document.getElementById('diagTitle').textContent = '已連線 ' + okCount + '/' + MODELS.length + ' 國際模型（有感門檻 ≥0.2 mm/h）';
+        const cwaDotCls = getCwaKey() ? (cwaCache.ok ? 'ok' : 'fail') : 'idle';
+        const cwaChipTxt = getCwaKey() ? (cwaCache.ok ? '氣象署測站' : '氣象署異常') : '氣象署未設';
+        document.getElementById('diagChips').innerHTML =
+          bundle.allResults.map(r => '<span class="diag-chip"><span class="diag-dot ' + (r.ok ? 'ok' : 'fail') + '"></span>' + r.name + '</span>').join('') +
+          '<span class="diag-chip"><span class="diag-dot ' + cwaDotCls + '"></span>' + cwaChipTxt + '</span>';
 
         /* 同步更新 4×4 高清晰小工具模式 */
         renderWidgetView(city, bundle, cons);
       }
 
       function renderWidgetView(city, bundle, cons) {
+        const cwaSum = getNearestCwaSummary(city);
+
         /* Row 1: 城市＋共識＋時間 */
         document.getElementById('wCity').textContent = city.name;
         const wBadge = document.getElementById('wBadge');
@@ -2548,42 +3186,58 @@
         document.getElementById('wBadgeText').textContent = cons.badge.text;
         document.getElementById('wTime').textContent = formatShort24(bundle.fetchedAt);
 
-        /* Row 2 左：主城大字 */
+        /* Row 2 左：主城大字（有氣象署實測時直接融入副行，零高度增加） */
         document.getElementById('wIcon').innerHTML = getWeatherIcon(cons.mainIcon, 36);
         document.getElementById('wTemp').textContent = cons.temp + '°';
         document.getElementById('wCond').textContent = cons.condText;
         document.getElementById('wHl').textContent = cons.low + '°/' + cons.high + '°';
-        document.getElementById('wSub').innerHTML =
-          '體感 ' + cons.feelsLike + '° · 降雨 <strong class="' + (cons.pop < 40 ? 'dry' : '') + '">' + cons.pop + '%</strong>';
+        if (cwaSum) {
+          const stCls = cwaSum.status === 'wet' ? 'st-wet' : (cwaSum.status === 'recent' ? 'st-recent' : 'st-ok');
+          document.getElementById('wSub').innerHTML =
+            '<span class="' + stCls + '">' + cwaSum.shortBadge + '</span> · 預報 <strong class="' + (cons.pop < 40 ? 'dry' : '') + '">' + cons.pop + '%</strong>';
+        } else {
+          document.getElementById('wSub').innerHTML =
+            '體感 ' + cons.feelsLike + '° · 降雨 <strong class="' + (cons.pop < 40 ? 'dry' : '') + '">' + cons.pop + '%</strong>';
+        }
 
         /* Row 2 右：另一通勤城市即時對比卡 */
         const otherId = city.id === 'banqiao' ? 'sanxia' : 'banqiao';
+        const otherCity = cities.find(c => c.id === otherId);
         const otherName = otherId === 'banqiao' ? '板橋' : '三峽';
         const otherBundle = weatherCache[otherId];
         const otherCons = otherBundle ? computeConsensus(otherBundle) : null;
+        const otherCwa = otherCity ? getNearestCwaSummary(otherCity) : null;
         const otherBox = document.getElementById('wOtherBox');
 
         if (otherCons) {
           const diff = otherCons.temp - cons.temp;
           const diffTxt = diff === 0 ? '同溫' : (diff > 0 ? '+' + diff + '°' : diff + '°');
-          const otherAlert = otherCons.pop >= 40 || otherCons.isRain;
-          otherBox.classList.toggle('is-alert', otherAlert);
+          const otherAlert = otherCons.pop >= 40 || otherCons.isRain || (otherCwa && otherCwa.status === 'wet');
+          otherBox.classList.toggle('is-alert', !!otherAlert);
           document.getElementById('wOtherName').innerHTML = UI_ICONS.pin + '<span>' + otherName + '</span>';
-          document.getElementById('wOtherDiff').textContent = otherCons.isRain !== cons.isRain
-            ? (otherCons.isRain ? '有雨' : '無雨')
-            : diffTxt;
+          document.getElementById('wOtherDiff').textContent = (otherCwa && otherCwa.status === 'wet')
+            ? '實測有雨'
+            : (otherCons.isRain !== cons.isRain ? (otherCons.isRain ? '有雨' : '無雨') : diffTxt);
           document.getElementById('wOtherIcon').innerHTML = getWeatherIcon(otherCons.mainIcon, 20);
           document.getElementById('wOtherTemp').textContent = otherCons.temp + '°';
           document.getElementById('wOtherCond').textContent = otherCons.shortCond;
           const popEl = document.getElementById('wOtherPop');
-          popEl.textContent = '降雨 ' + otherCons.pop + '%';
-          popEl.className = 'w-other-pop' + (otherCons.pop < 40 ? ' dry' : '');
+          if (otherCwa) {
+            popEl.textContent = otherCwa.shortBadge + ' · ' + otherCons.pop + '%';
+            popEl.className = 'w-other-pop' + (otherCwa.status === 'wet' ? '' : (otherCwa.status === 'dry' && otherCons.pop < 40 ? ' ok' : ''));
+          } else {
+            popEl.textContent = '降雨 ' + otherCons.pop + '%';
+            popEl.className = 'w-other-pop' + (otherCons.pop < 40 ? ' dry' : '');
+          }
         }
 
-        /* Row 3: 帶傘建議 + 5 家模型精簡圓點（青藍=有感雨 / 黃=微量水氣 / 綠=無雨） */
+        /* Row 3: 帶傘建議 + 5 家模型精簡圓點 */
         const wUmb = document.getElementById('wUmbrella');
         wUmb.className = 'w-umbrella ' + (cons.umbrellaType === 'rain' ? '' : cons.umbrellaType);
-        document.getElementById('wUmbText').textContent = cons.umbrellaShort;
+        document.getElementById('wUmbText').textContent =
+          (cwaSum && cwaSum.status === 'wet' && cons.rainCount === 0)
+            ? ('測站有雨 · 帶傘')
+            : cons.umbrellaShort;
 
         document.getElementById('wModelsBar').innerHTML = bundle.allResults.map(r => {
           let cls = 'off';
@@ -2617,13 +3271,12 @@
           '</div>';
         }).join('');
 
-        /* 同步預覽切換按鈕亮燈 */
         document.getElementById('wpBtnSx').classList.toggle('active', activeCityId === 'sanxia');
         document.getElementById('wpBtnBq').classList.toggle('active', activeCityId === 'banqiao');
       }
 
       /* =========================================================
-         8. 載入流程與三層容錯定位
+         9. 載入流程與三層容錯定位
       ========================================================= */
       async function loadAll(force) {
         const refIco = document.querySelector('#icoRefresh svg');
@@ -2638,7 +3291,10 @@
           if (sx && !targets.includes(sx)) targets.push(sx);
           if (bq && !targets.includes(bq)) targets.push(bq);
 
-          await Promise.all(targets.map(c => fetchCityWeather(c, force)));
+          await Promise.all([
+            Promise.all(targets.map(c => fetchCityWeather(c, force))),
+            fetchCwaData(force)
+          ]);
           renderCityPills();
           renderCommuteComparison();
           renderActiveCity();
@@ -2700,7 +3356,7 @@
       }
 
       /* =========================================================
-         9. 互動事件綁定
+         10. 互動事件綁定
       ========================================================= */
       function applyWidgetVisibility() {
         document.body.classList.toggle('is-widget', widgetMode);
@@ -2747,6 +3403,75 @@
         if (!row) return;
         const item = row.closest('.day-item');
         if (item) item.classList.toggle('open');
+      });
+
+      /* 展開／收合即時動態雷達 */
+      document.getElementById('btnToggleRadar').addEventListener('click', () => {
+        radarOpen = !radarOpen;
+        const wrap = document.getElementById('radarFrameWrap');
+        wrap.classList.toggle('hidden', !radarOpen);
+        document.getElementById('radarToggleText').textContent = radarOpen ? '收合即時動態雷達' : '展開方圓即時動態雷達';
+        if (radarOpen) {
+          const city = cities.find(c => c.id === activeCityId) || cities[0];
+          updateRadarFrame(city);
+        }
+      });
+
+      /* 氣象署授權碼設定彈窗 */
+      const cwaModal = document.getElementById('cwaModal');
+      function openCwaModal() {
+        const cur = getCwaKey();
+        document.getElementById('cwaKeyInput').value = cur;
+        document.getElementById('btnCopyWidgetCwaUrl').classList.toggle('hidden', !cur);
+        document.getElementById('btnClearCwaKey').classList.toggle('hidden', !cur);
+        cwaModal.classList.remove('hidden');
+      }
+      document.getElementById('btnCwaConfig').addEventListener('click', openCwaModal);
+      document.getElementById('btnCwaInline').addEventListener('click', openCwaModal);
+      document.getElementById('btnOpenCwaFromBox').addEventListener('click', openCwaModal);
+      document.getElementById('closeCwaModal').addEventListener('click', () => cwaModal.classList.add('hidden'));
+      cwaModal.addEventListener('click', e => { if (e.target === cwaModal) cwaModal.classList.add('hidden'); });
+
+      document.getElementById('btnSaveCwaKey').addEventListener('click', async () => {
+        const val = document.getElementById('cwaKeyInput').value.trim();
+        if (!val) {
+          showToast('請貼上 CWA- 開頭的授權碼');
+          return;
+        }
+        safeSetStr(STORAGE_KEY_CWA, val);
+        cwaModal.classList.add('hidden');
+        showToast('已儲存授權碼，正在抓取方圓 5 km 測站...');
+        await fetchCwaData(true);
+        renderActiveCity();
+        if (cwaCache.ok) {
+          showToast('氣象署 10 分鐘實測站連線成功！');
+        } else {
+          showToast(cwaCache.error || '連線失敗，請檢查授權碼');
+        }
+      });
+
+      document.getElementById('btnCopyWidgetCwaUrl').addEventListener('click', () => {
+        const k = getCwaKey();
+        if (!k) return;
+        const base = window.location.origin + window.location.pathname;
+        const full = base.replace(/^https?:\/\//, '') + '?widget=1&cwa=' + encodeURIComponent(k);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(full).then(() => {
+            showToast('已複製小工具專屬網址，可直接貼入 WebWidget');
+          }).catch(() => {
+            window.prompt('請長按複製以下小工具網址：', full);
+          });
+        } else {
+          window.prompt('請長按複製以下小工具網址：', full);
+        }
+      });
+
+      document.getElementById('btnClearCwaKey').addEventListener('click', () => {
+        safeSetStr(STORAGE_KEY_CWA, '');
+        cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, error: '' };
+        cwaModal.classList.add('hidden');
+        renderActiveCity();
+        showToast('已移除本機氣象署授權碼');
       });
 
       /* 小工具預覽切換 */

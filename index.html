@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070d18" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -781,42 +781,335 @@
     .widget-toggle-btn:active { transform: scale(0.98); }
 
     /* =========================================================
-       9. 升級版小工具精簡模式 (?widget=1 & ?widget=1&city=banqiao)
-       - 網址直接帶 ?widget=1 時自動隱藏頂部返回列，零重疊、零多餘留白
-       - 一屏整合：雙城通勤對比 + 帶傘建議 + 未來 4 小時雨勢 + 5 模型燈號 + 未來 4 天
+       9. 4×4 正方形高清晰緊湊小工具模式
+       - 總高精控在 ~335px 內，免縮放直接 100% 塞進 4×4 白框
+       - 控制列移至卡片最下方（?widget=1 時自動隱藏），徹底不搶頂部高度
+       - 主資訊左右雙城並排 + 帶傘與 5 模型同行 + 降雨警戒高對比亮框
     ========================================================= */
     body.is-widget {
       background-attachment: scroll;
+      background-color: #070d18;
     }
     body.is-widget .app-shell {
       display: none !important;
     }
     .widget-shell {
       display: none;
-      max-width: 440px;
+      width: 100%;
+      max-width: 420px;
       margin: 0 auto;
-      padding: 6px;
+      padding: 4px;
     }
     body.is-widget .widget-shell {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
     }
 
-    /* 僅在網頁內點「切換預覽」時顯示的控制列，網址 ?widget=1 直接隱藏 */
+    .widget-card {
+      background: linear-gradient(165deg, rgba(13, 24, 46, 0.96) 0%, rgba(8, 15, 30, 0.98) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Row 1: 標題列（右側預留 28px 避開 WebWidget 懸浮按鈕） */
+    .w-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-right: 28px;
+      min-height: 22px;
+    }
+    .w-top-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .w-city {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .w-badge {
+      padding: 2px 7px;
+      font-size: 10.5px;
+    }
+    .w-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Row 2: 左右並排雙城主區（左：主城大字｜右：對比城卡片） */
+    .w-split-hero {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .w-hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+    .w-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .w-temp {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .w-hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .w-cond {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .w-hl {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .w-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .w-sub strong {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+    .w-sub strong.dry {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .w-other-box {
+      background: rgba(20, 34, 60, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2px;
+      min-width: 0;
+    }
+    .w-other-box.is-alert {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.15);
+    }
+    .w-other-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .w-other-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .w-other-diff {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .w-other-mid {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .w-other-temp {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .w-other-cond {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .w-other-pop {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .w-other-pop.dry {
+      color: var(--text-muted);
+    }
+
+    /* Row 3: 帶傘結論 + 5 家模型燈號合併條 */
+    .w-umbrella {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      background: rgba(14, 165, 233, 0.14);
+      color: #e0f2fe;
+    }
+    .w-umbrella.warn {
+      border-color: rgba(251, 191, 36, 0.42);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fef3c7;
+    }
+    .w-umbrella.clear {
+      border-color: rgba(52, 211, 153, 0.36);
+      background: rgba(16, 185, 129, 0.12);
+      color: #d1fae5;
+    }
+    .w-umbrella-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .w-dots-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .w-dot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(241, 245, 249, 0.88);
+    }
+    .w-m-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .w-m-dot.rain { background: var(--cyan-bright); box-shadow: 0 0 6px rgba(34, 211, 238, 0.75); }
+    .w-m-dot.dry { background: var(--green); }
+    .w-m-dot.off { background: var(--text-muted); }
+
+    /* Row 4 & Row 5: 未來 4 小時 & 未來 4 天（去冗餘標題＋大字高對比降雨亮框） */
+    .w-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .w-cell {
+      background: rgba(18, 30, 52, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 11px;
+      padding: 6px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .w-cell.is-dry {
+      opacity: 0.84;
+    }
+    .w-cell.is-now {
+      opacity: 1;
+      border-color: rgba(226, 232, 240, 0.28);
+      background: rgba(26, 42, 70, 0.78);
+    }
+    .w-cell.is-alert {
+      opacity: 1;
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(14, 116, 144, 0.12) 100%);
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.14);
+    }
+    .w-cell-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      line-height: 1.15;
+    }
+    .w-cell.is-alert .w-cell-label {
+      color: #f0f9ff;
+    }
+    .w-cell-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.15;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .w-cell-val.range {
+      font-size: 12.5px;
+      letter-spacing: -0.02em;
+    }
+    .w-cell-pop {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #7dd3fc;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .w-cell.is-alert .w-cell-pop {
+      color: #38bdf8;
+    }
+    .w-cell-pop.dry {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 預覽控制列移至卡片最下方（?widget=1 時隱藏），不佔 4×4 頂部空間 */
     .widget-preview-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 4px 2px;
+      padding: 6px 4px 10px;
     }
     .wp-city-group {
       display: flex;
       gap: 6px;
     }
     .wp-chip {
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: var(--radius-full);
       font-size: 12px;
       font-weight: 700;
@@ -833,7 +1126,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-full);
       font-size: 12px;
       font-weight: 700;
@@ -841,221 +1134,6 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #bae6fd;
     }
-
-    .widget-card {
-      background: rgba(11, 20, 38, 0.94);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 18px;
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-    }
-
-    /* 預留右上角給 WebWidget 懸浮按鈕，更新時間放左側群組避免重疊 */
-    .w-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-right: 26px;
-    }
-    .w-top-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-    .w-city {
-      font-size: 18px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .w-time {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .w-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .w-hero-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .w-temp {
-      font-size: 40px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-    .w-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .w-cond {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f1f5f9;
-    }
-    .w-sub {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    /* 雙城對比 + 帶傘合併緊湊區 */
-    .w-status-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .w-umbrella {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      background: rgba(14, 165, 233, 0.12);
-      color: #e0f2fe;
-    }
-    .w-umbrella.warn {
-      border-color: rgba(251, 191, 36, 0.35);
-      background: rgba(245, 158, 11, 0.12);
-      color: #fef3c7;
-    }
-    .w-umbrella.clear {
-      border-color: rgba(52, 211, 153, 0.32);
-      background: rgba(16, 185, 129, 0.11);
-      color: #d1fae5;
-    }
-    .w-umbrella-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .w-commute-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: rgba(20, 33, 58, 0.72);
-      border: 1px solid var(--border-soft);
-      font-size: 12px;
-    }
-    .w-commute-pair {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 700;
-      color: #e2e8f0;
-      white-space: nowrap;
-    }
-    .w-commute-diff {
-      font-size: 11px;
-      color: #7dd3fc;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* 小工具未來 4 小時逐時雨勢 */
-    .w-block-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: -4px;
-      padding: 0 2px;
-    }
-    .w-4h-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .w-4h-cell {
-      background: rgba(18, 30, 52, 0.76);
-      border: 1px solid var(--border-soft);
-      border-radius: 11px;
-      padding: 6px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .w-4h-cell.now {
-      border-color: rgba(56, 189, 248, 0.38);
-      background: rgba(14, 165, 233, 0.13);
-    }
-    .w-4h-time { font-size: 10.5px; color: var(--text-secondary); font-weight: 600; }
-    .w-4h-temp { font-size: 13px; font-weight: 800; }
-    .w-4h-pop { font-size: 11px; font-weight: 700; color: var(--cyan); }
-    .w-4h-pop.dry { color: var(--text-muted); }
-
-    /* 小工具 5 家模型燈號列 */
-    .w-models-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.62);
-      border: 1px solid var(--border-soft);
-    }
-    .w-m-item {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-    .w-m-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .w-m-dot.rain { background: var(--cyan); box-shadow: 0 0 6px rgba(56, 189, 248, 0.6); }
-    .w-m-dot.dry { background: var(--green); }
-    .w-m-dot.off { background: var(--text-muted); }
-
-    /* 小工具未來 4 天迷你預報 */
-    .w-4d-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .w-4d-cell {
-      background: rgba(18, 30, 52, 0.76);
-      border: 1px solid var(--border-soft);
-      border-radius: 11px;
-      padding: 7px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .w-4d-name { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
-    .w-4d-hl { font-size: 12px; font-weight: 800; white-space: nowrap; }
-    .w-4d-pop { font-size: 11px; font-weight: 700; color: var(--cyan); }
-    .w-4d-pop.dry { color: var(--text-muted); }
 
     /* =========================================================
        10. 彈窗（新增地點 / 命中率與重置）與提示 Toast
@@ -1326,67 +1404,73 @@
       <div class="diag-title" id="diagTitle">模型連線中...</div>
       <div class="diag-chips" id="diagChips"></div>
       <button class="widget-toggle-btn" id="btnWidgetPreview" type="button">
-        <span id="icoWidget"></span>切換小工具精簡預覽 (?widget=1)
+        <span id="icoWidget"></span>切換 4×4 小工具模式 (?widget=1)
       </button>
     </section>
   </main>
 
-  <!-- ==================== 升級版小工具精簡模式 ==================== -->
+  <!-- ==================== 4×4 高清晰緊湊小工具模式 ==================== -->
   <section class="widget-shell" id="widgetApp">
-    <!-- 僅在網頁內點預覽時顯示；網址直接帶 ?widget=1 時自動隱藏 -->
-    <div class="widget-preview-bar hidden" id="widgetPreviewBar">
-      <div class="wp-city-group">
-        <button class="wp-chip active" id="wpBtnSx" type="button">三峽</button>
-        <button class="wp-chip" id="wpBtnBq" type="button">板橋</button>
-      </div>
-      <button class="wp-exit" id="btnExitWidget" type="button">↩ 回到完整版</button>
-    </div>
-
     <div class="widget-card">
+      <!-- Row 1: 城市＋共識＋時間（右側留空避開懸浮鍵） -->
       <div class="w-top">
         <div class="w-top-left">
           <span class="w-city" id="wCity">三峽</span>
-          <span class="consensus-badge high" id="wBadge">
+          <span class="consensus-badge high w-badge" id="wBadge">
             <span class="badge-dot"></span><span id="wBadgeText">載入中</span>
           </span>
           <span class="w-time" id="wTime">--:--</span>
         </div>
       </div>
 
-      <div class="w-hero">
-        <div class="w-hero-left">
-          <div id="wIcon"></div>
-          <div class="w-temp" id="wTemp">--°</div>
-          <div class="w-meta">
-            <div class="w-cond" id="wCond">整合 5 模型中...</div>
-            <div class="w-sub" id="wSub">高低 --° / --° · 共識 --%</div>
+      <!-- Row 2: 左右並排雙城主區 -->
+      <div class="w-split-hero">
+        <div class="w-hero-main">
+          <div class="w-hero-top">
+            <div id="wIcon"></div>
+            <div class="w-temp" id="wTemp">--°</div>
+            <div class="w-hero-side">
+              <div class="w-cond" id="wCond">載入中</div>
+              <div class="w-hl" id="wHl">--°/--°</div>
+            </div>
           </div>
+          <div class="w-sub" id="wSub">體感 --° · 降雨共識 <strong>--%</strong></div>
+        </div>
+
+        <div class="w-other-box" id="wOtherBox">
+          <div class="w-other-top">
+            <span class="w-other-name" id="wOtherName">板橋</span>
+            <span class="w-other-diff" id="wOtherDiff">--</span>
+          </div>
+          <div class="w-other-mid">
+            <span id="wOtherIcon"></span>
+            <span class="w-other-temp" id="wOtherTemp">--°</span>
+            <span class="w-other-cond" id="wOtherCond">--</span>
+          </div>
+          <div class="w-other-pop dry" id="wOtherPop">降雨 --%</div>
         </div>
       </div>
 
-      <div class="w-status-stack">
-        <div class="w-umbrella" id="wUmbrella">
-          <span class="w-umbrella-left"><span id="wIcoUmb"></span><span id="wUmbText">計算帶傘建議...</span></span>
-        </div>
-        <div class="w-commute-strip" id="wCommuteStrip">
-          <span class="w-commute-pair" id="wCommutePair">通勤對比載入中...</span>
-          <span class="w-commute-diff" id="wCommuteDiff"></span>
-        </div>
+      <!-- Row 3: 帶傘結論 + 5 家模型燈號同行 -->
+      <div class="w-umbrella" id="wUmbrella">
+        <span class="w-umbrella-left"><span id="wIcoUmb"></span><span id="wUmbText">計算帶傘建議...</span></span>
+        <div class="w-dots-inline" id="wModelsBar"></div>
       </div>
 
-      <div class="w-block-label">
-        <span>未來 4 小時雨勢</span>
-        <span id="w4hHint"></span>
-      </div>
-      <div class="w-4h-grid" id="w4hGrid"></div>
+      <!-- Row 4: 未來 4 小時（降雨 >=40% 自動亮框） -->
+      <div class="w-grid-4" id="w4hGrid"></div>
 
-      <div class="w-models-bar" id="wModelsBar"></div>
+      <!-- Row 5: 未來 4 天（降雨 >=40% 自動亮框） -->
+      <div class="w-grid-4" id="w4dGrid"></div>
+    </div>
 
-      <div class="w-block-label">
-        <span>未來 4 天共識</span>
-        <span id="w4dHint"></span>
+    <!-- 控制列放在卡片最下方：在 WebWidget 裡自動落於 4×4 白框外，網址帶 ?widget=1 時直接隱藏 -->
+    <div class="widget-preview-bar hidden" id="widgetPreviewBar">
+      <div class="wp-city-group">
+        <button class="wp-chip active" id="wpBtnSx" type="button">三峽</button>
+        <button class="wp-chip" id="wpBtnBq" type="button">板橋</button>
       </div>
-      <div class="w-4d-grid" id="w4dGrid"></div>
+      <button class="wp-exit" id="btnExitWidget" type="button">↩ 回到完整版</button>
     </div>
   </section>
 
@@ -1539,11 +1623,11 @@
       }
 
       const UI_ICONS = {
-        pin: svgWrap(13, '<path d="M12 21s6-5.6 6-10.5A6 6 0 1 0 6 10.5C6 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10.5" r="2" stroke="currentColor" stroke-width="2"/>'),
+        pin: svgWrap(12, '<path d="M12 21s6-5.6 6-10.5A6 6 0 1 0 6 10.5C6 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10.5" r="2" stroke="currentColor" stroke-width="2"/>'),
         locate: svgWrap(14, '<circle cx="12" cy="12" r="4" stroke="#38bdf8" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#38bdf8" stroke-width="2"/>'),
         plus: svgWrap(14, '<path d="M12 5v14M5 12h14" stroke="#94a3b8" stroke-width="2.2"/>'),
         refresh: svgWrap(14, '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2"/>'),
-        umbrella: svgWrap(16, '<path d="M4 12a8 8 0 0 1 16 0H4Z" stroke="currentColor" stroke-width="2" fill="rgba(56,189,248,0.16)"/><path d="M12 12v6.5a2 2 0 0 1-4 0" stroke="currentColor" stroke-width="2"/>'),
+        umbrella: svgWrap(15, '<path d="M4 12a8 8 0 0 1 16 0H4Z" stroke="currentColor" stroke-width="2" fill="rgba(56,189,248,0.16)"/><path d="M12 12v6.5a2 2 0 0 1-4 0" stroke="currentColor" stroke-width="2"/>'),
         eye: svgWrap(14, '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="#38bdf8" stroke-width="2"/><circle cx="12" cy="12" r="2.5" stroke="#38bdf8" stroke-width="2"/>'),
         clock: svgWrap(15, '<circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="2"/><path d="M12 7v5l3.2 2" stroke="#38bdf8" stroke-width="2"/>'),
         cal: svgWrap(15, '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#38bdf8" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="#38bdf8" stroke-width="2"/>'),
@@ -1590,7 +1674,7 @@
         return false;
       }
 
-      /* 依統一雨量級距決定模型圖示，讓同樣 0.3mm 的模型圖示完全一致 */
+      /* 依統一雨量級距決定模型圖示 */
       function getPointIconType(mm, code, isRain) {
         if (isStormWmo(code)) return 'storm';
         const p = typeof mm === 'number' && !isNaN(mm) ? mm : 0;
@@ -1674,7 +1758,6 @@
       function getModelWeight(cityId, modelId) {
         const st = getCityLearn(cityId).scores[modelId];
         if (!st || st.total === 0) return 1.0;
-        /* 平滑貝氏權重：樣本少時溫和調整，範圍 0.55x ~ 1.65x */
         const rate = (st.hits + 1.5) / (st.total + 3.0);
         return Math.max(0.55, Math.min(1.65, 0.5 + rate * 1.15));
       }
@@ -1693,7 +1776,6 @@
         const rec = getCityLearn(cityId);
         const withinCooldown = isCooldownActive(cityId);
 
-        /* 30 分鐘內先撤銷上一筆增量，改為覆蓋更新 */
         if (withinCooldown && rec.last && rec.last.deltas) {
           Object.keys(rec.last.deltas).forEach(mid => {
             const d = rec.last.deltas[mid];
@@ -1715,7 +1797,6 @@
           } else if (choice === 'rain') {
             hit = m.current.isRain ? 1 : 0;
           } else {
-            /* 陰天微飄：報有雨給 0.8 分、報陰雲給 0.7 分、報大晴天給 0 分 */
             if (m.current.isRain) hit = 0.8;
             else if (m.current.icon === 'cloudy' || m.current.icon === 'partly') hit = 0.7;
             else hit = 0;
@@ -1816,7 +1897,6 @@
         const [aux, ...modelResults] = await Promise.all([auxPromise, ...modelPromises]);
         let okModels = modelResults.filter(m => m.ok);
 
-        /* 極端斷網降級：若 5 模型全失聯但 aux 成功，退回 aux 綜合來源 */
         if (okModels.length === 0 && aux && aux.current) {
           const curMm = aux.current.precipitation;
           const curCode = aux.current.weather_code;
@@ -1889,11 +1969,11 @@
         const pop = calcConsistentPop(rainCount, total, wRainRatio, auxNowPop);
         const badge = getConsensusLevel(rainCount, total);
 
-        /* 決定主圖示、主狀態文字與帶傘建議 */
         let mainIcon = 'cloudy';
         let condText = '多雲陰天';
         let umbrellaType = 'clear';
-        let umbrellaText = '免帶傘 · 各家模型皆看好無雨';
+        let umbrellaText = '免帶傘 · 0/' + total + ' 家模型看雨';
+        let umbrellaShort = '免帶傘 · 0/' + total;
 
         if (rainCount === 0) {
           if (nonRainVotes.sun >= nonRainVotes.partly && nonRainVotes.sun >= nonRainVotes.cloudy) {
@@ -1905,22 +1985,22 @@
           }
           umbrellaType = 'clear';
           umbrellaText = '免帶傘 · 0/' + total + ' 家模型看雨';
+          umbrellaShort = '免帶傘 · 0/' + total;
         } else if (rainCount / total < 0.5) {
           mainIcon = 'drizzle';
           condText = '局部陣雨可能';
           umbrellaType = 'warn';
           umbrellaText = '備傘較安心 · ' + rainCount + '/' + total + ' 家模型看雨';
+          umbrellaShort = '備傘安心 · ' + rainCount + '/' + total;
         } else {
           mainIcon = hasStorm ? 'storm' : (maxMm >= 0.4 || rainCount === total ? 'rain' : 'drizzle');
           condText = hasStorm ? '雷陣雨警示' : (rainCount === total ? '降雨機率高' : '有降雨趨勢');
           umbrellaType = 'rain';
           umbrellaText = '建議帶傘 · ' + rainCount + '/' + total + ' 家模型預測有雨';
+          umbrellaShort = '建議帶傘 · ' + rainCount + '/' + total;
         }
 
-        /* 計算未來 24 小時（第 0 格強制與主卡片 100% 同步） */
         const hourly = computeHourly(bundle, { temp: avgTemp, icon: mainIcon, pop: pop, isRain: rainCount > 0 });
-
-        /* 計算未來 7 天 */
         const daily = computeDaily(bundle);
         const todayLow = daily.length > 0 ? daily[0].low : avgTemp;
         const todayHigh = daily.length > 0 ? daily[0].high : avgTemp;
@@ -1940,6 +2020,7 @@
           badge: badge,
           umbrellaType: umbrellaType,
           umbrellaText: umbrellaText,
+          umbrellaShort: umbrellaShort,
           hourly: hourly,
           daily: daily
         };
@@ -1949,7 +2030,6 @@
         if (!Array.isArray(timeArr) || timeArr.length === 0) return -1;
         const now = new Date();
         const pad = n => String(n).padStart(2, '0');
-        /* 依 Asia/Taipei 時間找最接近的整點 */
         const tw = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
         const key = tw.getFullYear() + '-' + pad(tw.getMonth() + 1) + '-' + pad(tw.getDate()) + 'T' + pad(tw.getHours()) + ':00';
         let idx = timeArr.indexOf(key);
@@ -2126,7 +2206,7 @@
       }
 
       /* =========================================================
-         7. 介面渲染（完整版 + 升級版小工具模式）
+         7. 介面渲染（完整版 + 4×4 高清晰小工具模式）
       ========================================================= */
       function formatTwTime(ts) {
         const d = new Date(ts);
@@ -2306,76 +2386,84 @@
           return '<span class="diag-chip"><span class="diag-dot ' + (r.ok ? 'ok' : 'fail') + '"></span>' + r.name + '</span>';
         }).join('');
 
-        /* 同步更新小工具精簡版 */
+        /* 同步更新 4×4 高清晰小工具模式 */
         renderWidgetView(city, bundle, cons);
       }
 
       function renderWidgetView(city, bundle, cons) {
+        /* Row 1: 城市＋共識＋時間 */
         document.getElementById('wCity').textContent = city.name;
         const wBadge = document.getElementById('wBadge');
-        wBadge.className = 'consensus-badge ' + cons.badge.key;
+        wBadge.className = 'consensus-badge w-badge ' + cons.badge.key;
         document.getElementById('wBadgeText').textContent = cons.badge.text;
-        document.getElementById('wTime').textContent = formatShort24(bundle.fetchedAt) + ' 更新';
+        document.getElementById('wTime').textContent = formatShort24(bundle.fetchedAt);
 
-        document.getElementById('wIcon').innerHTML = getWeatherIcon(cons.mainIcon, 46);
+        /* Row 2 左：主城大字 */
+        document.getElementById('wIcon').innerHTML = getWeatherIcon(cons.mainIcon, 36);
         document.getElementById('wTemp').textContent = cons.temp + '°';
-        document.getElementById('wCond').textContent = cons.condText + ' · 體感 ' + cons.feelsLike + '°';
-        document.getElementById('wSub').textContent = '高低 ' + cons.low + '°/' + cons.high + '° · 降雨 ' + cons.pop + '%';
+        document.getElementById('wCond').textContent = cons.condText;
+        document.getElementById('wHl').textContent = cons.low + '°/' + cons.high + '°';
+        document.getElementById('wSub').innerHTML =
+          '體感 ' + cons.feelsLike + '° · 降雨 <strong class="' + (cons.pop < 40 ? 'dry' : '') + '">' + cons.pop + '%</strong>';
 
-        const wUmb = document.getElementById('wUmbrella');
-        wUmb.className = 'w-umbrella ' + (cons.umbrellaType === 'rain' ? '' : cons.umbrellaType);
-        document.getElementById('wUmbText').textContent = cons.umbrellaText;
-
-        /* 雙城通勤即時對比條（目前看三峽就顯示板橋，看板橋就顯示三峽） */
+        /* Row 2 右：另一通勤城市即時對比卡 */
         const otherId = city.id === 'banqiao' ? 'sanxia' : 'banqiao';
         const otherName = otherId === 'banqiao' ? '板橋' : '三峽';
         const otherBundle = weatherCache[otherId];
         const otherCons = otherBundle ? computeConsensus(otherBundle) : null;
+        const otherBox = document.getElementById('wOtherBox');
+
         if (otherCons) {
           const diff = otherCons.temp - cons.temp;
-          let diffTxt = '兩地相近';
-          if (otherCons.isRain !== cons.isRain) {
-            diffTxt = otherCons.isRain ? (otherName + '正在下雨') : (otherName + '目前無雨');
-          } else if (Math.abs(diff) >= 1) {
-            diffTxt = '溫差 ' + (diff > 0 ? '+' + diff : diff) + '°';
-          }
-          document.getElementById('wCommutePair').innerHTML =
-            UI_ICONS.pin + '<span>' + otherName + '</span>' +
-            getWeatherIcon(otherCons.mainIcon, 16) +
-            '<span>' + otherCons.temp + '° ' + otherCons.shortCond + ' (' + otherCons.pop + '%)</span>';
-          document.getElementById('wCommuteDiff').textContent = diffTxt;
+          const diffTxt = diff === 0 ? '同溫' : (diff > 0 ? '+' + diff + '°' : diff + '°');
+          const otherAlert = otherCons.pop >= 40 || otherCons.isRain;
+          otherBox.classList.toggle('is-alert', otherAlert);
+          document.getElementById('wOtherName').innerHTML = UI_ICONS.pin + '<span>' + otherName + '</span>';
+          document.getElementById('wOtherDiff').textContent = otherCons.isRain !== cons.isRain
+            ? (otherCons.isRain ? '有雨' : '無雨')
+            : diffTxt;
+          document.getElementById('wOtherIcon').innerHTML = getWeatherIcon(otherCons.mainIcon, 20);
+          document.getElementById('wOtherTemp').textContent = otherCons.temp + '°';
+          document.getElementById('wOtherCond').textContent = otherCons.shortCond;
+          const popEl = document.getElementById('wOtherPop');
+          popEl.textContent = '降雨 ' + otherCons.pop + '%';
+          popEl.className = 'w-other-pop' + (otherCons.pop < 40 ? ' dry' : '');
         }
 
-        /* 未來 4 小時逐時雨勢 */
-        const next4h = cons.hourly.slice(0, 4);
-        const maxPop4h = next4h.reduce((acc, h) => Math.max(acc, h.pop), 0);
-        document.getElementById('w4hHint').textContent = maxPop4h >= 50 ? '短時留意降雨' : (maxPop4h >= 30 ? '偶有零星飄雨' : '短時降雨機率低');
-        document.getElementById('w4hGrid').innerHTML = next4h.map((h, i) => {
-          return '<div class="w-4h-cell' + (i === 0 ? ' now' : '') + '">' +
-            '<div class="w-4h-time">' + h.label + '</div>' +
-            getWeatherIcon(h.icon, 20) +
-            '<div class="w-4h-temp">' + h.temp + '°</div>' +
-            '<div class="w-4h-pop' + (h.pop < 25 ? ' dry' : '') + '">' + h.pop + '%</div>' +
-          '</div>';
-        }).join('');
+        /* Row 3: 帶傘建議 + 5 家模型精簡圓點 */
+        const wUmb = document.getElementById('wUmbrella');
+        wUmb.className = 'w-umbrella ' + (cons.umbrellaType === 'rain' ? '' : cons.umbrellaType);
+        document.getElementById('wUmbText').textContent = cons.umbrellaShort;
 
-        /* 5 家模型燈號列（藍=看雨 / 綠=無雨） */
         document.getElementById('wModelsBar').innerHTML = bundle.allResults.map(r => {
           let cls = 'off';
           if (r.ok) cls = r.current.isRain ? 'rain' : 'dry';
-          return '<span class="w-m-item"><span class="w-m-dot ' + cls + '"></span>' + r.name + '</span>';
+          return '<span class="w-dot-tag"><span class="w-m-dot ' + cls + '"></span>' + r.name.charAt(0) + '</span>';
         }).join('');
 
-        /* 未來 4 天迷你預報 */
+        /* Row 4: 未來 4 小時（>=40% 高對比警戒亮框） */
+        const next4h = cons.hourly.slice(0, 4);
+        document.getElementById('w4hGrid').innerHTML = next4h.map((h, i) => {
+          const isAlert = h.pop >= 40;
+          const cls = isAlert ? ' is-alert' : (i === 0 ? ' is-now' : ' is-dry');
+          return '<div class="w-cell' + cls + '">' +
+            '<div class="w-cell-label">' + h.label + '</div>' +
+            getWeatherIcon(h.icon, 20) +
+            '<div class="w-cell-val">' + h.temp + '°</div>' +
+            '<div class="w-cell-pop' + (h.pop < 25 ? ' dry' : '') + '">' + h.pop + '%</div>' +
+          '</div>';
+        }).join('');
+
+        /* Row 5: 未來 4 天（>=40% 高對比警戒亮框） */
         const next4d = cons.daily.slice(0, 4);
-        const wet4d = next4d.filter(d => d.pop >= 45).length;
-        document.getElementById('w4dHint').textContent = wet4d > 0 ? (wet4d + '/4 天有雨') : '4 天大致穩定';
         document.getElementById('w4dGrid').innerHTML = next4d.map(d => {
-          return '<div class="w-4d-cell">' +
-            '<div class="w-4d-name">' + d.dayName + '</div>' +
-            getWeatherIcon(d.icon, 19) +
-            '<div class="w-4d-hl">' + d.low + '°/' + d.high + '°</div>' +
-            '<div class="w-4d-pop' + (d.pop < 25 ? ' dry' : '') + '">' + d.pop + '%</div>' +
+          const isAlert = d.pop >= 40;
+          const cls = isAlert ? ' is-alert' : ' is-dry';
+          return '<div class="w-cell' + cls + '">' +
+            '<div class="w-cell-label">' + d.dayName + '</div>' +
+            getWeatherIcon(d.icon, 20) +
+            '<div class="w-cell-val range">' + d.low + '°/' + d.high + '°</div>' +
+            '<div class="w-cell-pop' + (d.pop < 25 ? ' dry' : '') + '">' + d.pop + '%</div>' +
           '</div>';
         }).join('');
 
@@ -2396,7 +2484,6 @@
           const bq = cities.find(c => c.id === 'banqiao');
           const active = cities.find(c => c.id === activeCityId) || sx;
 
-          /* 優先抓取當前城市 + 雙城對比，確保小工具與對比條同步就緒 */
           const targets = [active];
           if (sx && !targets.includes(sx)) targets.push(sx);
           if (bq && !targets.includes(bq)) targets.push(bq);
@@ -2414,7 +2501,6 @@
 
       async function handleLocate() {
         showToast('正在偵測目前位置...');
-        /* 第 1 層：原生 GPS 定位 */
         const gpsPos = await new Promise(resolve => {
           if (!navigator.geolocation) return resolve(null);
           navigator.geolocation.getCurrentPosition(
@@ -2438,7 +2524,6 @@
           return;
         }
 
-        /* 第 2 層：IP 網路定位備援 */
         try {
           const ip = await fetchWithTimeout('https://ipwho.is/', 5000);
           if (ip && ip.success && typeof ip.latitude === 'number') {
@@ -2448,7 +2533,6 @@
           }
         } catch (e) {}
 
-        /* 第 3 層：溫和提示 */
         showToast('無法取得定位權限，請直接使用上方地點切換');
       }
 
@@ -2470,7 +2554,6 @@
       ========================================================= */
       function applyWidgetVisibility() {
         document.body.classList.toggle('is-widget', widgetMode);
-        /* 網址直接帶 ?widget=1 時隱藏預覽控制列，零遮擋重疊 */
         const previewBar = document.getElementById('widgetPreviewBar');
         previewBar.classList.toggle('hidden', isUrlWidget);
       }

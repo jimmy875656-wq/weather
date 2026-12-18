@@ -6,39 +6,36 @@
   <meta name="theme-color" content="#070d18" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="通勤氣象共識" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>三峽・板橋 通勤氣象共識小幫手</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d18'/%3E%3Cpath d='M46 34a10 10 0 0 0-9.6-10A13 13 0 0 0 12 29a9 9 0 0 0 2 17.8h30a8 8 0 0 0 2-12.8z' fill='%2338bdf8' fill-opacity='.25' stroke='%2338bdf8' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M22 50l-2 6m12-6l-2 6m12-6l-2 6' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%89%E5%B3%BD%E3%83%BB%E6%9D%BF%E6%A9%8B%20%E9%80%9A%E5%8B%A4%E6%B0%A3%E8%B1%A1%E5%85%B1%E8%AD%98%22%2C%22short_name%22%3A%22%E9%80%9A%E5%8B%A4%E6%B0%A3%E8%B1%A1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070d18%22%2C%22theme_color%22%3A%22%23070d18%22%7D" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1526'/%3E%3Cpath d='M20 40h24a10 10 0 0 0 2-19.8A14 14 0 0 0 18.6 24 8.5 8.5 0 0 0 20 40Z' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 47l-2 6M33 47l-2 6M42 47l-2 6' stroke='%2322d3ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%89%E5%B3%BD%E3%83%BB%E6%9D%BF%E6%A9%8B%20%E9%80%9A%E5%8B%A4%E6%B0%A3%E8%B1%A1%22%2C%22short_name%22%3A%22%E9%80%9A%E5%8B%A4%E6%B0%A3%E8%B1%A1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070d18%22%2C%22theme_color%22%3A%22%23070d18%22%7D" />
   <style>
-    /* ==========================================================================
-       1. 設計系統與全域重置 (深海藍科技深色主題、零外部 CDN)
-       ========================================================================== */
+    /* =========================================================
+       1. 設計系統與全域重置（深海藍科技深色主題，零外部依賴）
+    ========================================================= */
     :root {
       --bg-base: #070d18;
-      --bg-grad-1: rgba(56, 189, 248, 0.13);
-      --bg-grad-2: rgba(34, 211, 238, 0.09);
-      --card-bg: rgba(15, 23, 42, 0.86);
-      --card-inner: rgba(7, 13, 24, 0.7);
-      --border-card: rgba(148, 163, 184, 0.16);
+      --bg-card: rgba(15, 25, 45, 0.82);
+      --bg-card-sub: rgba(20, 33, 58, 0.72);
+      --bg-elevated: rgba(27, 42, 72, 0.85);
+      --border-card: rgba(148, 163, 184, 0.14);
       --border-soft: rgba(148, 163, 184, 0.1);
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --cyan: #38bdf8;
       --cyan-bright: #22d3ee;
-      --blue: #60a5fa;
-      --amber: #fbbf24;
       --green: #34d399;
+      --amber: #fbbf24;
       --rose: #fb7185;
       --radius-xl: 20px;
       --radius-lg: 14px;
       --radius-md: 11px;
-      --radius-full: 9999px;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --radius-full: 999px;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -46,70 +43,438 @@
     }
 
     html, body {
-      width: 100%;
       min-height: 100%;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 6%, var(--bg-grad-1), transparent 42%),
-        radial-gradient(circle at 88% 20%, var(--bg-grad-2), transparent 46%);
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 48%),
+        radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.1) 0%, transparent 45%),
+        linear-gradient(180deg, #091324 0%, #070d18 60%, #050a14 100%);
       background-attachment: fixed;
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       font-size: 14px;
       line-height: 1.45;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     button {
-      font: inherit;
+      font-family: inherit;
       color: inherit;
       background: none;
       border: none;
       cursor: pointer;
     }
 
-    input {
-      font: inherit;
-      color: inherit;
-    }
+    .hidden { display: none !important; }
 
-    svg {
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
-    .no-scrollbar {
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* ==========================================================================
-       2. 主容器與卡片基礎樣式
-       ========================================================================== */
+    /* =========================================================
+       2. 主容器與共用卡片
+    ========================================================= */
     .app-shell {
-      width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
-      padding: 10px 12px 32px;
+      padding: 12px 12px 28px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .glass-card {
-      background: var(--card-bg);
+    .card {
+      background: var(--bg-card);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 13px 14px;
+      padding: 14px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
+    .svg-icon {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       3. 頂部兩列式導覽列（行動版優先，不截斷）
+    ========================================================= */
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pills-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .pills-wrap::-webkit-scrollbar { display: none; }
+
+    .city-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: rgba(24, 36, 59, 0.9);
+      border: 1px solid var(--border-card);
+      color: #cbd5e1;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .city-pill:active { transform: scale(0.96); }
+    .city-pill.active {
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #06283d;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(34, 211, 238, 0.28);
+    }
+    .city-pill .del-chip {
+      margin-left: 2px;
+      opacity: 0.72;
+      font-size: 12px;
+      padding: 0 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .top-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      background: rgba(24, 36, 59, 0.88);
+      border: 1px solid var(--border-card);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.refresh-btn {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .spin {
+      animation: spin360 0.85s linear infinite;
+    }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       4. 三峽 vs 板橋 通勤即時對比條
+    ========================================================= */
+    .commute-card {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .commute-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .commute-side {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .commute-temp {
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .commute-cond {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .commute-vs {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    .commute-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-full);
+      padding: 3px 10px;
+      align-self: flex-start;
+    }
+
+    /* =========================================================
+       5. 主即時氣象共識卡片
+    ========================================================= */
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .main-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .main-city {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .consensus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .consensus-badge.high {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+    }
+    .consensus-badge.mid {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    .consensus-badge.low {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(251, 113, 133, 0.4);
+      color: #fda4af;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .update-time {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .hero-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .hero-icon-box {
+      width: 66px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .hero-temp {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    .hero-cond {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .hero-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .umbrella-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(14, 165, 233, 0.12);
+      color: #e0f2fe;
+    }
+    .umbrella-banner.warn {
+      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fef3c7;
+    }
+    .umbrella-banner.clear {
+      border-color: rgba(52, 211, 153, 0.32);
+      background: rgba(16, 185, 129, 0.11);
+      color: #d1fae5;
+    }
+
+    /* 5家模型平衡 6 欄 Grid（上排 3 張、下排 2 張均分） */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .model-tile {
+      grid-column: span 2;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 9px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+    .model-tile.bottom-wide {
+      grid-column: span 3;
+    }
+    .model-tile.is-rain {
+      border-color: rgba(56, 189, 248, 0.25);
+      background: rgba(18, 36, 64, 0.78);
+    }
+    .model-name {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .model-temp {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .model-mm {
+      font-size: 11.5px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .model-mm.dry {
+      color: var(--text-muted);
+    }
+
+    /* 實況回饋列 */
+    .feedback-wrap {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .feedback-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .learn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      white-space: nowrap;
+    }
+    .feedback-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--border-card);
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .fb-btn:active { transform: scale(0.97); }
+    .fb-btn.selected {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.72);
+      color: #ecfeff;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
+    }
+    .fb-check {
+      color: var(--cyan-bright);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       6. 未來 24 小時（含第 5 張露邊滑動提示）
+    ========================================================= */
     .section-head {
       display: flex;
       align-items: center;
@@ -117,620 +482,101 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-
     .section-title {
-      font-size: 14px;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--text-main);
-      white-space: nowrap;
-    }
-
-    .section-sub {
-      font-size: 12px;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
-    /* ==========================================================================
-       3. 頂部兩列式導覽列
-       ========================================================================== */
-    .top-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .pills-wrap {
-      display: flex;
-      align-items: center;
-      flex-wrap: nowrap;
-      gap: 7px;
-      overflow-x: auto;
-      width: 100%;
-      padding: 1px 0;
-    }
-
-    .city-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 13px;
-      border-radius: var(--radius-full);
-      font-size: 13px;
-      font-weight: 700;
-      flex-shrink: 0;
-      white-space: nowrap;
-      background: rgba(24, 34, 54, 0.92);
-      border: 1px solid var(--border-card);
-      color: #cbd5e1;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .city-pill:active {
-      transform: scale(0.96);
-    }
-
-    .city-pill.active {
-      background: linear-gradient(135deg, #22d3ee, #0284c7);
-      color: #062236;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
-    }
-
-    .pill-del {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      margin-left: 2px;
-      background: rgba(15, 23, 42, 0.28);
-      color: inherit;
-      opacity: 0.85;
-    }
-
-    .pill-del:hover {
-      opacity: 1;
-      background: rgba(251, 113, 133, 0.35);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 7px;
-      width: 100%;
-    }
-
-    .top-actions-group {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 32px;
-      padding: 0 11px;
-      border-radius: var(--radius-md);
-      background: rgba(24, 34, 54, 0.9);
-      border: 1px solid var(--border-card);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .action-btn:active {
-      transform: scale(0.96);
-    }
-
-    .action-btn.accent {
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-    }
-
-    .spin {
-      animation: spin360 0.85s linear infinite;
-    }
-
-    @keyframes spin360 {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* ==========================================================================
-       4. 三峽 vs 板橋 即時通勤對比條
-       ========================================================================== */
-    .commute-card {
-      padding: 9px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .commute-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .commute-side {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .commute-temp {
-      color: var(--cyan);
       font-size: 15px;
       font-weight: 800;
-    }
-
-    .commute-state {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .commute-state.wet {
-      color: #7dd3fc;
-    }
-
-    .commute-vs {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-    }
-
-    .commute-diff-line {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      color: #cbd5e1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* ==========================================================================
-       5. 主即時共識卡片
-       ========================================================================== */
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .hero-loc-wrap {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .hero-loc-name {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .consensus-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
-      border-radius: var(--radius-full);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .badge-high {
-      background: rgba(52, 211, 153, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.34);
-    }
-
-    .badge-mid {
-      background: rgba(251, 191, 36, 0.14);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.34);
-    }
-
-    .badge-low {
-      background: rgba(251, 113, 133, 0.16);
-      color: #fda4af;
-      border: 1px solid rgba(251, 113, 133, 0.36);
-    }
-
-    .hero-time {
-      font-size: 11px;
-      color: var(--text-sub);
       white-space: nowrap;
     }
-
-    .hero-main {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
-    .hero-icon {
-      width: 58px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .hero-metrics {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .hero-temp {
-      font-size: 46px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-desc-line {
-      font-size: 13px;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-top: 3px;
-      white-space: nowrap;
-    }
-
-    .hero-sub-line {
+    .section-sub {
       font-size: 12px;
-      color: var(--text-sub);
+      color: var(--text-secondary);
       white-space: nowrap;
     }
 
-    .verdict-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: var(--radius-lg);
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid var(--border-card);
-      font-size: 13px;
-      font-weight: 700;
-      color: #f1f5f9;
-      margin-bottom: 11px;
-      line-height: 1.35;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .verdict-rain {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.38);
-      color: #e0f2fe;
-    }
-
-    .verdict-warn {
-      background: rgba(251, 191, 36, 0.13);
-      border-color: rgba(251, 191, 36, 0.36);
-      color: #fef3c7;
-    }
-
-    .verdict-clear {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.34);
-      color: #d1fae5;
-    }
-
-    /* 5 家模型平衡網格：6 欄 Grid (上 3 張各 span 2，下 2 張各 span 3) */
-    .models-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 7px;
-      margin-bottom: 11px;
-    }
-
-    .model-card {
-      grid-column: span 2;
-      background: var(--card-inner);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 8px 6px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .model-card:nth-child(4),
-    .model-card:nth-child(5) {
-      grid-column: span 3;
-    }
-
-    @media (min-width: 450px) {
-      .models-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-      .model-card,
-      .model-card:nth-child(4),
-      .model-card:nth-child(5) {
-        grid-column: span 1;
-      }
-    }
-
-    .model-card.wet {
-      background: rgba(56, 189, 248, 0.11);
-      border-color: rgba(56, 189, 248, 0.34);
-    }
-
-    .model-card.offline {
-      opacity: 0.5;
-    }
-
-    .mc-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
-    .mc-icon {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mc-temp {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .mc-rain {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .model-card.wet .mc-rain {
-      color: var(--cyan);
-    }
-
-    /* 實況回饋與分區自動學習區 */
-    .truth-box {
-      border-top: 1px solid var(--border-soft);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .truth-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .truth-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #e2e8f0;
-      white-space: nowrap;
-    }
-
-    .learning-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: var(--radius-full);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      font-size: 11px;
-      font-weight: 700;
-      color: #7dd3fc;
-      white-space: nowrap;
-    }
-
-    .truth-btns {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
-    }
-
-    .truth-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 8px 4px;
-      border-radius: var(--radius-md);
-      background: rgba(24, 34, 54, 0.78);
-      border: 1px solid var(--border-card);
-      font-size: 12px;
-      font-weight: 700;
-      color: #e2e8f0;
-      white-space: nowrap;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .truth-btn:active {
-      transform: scale(0.96);
-    }
-
-    .truth-btn.selected {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--cyan-bright);
-      color: #f0f9ff;
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.3), inset 0 0 0 1px rgba(34, 211, 238, 0.45);
-    }
-
-    .truth-check {
-      display: none;
-      color: var(--cyan-bright);
-      font-size: 11px;
-      font-weight: 800;
-      margin-left: 1px;
-    }
-
-    .truth-btn.selected .truth-check {
-      display: inline-flex;
-    }
-
-    .cooldown-note {
-      font-size: 11px;
-      color: var(--text-sub);
-      display: none;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .cooldown-note.show {
-      display: flex;
-    }
-
-    /* ==========================================================================
-       6. 未來 24 小時逐時共識 (68px 卡片 + 8px 間距 + 右側漸層滑動提示)
-       ========================================================================== */
-    .hourly-wrap {
+    .hourly-outer {
       position: relative;
     }
-
-    .hourly-wrap::after {
+    .hourly-outer::after {
       content: "";
       position: absolute;
       top: 0;
       right: 0;
-      bottom: 4px;
-      width: 28px;
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0), rgba(15, 23, 42, 0.94));
+      width: 26px;
+      height: 100%;
       pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(13, 22, 40, 0.92));
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
     }
-
-    .hourly-strip {
+    .hourly-scroll {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-right: 22px;
       padding-bottom: 4px;
+      padding-right: 22px;
+      scrollbar-width: none;
     }
+    .hourly-scroll::-webkit-scrollbar { display: none; }
 
-    .hour-item {
+    .hour-card {
       flex: 0 0 68px;
-      background: var(--card-inner);
+      background: var(--bg-card-sub);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 9px 5px;
+      padding: 9px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
-
-    .hour-item.wet {
-      border-color: rgba(56, 189, 248, 0.34);
-      background: rgba(56, 189, 248, 0.09);
+    .hour-card.is-now {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(14, 165, 233, 0.14);
     }
-
-    .h-time {
-      font-size: 11px;
-      color: var(--text-sub);
+    .hour-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
     }
-
-    .h-icon {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .h-temp {
-      font-size: 14px;
+    .hour-temp {
+      font-size: 16px;
       font-weight: 800;
     }
-
-    .h-prob {
-      font-size: 11px;
+    .hour-pop {
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--cyan);
-      font-variant-numeric: tabular-nums;
     }
-
-    .h-prob.dry {
-      color: var(--text-muted);
-    }
-
-    .h-bar-bg {
-      width: 44px;
+    .hour-pop.dry { color: var(--text-muted); }
+    .hour-bar-bg {
+      width: 34px;
       height: 4px;
-      border-radius: var(--radius-full);
-      background: rgba(148, 163, 184, 0.16);
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.18);
       overflow: hidden;
     }
-
-    .h-bar-fill {
+    .hour-bar-fill {
       height: 100%;
-      border-radius: var(--radius-full);
-      background: linear-gradient(90deg, #38bdf8, #0284c7);
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0ea5e9, #22d3ee);
     }
 
-    /* ==========================================================================
+    /* =========================================================
        7. 未來 7 天多模型共識預報
-       ========================================================================== */
+    ========================================================= */
     .week-summary {
       display: flex;
       align-items: center;
       gap: 7px;
       padding: 9px 11px;
       border-radius: var(--radius-md);
-      background: rgba(7, 13, 24, 0.72);
+      background: rgba(15, 23, 42, 0.58);
       border: 1px solid var(--border-soft);
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-bottom: 9px;
-      line-height: 1.35;
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin-bottom: 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -739,589 +585,626 @@
     .daily-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
-
-    .day-wrapper {
-      border-radius: var(--radius-md);
-      background: var(--card-inner);
+    .day-item {
+      background: var(--bg-card-sub);
       border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
       overflow: hidden;
     }
-
     .day-row {
       width: 100%;
-      padding: 10px 9px;
+      padding: 10px 10px;
       display: grid;
-      grid-template-columns: 42px 24px 46px minmax(104px, 1fr) 26px 14px;
+      grid-template-columns: 44px 26px 56px 26px 1fr 28px 18px 14px;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       text-align: left;
     }
-
-    .day-label-main {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .day-label-date {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .day-icon {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .day-rain-col {
+    .day-date-col {
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.2;
     }
-
-    .day-prob {
-      font-size: 12px;
+    .day-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .day-md {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .day-pop-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .day-pop {
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--cyan);
-      font-variant-numeric: tabular-nums;
     }
-
-    .day-prob.dry {
-      color: var(--text-sub);
-    }
-
+    .day-pop.dry { color: var(--text-muted); }
     .day-ratio {
       font-size: 10px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       white-space: nowrap;
     }
-
-    .temp-range-wrap {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .t-min {
-      font-size: 11px;
-      color: var(--text-sub);
-      width: 22px;
-      text-align: right;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .t-max {
+    .day-low {
       font-size: 12px;
-      font-weight: 800;
-      color: var(--text-main);
-      width: 24px;
+      color: var(--text-secondary);
       text-align: right;
-      flex-shrink: 0;
       font-variant-numeric: tabular-nums;
     }
-
-    .day-dot-cell {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 10px;
-    }
-
-    .t-bar-track {
-      flex: 1;
-      min-width: 72px;
+    .temp-track {
       height: 6px;
-      border-radius: var(--radius-full);
+      border-radius: 99px;
       background: rgba(148, 163, 184, 0.16);
       position: relative;
       overflow: hidden;
+      margin: 0 3px;
     }
-
-    .t-bar-fill {
+    .temp-fill {
       position: absolute;
       top: 0;
-      bottom: 0;
-      min-width: 14px;
-      border-radius: var(--radius-full);
+      height: 100%;
+      border-radius: 99px;
       background: linear-gradient(90deg, #38bdf8, #fbbf24, #fb7185);
+      min-width: 12%;
     }
-
-    .dot {
-      display: inline-block;
+    .day-high {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-dot-cell {
+      display: flex;
+      justify-content: center;
+      padding-left: 6px;
+    }
+    .dot-ind {
       width: 7px;
       height: 7px;
       border-radius: 50%;
     }
-
-    .dot-green { background: var(--green); }
-    .dot-yellow { background: var(--amber); }
-    .dot-red { background: var(--rose); }
-
-    .day-arrow {
+    .dot-ind.high { background: var(--green); }
+    .dot-ind.mid { background: var(--amber); }
+    .dot-ind.low { background: var(--rose); }
+    .day-chev {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       color: var(--text-muted);
       transition: transform 0.2s ease;
     }
-
-    .day-wrapper.open .day-arrow {
-      transform: rotate(180deg);
-    }
+    .day-item.open .day-chev { transform: rotate(180deg); }
 
     .day-detail {
       display: none;
-      padding: 8px 11px 11px;
       border-top: 1px solid var(--border-soft);
-      background: rgba(7, 13, 24, 0.68);
+      padding: 8px 10px 10px;
+      background: rgba(9, 16, 30, 0.55);
+    }
+    .day-item.open .day-detail { display: block; }
+    .day-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .dd-cell {
+      background: rgba(20, 33, 58, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 6px 3px;
+      display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .day-wrapper.open .day-detail {
-      display: flex;
-    }
-
-    .detail-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      gap: 6px;
+      gap: 3px;
+      font-size: 11px;
     }
-
-    .detail-name {
-      color: #cbd5e1;
-      font-weight: 700;
-      width: 76px;
-      flex-shrink: 0;
-    }
-
-    .detail-cond {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-sub);
-      flex: 1;
-      min-width: 0;
-      white-space: nowrap;
-    }
-
-    .detail-temp {
-      font-weight: 700;
-      color: var(--text-main);
-      width: 60px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .detail-mm {
-      font-weight: 700;
-      width: 52px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
+    .dd-name { color: var(--text-secondary); font-weight: 600; }
+    .dd-temp { font-weight: 800; font-size: 11px; white-space: nowrap; }
+    .dd-mm { font-size: 10px; color: var(--cyan); }
+    .dd-mm.dry { color: var(--text-muted); }
 
     .legend-row {
       display: flex;
-      align-items: center;
       justify-content: flex-end;
+      align-items: center;
       gap: 12px;
       margin-top: 9px;
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
-
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
-    /* ==========================================================================
-       8. 底部診斷列與 Widget 精簡模式
-       ========================================================================== */
-    .footer-card {
-      padding: 11px 13px;
+    /* =========================================================
+       8. 底部連線診斷與小工具切換
+    ========================================================= */
+    .diag-card {
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
-
-    .diag-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-sub);
-      flex-wrap: wrap;
+    .diag-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
     }
-
-    .diag-error {
-      font-size: 11px;
-      color: #fda4af;
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.3);
-      border-radius: var(--radius-md);
-      padding: 6px 9px;
-      display: none;
-      word-break: break-all;
-    }
-
-    .diag-error.show {
-      display: block;
-    }
-
     .diag-chips {
       display: flex;
-      align-items: center;
-      gap: 5px;
       flex-wrap: wrap;
+      gap: 6px;
     }
-
     .diag-chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
+      gap: 5px;
+      padding: 4px 9px;
       border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 600;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border-soft);
-      font-size: 11px;
+      color: #cbd5e1;
     }
+    .diag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .diag-dot.ok { background: var(--green); }
+    .diag-dot.fail { background: var(--rose); }
 
     .widget-toggle-btn {
       width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 12px;
-      border-radius: var(--radius-md);
-      background: rgba(24, 34, 54, 0.9);
-      border: 1px solid var(--border-card);
-      font-size: 12px;
-      font-weight: 700;
-      color: #cbd5e1;
+    }
+    .widget-toggle-btn:active { transform: scale(0.98); }
+
+    /* =========================================================
+       9. 升級版小工具精簡模式 (?widget=1 & ?widget=1&city=banqiao)
+       - 網址直接帶 ?widget=1 時自動隱藏頂部返回列，零重疊、零多餘留白
+       - 一屏整合：雙城通勤對比 + 帶傘建議 + 未來 4 小時雨勢 + 5 模型燈號 + 未來 4 天
+    ========================================================= */
+    body.is-widget {
+      background-attachment: scroll;
+    }
+    body.is-widget .app-shell {
+      display: none !important;
+    }
+    .widget-shell {
+      display: none;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 6px;
+    }
+    body.is-widget .widget-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    /* Widget 專用：5 家迷你燈號 + 未來 4 天迷你預報條 */
-    .widget-mini-models {
-      display: none;
+    /* 僅在網頁內點「切換預覽」時顯示的控制列，網址 ?widget=1 直接隱藏 */
+    .widget-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 2px;
+    }
+    .wp-city-group {
+      display: flex;
+      gap: 6px;
+    }
+    .wp-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(24, 36, 59, 0.9);
+      border: 1px solid var(--border-card);
+      color: #cbd5e1;
+    }
+    .wp-chip.active {
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #06283d;
+      border-color: transparent;
+    }
+    .wp-exit {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .widget-card {
+      background: rgba(11, 20, 38, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+    }
+
+    /* 預留右上角給 WebWidget 懸浮按鈕，更新時間放左側群組避免重疊 */
+    .w-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-right: 26px;
+    }
+    .w-top-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .w-city {
+      font-size: 18px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .w-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .w-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .w-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .w-temp {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .w-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .w-cond {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .w-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* 雙城對比 + 帶傘合併緊湊區 */
+    .w-status-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .w-umbrella {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       padding: 7px 10px;
-      border-radius: var(--radius-md);
-      background: var(--card-inner);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 8px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(14, 165, 233, 0.12);
+      color: #e0f2fe;
     }
-
-    .w-mod-dot {
+    .w-umbrella.warn {
+      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fef3c7;
+    }
+    .w-umbrella.clear {
+      border-color: rgba(52, 211, 153, 0.32);
+      background: rgba(16, 185, 129, 0.11);
+      color: #d1fae5;
+    }
+    .w-umbrella-left {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      min-width: 0;
+    }
+    .w-commute-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(20, 33, 58, 0.72);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+    }
+    .w-commute-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .w-commute-diff {
+      font-size: 11px;
+      color: #7dd3fc;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 小工具未來 4 小時逐時雨勢 */
+    .w-block-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 11px;
       font-weight: 700;
-      color: #cbd5e1;
+      color: var(--text-secondary);
+      margin-bottom: -4px;
+      padding: 0 2px;
     }
-
-    .widget-4day {
-      display: none;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .w-4h-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-soft);
     }
-
-    .w4-item {
-      background: var(--card-inner);
+    .w-4h-cell {
+      background: rgba(18, 30, 52, 0.76);
       border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 7px 4px;
-      text-align: center;
+      border-radius: 11px;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
     }
-
-    .w4-day { font-size: 11px; color: var(--text-sub); font-weight: 700; }
-    .w4-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
-    .w4-temp { font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .w4-prob { font-size: 10px; color: var(--cyan); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-    body.widget-mode .app-shell {
-      max-width: 400px;
-      padding: 8px;
-      gap: 8px;
+    .w-4h-cell.now {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: rgba(14, 165, 233, 0.13);
     }
+    .w-4h-time { font-size: 10.5px; color: var(--text-secondary); font-weight: 600; }
+    .w-4h-temp { font-size: 13px; font-weight: 800; }
+    .w-4h-pop { font-size: 11px; font-weight: 700; color: var(--cyan); }
+    .w-4h-pop.dry { color: var(--text-muted); }
 
-    body.widget-mode .hide-in-widget {
-      display: none !important;
-    }
-
-    body.widget-mode .widget-mini-models {
-      display: flex;
-    }
-
-    body.widget-mode .widget-4day {
+    /* 小工具 5 家模型燈號列 */
+    .w-models-bar {
       display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid var(--border-soft);
     }
-
-    body.widget-mode .hero-temp {
-      font-size: 54px;
+    .w-m-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
     }
-
-    body.widget-mode .verdict-box {
-      font-size: 14px;
-      margin-bottom: 8px;
+    .w-m-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
+    .w-m-dot.rain { background: var(--cyan); box-shadow: 0 0 6px rgba(56, 189, 248, 0.6); }
+    .w-m-dot.dry { background: var(--green); }
+    .w-m-dot.off { background: var(--text-muted); }
 
-    .widget-exit-bar {
-      display: none;
-      justify-content: flex-end;
+    /* 小工具未來 4 天迷你預報 */
+    .w-4d-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
-
-    body.widget-mode .widget-exit-bar {
+    .w-4d-cell {
+      background: rgba(18, 30, 52, 0.76);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 7px 4px;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
     }
+    .w-4d-name { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
+    .w-4d-hl { font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .w-4d-pop { font-size: 11px; font-weight: 700; color: var(--cyan); }
+    .w-4d-pop.dry { color: var(--text-muted); }
 
-    /* ==========================================================================
-       9. 彈窗與 Toast
-       ========================================================================== */
+    /* =========================================================
+       10. 彈窗（新增地點 / 命中率與重置）與提示 Toast
+    ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.72);
       backdrop-filter: blur(6px);
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
+    .modal-box {
       width: 100%;
-      max-width: 420px;
-      background: #0f172a;
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-xl);
+      max-width: 390px;
+      background: #0e1a30;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
       padding: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      max-height: 85vh;
-      overflow-y: auto;
+      gap: 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
-
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
-
-    .modal-title {
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(30, 41, 59, 0.85);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 15px;
-      font-weight: 800;
+      justify-content: center;
+      color: var(--text-secondary);
     }
-
     .search-row {
       display: flex;
-      gap: 7px;
+      gap: 8px;
     }
-
     .search-input {
       flex: 1;
       height: 38px;
-      padding: 0 11px;
       border-radius: var(--radius-md);
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid var(--border-card);
-      font-size: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(7, 13, 24, 0.85);
+      color: var(--text-primary);
+      padding: 0 12px;
+      font-size: 14px;
       outline: none;
     }
-
-    .search-input:focus {
-      border-color: var(--cyan);
-    }
-
-    .search-btn {
-      height: 38px;
+    .search-input:focus { border-color: var(--cyan); }
+    .primary-btn {
       padding: 0 14px;
+      height: 38px;
       border-radius: var(--radius-md);
-      background: var(--cyan);
-      color: #062236;
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #06283d;
       font-weight: 800;
       font-size: 13px;
       white-space: nowrap;
     }
-
-    .preset-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .preset-chip {
-      padding: 5px 10px;
-      border-radius: var(--radius-full);
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid var(--border-soft);
-      font-size: 12px;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-
-    .list-box {
+    .search-results {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
     }
-
-    .list-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: var(--radius-md);
-      background: rgba(30, 41, 59, 0.65);
-      border: 1px solid var(--border-soft);
-      font-size: 13px;
-    }
-
-    .mini-btn {
-      padding: 4px 10px;
-      border-radius: var(--radius-md);
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      white-space: nowrap;
-    }
-
-    .mini-btn.danger {
-      background: rgba(251, 113, 133, 0.14);
-      color: #fda4af;
-      border-color: rgba(251, 113, 133, 0.34);
-    }
-
-    .learn-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 9px 11px;
-      border-radius: var(--radius-md);
-      background: rgba(7, 13, 24, 0.72);
-      border: 1px solid var(--border-soft);
-    }
-
-    .learn-row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-    }
-
-    .learn-name {
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .learn-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--text-sub);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .learn-weight {
-      padding: 1px 6px;
-      border-radius: var(--radius-full);
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      font-weight: 700;
-    }
-
-    .learn-bar-bg {
+    .result-item {
       width: 100%;
-      height: 5px;
-      border-radius: var(--radius-full);
-      background: rgba(148, 163, 184, 0.15);
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: rgba(20, 33, 58, 0.78);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .result-name { font-size: 13.5px; font-weight: 700; }
+    .result-sub { font-size: 11.5px; color: var(--text-secondary); }
+
+    .learn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .learn-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 52px 46px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .learn-bar-bg {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
       overflow: hidden;
     }
-
     .learn-bar-fill {
       height: 100%;
-      border-radius: var(--radius-full);
-      background: linear-gradient(90deg, #38bdf8, #34d399);
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0ea5e9, #34d399);
     }
-
-    .reset-btn {
+    .learn-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .danger-btn {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: var(--radius-md);
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.35);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      background: rgba(244, 63, 94, 0.14);
       color: #fda4af;
       font-size: 13px;
       font-weight: 700;
-      text-align: center;
-    }
-
-    .reset-btn.confirm {
-      background: rgba(251, 113, 133, 0.28);
-      border-color: var(--rose);
-      color: #fff1f2;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(14px);
-      background: rgba(15, 23, 42, 0.96);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      color: #f8fafc;
-      padding: 9px 15px;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      padding: 9px 16px;
       border-radius: var(--radius-full);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: all 0.22s ease;
       z-index: 200;
       max-width: 90vw;
       text-align: center;
     }
-
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -1329,502 +1212,538 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- 1. 頂部兩列式導覽列 -->
-    <header class="top-bar hide-in-widget">
-      <div id="location-pills" class="pills-wrap no-scrollbar"></div>
+  <!-- ==================== 完整模式 ==================== -->
+  <main class="app-shell" id="fullApp">
+    <!-- 頂部兩列導覽 -->
+    <header class="top-bar">
+      <div class="pills-wrap" id="cityPills"></div>
       <div class="top-actions">
-        <div class="top-actions-group">
-          <button id="btn-geolocate" class="action-btn" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-            定位
+        <div class="top-actions-left">
+          <button class="icon-btn" id="btnLocate" type="button">
+            <span id="icoLocate"></span>定位
           </button>
-          <button id="btn-open-modal" class="action-btn" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            地點
+          <button class="icon-btn" id="btnAddCity" type="button">
+            <span id="icoPlus"></span>地點
           </button>
         </div>
-        <button id="btn-refresh" class="action-btn accent" type="button">
-          <svg id="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
-          更新
+        <button class="icon-btn refresh-btn" id="btnRefresh" type="button">
+          <span id="icoRefresh"></span>更新
         </button>
       </div>
     </header>
 
-    <!-- 小工具模式退出列 -->
-    <div class="widget-exit-bar">
-      <button id="btn-exit-widget" class="action-btn" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
-        回到完整版
-      </button>
-    </div>
-
-    <!-- 2. 三峽 vs 板橋 即時通勤對比條 -->
-    <section class="glass-card commute-card hide-in-widget" aria-label="三峽與板橋即時對比">
+    <!-- 三峽 vs 板橋 通勤即時對比 -->
+    <section class="card commute-card" id="commuteCard">
       <div class="commute-row">
         <div class="commute-side">
           <span>三峽</span>
-          <span id="cmp-sanxia-icon"></span>
-          <span id="cmp-sanxia-temp" class="commute-temp">--°</span>
-          <span id="cmp-sanxia-state" class="commute-state">讀取中</span>
+          <span id="cmpSxIcon"></span>
+          <span class="commute-temp" id="cmpSxTemp">--°</span>
+          <span class="commute-cond" id="cmpSxCond">讀取中</span>
         </div>
         <span class="commute-vs">VS</span>
         <div class="commute-side">
           <span>板橋</span>
-          <span id="cmp-banqiao-icon"></span>
-          <span id="cmp-banqiao-temp" class="commute-temp">--°</span>
-          <span id="cmp-banqiao-state" class="commute-state">讀取中</span>
+          <span id="cmpBqIcon"></span>
+          <span class="commute-temp" id="cmpBqTemp">--°</span>
+          <span class="commute-cond" id="cmpBqCond">讀取中</span>
         </div>
       </div>
-      <div id="cmp-diff-line" class="commute-diff-line">正在比對三峽與板橋即時天氣...</div>
+      <div class="commute-note" id="cmpNote">正在比對三峽與板橋即時天氣...</div>
     </section>
 
-    <!-- 3. 主即時共識卡片 -->
-    <main class="glass-card">
-      <div class="hero-top">
-        <div class="hero-loc-wrap">
-          <h1 id="hero-loc-name" class="hero-loc-name">三峽</h1>
-          <span id="hero-badge" class="consensus-badge badge-high">讀取中</span>
-        </div>
-        <span id="hero-time" class="hero-time">更新中...</span>
-      </div>
-
-      <div class="hero-main">
-        <div id="hero-icon" class="hero-icon"></div>
-        <div class="hero-metrics">
-          <div id="hero-temp" class="hero-temp">--°</div>
-          <div id="hero-desc-line" class="hero-desc-line">正在整合 5 家國際氣象模型</div>
-          <div id="hero-sub-line" class="hero-sub-line">高低 --° / --° ・ 降雨共識 --%</div>
-        </div>
-      </div>
-
-      <div id="verdict-box" class="verdict-box">正在計算通勤帶傘建議...</div>
-
-      <!-- Widget 專用：5 家迷你燈號列 -->
-      <div id="widget-mini-models" class="widget-mini-models"></div>
-
-      <!-- 5 家氣象模型平衡網格 -->
-      <div id="models-grid" class="models-grid hide-in-widget"></div>
-
-      <!-- 實況回饋與分區自動學習區 -->
-      <div class="truth-box hide-in-widget">
-        <div class="truth-head">
-          <span class="truth-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-            現在窗外其實是？
+    <!-- 主即時氣象共識卡片 -->
+    <section class="card">
+      <div class="main-header">
+        <div class="main-title-wrap">
+          <h1 class="main-city" id="mainCity">三峽</h1>
+          <span class="consensus-badge high" id="mainBadge">
+            <span class="badge-dot"></span><span id="mainBadgeText">讀取中</span>
           </span>
-          <button id="btn-open-learning" class="learning-btn" type="button">三峽學習：0 筆 ▸</button>
         </div>
-        <div class="truth-btns">
-          <button class="truth-btn" data-truth="dry" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
-            沒下雨/晴<span class="truth-check">✓</span>
-          </button>
-          <button class="truth-btn" data-truth="drizzle" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15h-1.3A5 5 0 1 0 7 14.5H6a4 4 0 0 0 0 8h12a3.5 3.5 0 0 0 0-7z"/></svg>
-            陰天微飄<span class="truth-check">✓</span>
-          </button>
-          <button class="truth-btn" data-truth="rain" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13a4 4 0 0 0-3.8-4A5.5 5.5 0 0 0 2 11a4 4 0 0 0 1 7.9h12.5a3.5 3.5 0 0 0 .5-5.9z"/><path d="M8 19l-1 3m5-3l-1 3m5-3l-1 3"/></svg>
-            正在下雨<span class="truth-check">✓</span>
-          </button>
-        </div>
-        <div id="cooldown-note" class="cooldown-note"></div>
+        <span class="update-time" id="mainUpdate">更新中...</span>
       </div>
 
-      <!-- Widget 專用：未來 4 天迷你預報條 -->
-      <div id="widget-4day" class="widget-4day"></div>
-    </main>
-
-    <!-- 4. 未來 24 小時逐時共識 -->
-    <section class="glass-card hide-in-widget">
-      <div class="section-head">
-        <h2 class="section-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          未來 24 小時
-        </h2>
-        <span id="hourly-highlight" class="section-sub">載入中...</span>
+      <div class="hero-block">
+        <div class="hero-icon-box" id="mainIcon"></div>
+        <div class="hero-metrics">
+          <div class="hero-temp" id="mainTemp">--°</div>
+          <div class="hero-cond" id="mainCond">正在整合 5 家國際氣象模型</div>
+          <div class="hero-sub" id="mainSub">高低 --° / --° · 降雨共識 --%</div>
+        </div>
       </div>
-      <div class="hourly-wrap">
-        <div id="hourly-strip" class="hourly-strip no-scrollbar"></div>
+
+      <div class="umbrella-banner" id="umbrellaBanner">
+        <span id="icoUmbrella"></span>
+        <span id="umbrellaText">正在計算通勤帶傘建議...</span>
+      </div>
+
+      <!-- 5 家模型 3+2 平衡網格 -->
+      <div class="models-grid" id="modelsGrid"></div>
+
+      <!-- 現場實況自動學習回饋 -->
+      <div class="feedback-wrap">
+        <div class="feedback-head">
+          <span class="feedback-label"><span id="icoEye"></span>現在窗外其實是？</span>
+          <button class="learn-pill" id="btnLearnStats" type="button">三峽學習：0 筆 ▸</button>
+        </div>
+        <div class="feedback-btns" id="feedbackBtns">
+          <button class="fb-btn" data-choice="dry" type="button"></button>
+          <button class="fb-btn" data-choice="drizzle" type="button"></button>
+          <button class="fb-btn" data-choice="rain" type="button"></button>
+        </div>
       </div>
     </section>
 
-    <!-- 5. 未來 7 天多模型共識預報 -->
-    <section class="glass-card hide-in-widget">
+    <!-- 未來 24 小時共識 -->
+    <section class="card">
       <div class="section-head">
-        <h2 class="section-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4m8-4v4M3 10h18"/></svg>
-          未來 7 天預報
-        </h2>
+        <h2 class="section-title"><span id="icoClock"></span>未來 24 小時</h2>
+        <span class="section-sub" id="hourlySub">載入中...</span>
+      </div>
+      <div class="hourly-outer">
+        <div class="hourly-scroll" id="hourlyScroll"></div>
+      </div>
+    </section>
+
+    <!-- 未來 7 天預報 -->
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title"><span id="icoCal"></span>未來 7 天預報</h2>
         <span class="section-sub">點看明細</span>
       </div>
-      <div id="week-summary" class="week-summary">正在整理未來一週降雨趨勢...</div>
-      <div id="daily-list" class="daily-list"></div>
+      <div class="week-summary" id="weekSummary">正在整理未來一週降雨趨勢...</div>
+      <div class="daily-list" id="dailyList"></div>
       <div class="legend-row">
-        <span class="legend-item"><span class="dot dot-green"></span>一致</span>
-        <span class="legend-item"><span class="dot dot-yellow"></span>微歧</span>
-        <span class="legend-item"><span class="dot dot-red"></span>分歧</span>
+        <span class="legend-item"><span class="dot-ind high"></span>一致</span>
+        <span class="legend-item"><span class="dot-ind mid"></span>微歧</span>
+        <span class="legend-item"><span class="dot-ind low"></span>分歧</span>
       </div>
     </section>
 
-    <!-- 6. 底部連線診斷與小工具切換 -->
-    <footer class="glass-card footer-card hide-in-widget">
-      <div class="diag-line">
-        <span id="diag-status">模型連線中...</span>
-        <div id="diag-chips" class="diag-chips"></div>
-      </div>
-      <div id="diag-error" class="diag-error"></div>
-      <button id="btn-toggle-widget" class="widget-toggle-btn" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
-        切換小工具精簡預覽 (?widget=1)
+    <!-- 底部模型連線狀態與小工具預覽切換 -->
+    <section class="card diag-card">
+      <div class="diag-title" id="diagTitle">模型連線中...</div>
+      <div class="diag-chips" id="diagChips"></div>
+      <button class="widget-toggle-btn" id="btnWidgetPreview" type="button">
+        <span id="icoWidget"></span>切換小工具精簡預覽 (?widget=1)
       </button>
-    </footer>
-  </div>
+    </section>
+  </main>
 
-  <!-- 7. 新增與管理地點彈窗 -->
-  <div id="loc-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loc-modal-title">
-    <div class="modal-panel">
+  <!-- ==================== 升級版小工具精簡模式 ==================== -->
+  <section class="widget-shell" id="widgetApp">
+    <!-- 僅在網頁內點預覽時顯示；網址直接帶 ?widget=1 時自動隱藏 -->
+    <div class="widget-preview-bar hidden" id="widgetPreviewBar">
+      <div class="wp-city-group">
+        <button class="wp-chip active" id="wpBtnSx" type="button">三峽</button>
+        <button class="wp-chip" id="wpBtnBq" type="button">板橋</button>
+      </div>
+      <button class="wp-exit" id="btnExitWidget" type="button">↩ 回到完整版</button>
+    </div>
+
+    <div class="widget-card">
+      <div class="w-top">
+        <div class="w-top-left">
+          <span class="w-city" id="wCity">三峽</span>
+          <span class="consensus-badge high" id="wBadge">
+            <span class="badge-dot"></span><span id="wBadgeText">載入中</span>
+          </span>
+          <span class="w-time" id="wTime">--:--</span>
+        </div>
+      </div>
+
+      <div class="w-hero">
+        <div class="w-hero-left">
+          <div id="wIcon"></div>
+          <div class="w-temp" id="wTemp">--°</div>
+          <div class="w-meta">
+            <div class="w-cond" id="wCond">整合 5 模型中...</div>
+            <div class="w-sub" id="wSub">高低 --° / --° · 共識 --%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-status-stack">
+        <div class="w-umbrella" id="wUmbrella">
+          <span class="w-umbrella-left"><span id="wIcoUmb"></span><span id="wUmbText">計算帶傘建議...</span></span>
+        </div>
+        <div class="w-commute-strip" id="wCommuteStrip">
+          <span class="w-commute-pair" id="wCommutePair">通勤對比載入中...</span>
+          <span class="w-commute-diff" id="wCommuteDiff"></span>
+        </div>
+      </div>
+
+      <div class="w-block-label">
+        <span>未來 4 小時雨勢</span>
+        <span id="w4hHint"></span>
+      </div>
+      <div class="w-4h-grid" id="w4hGrid"></div>
+
+      <div class="w-models-bar" id="wModelsBar"></div>
+
+      <div class="w-block-label">
+        <span>未來 4 天共識</span>
+        <span id="w4dHint"></span>
+      </div>
+      <div class="w-4d-grid" id="w4dGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 新增地點彈窗 ==================== -->
+  <div class="modal-backdrop hidden" id="addModal">
+    <div class="modal-box">
       <div class="modal-head">
-        <h3 id="loc-modal-title" class="modal-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-          新增或管理地點
-        </h3>
-        <button id="btn-close-loc-modal" class="action-btn" type="button">關閉</button>
+        <h3 class="modal-title">新增常去地點</h3>
+        <button class="modal-close" id="closeAddModal" type="button">✕</button>
       </div>
       <div class="search-row">
-        <input id="search-input" class="search-input" type="text" placeholder="輸入城市或行政區（如：信義區、桃園）" />
-        <button id="btn-search-city" class="search-btn" type="button">搜尋</button>
+        <input class="search-input" id="citySearchInput" type="text" placeholder="輸入地區名稱，如：中和、土城、台北" />
+        <button class="primary-btn" id="btnDoSearch" type="button">搜尋</button>
       </div>
-      <div class="section-sub">常用通勤站點快速釘選：</div>
-      <div id="preset-chips" class="preset-chips"></div>
-      <div id="search-results" class="list-box"></div>
-      <div class="section-sub" style="margin-top:2px;">已釘選地點：</div>
-      <div id="pinned-list" class="list-box"></div>
+      <div class="search-results" id="searchResults">
+        <div class="learn-note">輸入地區名稱後按搜尋，即可釘選至頂部快速切換。</div>
+      </div>
     </div>
   </div>
 
-  <!-- 8. 分區學習命中率排行與重置彈窗 -->
-  <div id="learn-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="learn-modal-title">
-    <div class="modal-panel">
+  <!-- ==================== 自動學習統計彈窗 ==================== -->
+  <div class="modal-backdrop hidden" id="learnModal">
+    <div class="modal-box">
       <div class="modal-head">
-        <h3 id="learn-modal-title" class="modal-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-          <span id="learn-modal-heading">本區模型命中率</span>
-        </h3>
-        <button id="btn-close-learn-modal" class="action-btn" type="button">關閉</button>
+        <h3 class="modal-title" id="learnModalTitle">三峽 模型命中率</h3>
+        <button class="modal-close" id="closeLearnModal" type="button">✕</button>
       </div>
-      <div class="section-sub" style="white-space:normal;line-height:1.45;">
-        採貝氏平滑權重（0.6x～1.4x），同一地點 30 分鐘內重複點擊僅會覆蓋更新本次判斷，防止連點洗分。
-      </div>
-      <div id="learn-stats-list" class="list-box"></div>
-      <button id="btn-reset-learning" class="reset-btn" type="button">重置本區學習紀錄</button>
+      <div class="learn-list" id="learnList"></div>
+      <div class="learn-note" id="learnNote"></div>
+      <button class="danger-btn" id="btnResetLearn" type="button">重置此地區學習紀錄</button>
     </div>
   </div>
 
-  <!-- Toast 訊息盒 -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
     (function () {
       'use strict';
 
-      /* ========================================================================
-         0. 全域錯誤監聽 (發生任何非預期錯誤時顯示在底部診斷列，絕不白屏卡死)
-         ======================================================================== */
-      function reportFatalError(msg) {
-        const errEl = document.getElementById('diag-error');
-        if (errEl) {
-          errEl.textContent = '系統診斷：' + msg;
-          errEl.classList.add('show');
-        }
-      }
+      /* =========================================================
+         1. 常數設定與預設地點（三峽 / 板橋）
+      ========================================================= */
+      const DEFAULT_CITIES = [
+        { id: 'sanxia', name: '三峽', lat: 24.9347, lon: 121.3689, pinned: true },
+        { id: 'banqiao', name: '板橋', lat: 25.0143, lon: 121.4672, pinned: true }
+      ];
 
-      window.onerror = function (message, source, lineno) {
-        reportFatalError(String(message) + ' (line ' + lineno + ')');
-        return false;
-      };
-
-      /* ========================================================================
-         1. SVG 圖示庫 (統一雙色線條風格，零系統 Emoji)
-         ======================================================================== */
-      const SVG = {
-        pin: function (color, size) {
-          const c = color || 'currentColor';
-          const s = size || 13;
-          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>';
-        },
-        close: function (size) {
-          const s = size || 10;
-          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
-        },
-        umbrella: function (color, size) {
-          const c = color || '#38bdf8';
-          const s = size || 16;
-          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 0 0-20 0Z" fill="' + c + '" fill-opacity="0.16"/><path d="M12 2v10m0 0v6a2 2 0 0 1-4 0"/></svg>';
-        },
-        chevron: function (size) {
-          const s = size || 13;
-          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-        },
-        spark: function (color, size) {
-          const c = color || '#38bdf8';
-          const s = size || 13;
-          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>';
-        },
-        weather: function (type, size) {
-          const s = size || 24;
-          if (type === 'clear') {
-            return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6.2" fill="#fbbf24" fill-opacity="0.24" stroke="#fbbf24" stroke-width="2.2"/><path d="M16 4v3m0 18v3M4 16h3m18 0h3M7.5 7.5l2.1 2.1m12.8 12.8l2.1 2.1M24.5 7.5l-2.1 2.1M9.6 22.4l-2.1 2.1" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round"/></svg>';
-          }
-          if (type === 'partly') {
-            return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><circle cx="12.5" cy="12" r="4.5" fill="#fbbf24" fill-opacity="0.22" stroke="#fbbf24" stroke-width="2"/><path d="M12.5 4.5v1.8M5 12h1.8M7.2 6.7l1.3 1.3M17.8 6.7l-1.3 1.3" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round"/><path d="M24.5 24H11a5 5 0 0 1-.4-10 6.5 6.5 0 0 1 12.4 1.8A4.2 4.2 0 0 1 24.5 24z" fill="#60a5fa" fill-opacity="0.22" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round"/></svg>';
-          }
-          if (type === 'overcast') {
-            return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><path d="M24 23H9.5a5.2 5.2 0 0 1-.5-10.4 7 7 0 0 1 13.4 1.6A4.5 4.5 0 0 1 24 23z" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/></svg>';
-          }
-          if (type === 'drizzle') {
-            return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><path d="M23.5 19.5H9.5a4.8 4.8 0 0 1-.4-9.6 6.5 6.5 0 0 1 12.5 1.5A4.1 4.1 0 0 1 23.5 19.5z" fill="#38bdf8" fill-opacity="0.18" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 23.5l-1 2.8m6-2.8l-1 2.8m6-2.8l-1 2.8" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round"/></svg>';
-          }
-          if (type === 'thunder') {
-            return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><path d="M23.5 18.5H9.5a4.8 4.8 0 0 1-.4-9.6 6.5 6.5 0 0 1 12.5 1.5A4.1 4.1 0 0 1 23.5 18.5z" fill="#60a5fa" fill-opacity="0.2" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 18.5l-2.5 5h3l-1.8 4.5" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 22.5l-1 3m13-3l-1 3" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>';
-          }
-          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none"><path d="M23.5 18.5H9.5a4.8 4.8 0 0 1-.4-9.6 6.5 6.5 0 0 1 12.5 1.5A4.1 4.1 0 0 1 23.5 18.5z" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 22l-1.4 4.2m6.6-4.2l-1.4 4.2m6.6-4.2l-1.4 4.2" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/></svg>';
-        }
-      };
-
-      /* ========================================================================
-         2. 常數與模型設定
-         ======================================================================== */
       const MODELS = [
-        { slug: 'ecmwf_ifs025',  fallback: 'ecmwf_ifs04', short: '歐洲',   name: '歐洲 ECMWF' },
-        { slug: 'jma_seamless',  fallback: 'jma_gsm',     short: '日本',   name: '日本 JMA' },
-        { slug: 'gfs_seamless',  fallback: 'gfs_global',  short: '美國',   name: '美國 GFS' },
-        { slug: 'icon_seamless', fallback: 'icon_global', short: '德國',   name: '德國 ICON' },
-        { slug: 'gem_seamless',  fallback: 'gem_global',  short: '加拿大', name: '加拿大 GEM' }
+        { id: 'ecmwf', name: '歐洲', primary: 'ecmwf_ifs025', fallback: 'ecmwf_ifs' },
+        { id: 'jma',   name: '日本', primary: 'jma_seamless', fallback: 'jma_msm' },
+        { id: 'gfs',   name: '美國', primary: 'gfs_seamless', fallback: 'gfs_global' },
+        { id: 'icon',  name: '德國', primary: 'icon_seamless', fallback: 'icon_global' },
+        { id: 'gem',   name: '加拿大', primary: 'gem_seamless', fallback: 'gem_global' }
       ];
-
-      const DEFAULT_LOCATIONS = [
-        { id: 'sanxia',  name: '三峽', lat: 24.9347, lon: 121.3689, locked: true },
-        { id: 'banqiao', name: '板橋', lat: 25.0119, lon: 121.4628, locked: true }
-      ];
-
-      const QUICK_PRESETS = [
-        { id: 'preset_taipei',   name: '台北車站', lat: 25.0478, lon: 121.5170 },
-        { id: 'preset_tucheng',  name: '土城',     lat: 24.9722, lon: 121.4433 },
-        { id: 'preset_zhonghe',  name: '中和',     lat: 24.9994, lon: 121.4988 },
-        { id: 'preset_shulin',   name: '樹林',     lat: 24.9906, lon: 121.4206 },
-        { id: 'preset_taoyuan',  name: '桃園',     lat: 24.9936, lon: 121.3010 }
-      ];
-
-      const STORAGE_KEYS = {
-        LOCATIONS: 'commute_weather_locs_v6',
-        LAST_LOC:  'commute_weather_last_v6',
-        LEARNING:  'commute_weather_learn_v6'
-      };
 
       const CACHE_TTL_MS = 5 * 60 * 1000;
       const COOLDOWN_MS = 30 * 60 * 1000;
-      const FETCH_TIMEOUT_MS = 8000;
+      const STORAGE_KEY_CITIES = 'commute_wx_cities_v3';
+      const STORAGE_KEY_LEARN  = 'commute_wx_learn_v3';
 
-      /* ========================================================================
-         3. 沙盒安全儲存 (localStorage + 記憶體備援)
-         ======================================================================== */
+      /* 沙盒安全儲存（localStorage 失敗時自動退回記憶體） */
       const memStore = {};
-      const safeStorage = {
-        get: function (key) {
-          try {
-            const v = window.localStorage.getItem(key);
-            return v !== null ? v : (key in memStore ? memStore[key] : null);
-          } catch (_) {
-            return key in memStore ? memStore[key] : null;
-          }
-        },
-        set: function (key, val) {
-          memStore[key] = val;
-          try {
-            window.localStorage.setItem(key, val);
-          } catch (_) {}
+      function safeGet(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return key in memStore ? memStore[key] : fallback;
         }
-      };
-
-      /* ========================================================================
-         4. 狀態管理
-         ======================================================================== */
-      const state = {
-        locations: loadLocations(),
-        currentLoc: null,
-        learning: loadLearning(),
-        cache: {},
-        toastTimer: null,
-        resetArmed: false
-      };
-
-      function loadLocations() {
+      }
+      function safeSet(key, val) {
+        memStore[key] = val;
         try {
-          const raw = safeStorage.get(STORAGE_KEYS.LOCATIONS);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      /* 解析網址參數（支援 ?widget=1 與 ?city=banqiao / 板橋 / sanxia / 三峽） */
+      const urlParams = new URLSearchParams(window.location.search);
+      const isUrlWidget = urlParams.get('widget') === '1' || urlParams.get('widget') === 'true';
+
+      function resolveInitialCity(citiesList) {
+        const raw = (urlParams.get('city') || '').trim().toLowerCase();
+        if (!raw) return 'sanxia';
+        if (raw === 'banqiao' || raw === 'bq' || raw === '板橋') return 'banqiao';
+        if (raw === 'sanxia' || raw === 'sx' || raw === '三峽') return 'sanxia';
+        const match = citiesList.find(c => c.id.toLowerCase() === raw || c.name.toLowerCase() === raw);
+        return match ? match.id : 'sanxia';
+      }
+
+      /* 狀態管理 */
+      let savedCustom = safeGet(STORAGE_KEY_CITIES, []);
+      if (!Array.isArray(savedCustom)) savedCustom = [];
+      let cities = DEFAULT_CITIES.concat(savedCustom.filter(c => c && c.id && c.id !== 'sanxia' && c.id !== 'banqiao'));
+      let learnData = safeGet(STORAGE_KEY_LEARN, {});
+      if (!learnData || typeof learnData !== 'object') learnData = {};
+
+      let activeCityId = resolveInitialCity(cities);
+      let widgetMode = isUrlWidget;
+      let weatherCache = {};
+      let resetConfirmArmed = false;
+
+      /* =========================================================
+         2. 精細統一風格內嵌 SVG 圖示庫
+      ========================================================= */
+      function svgWrap(size, body) {
+        return '<svg class="svg-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
+      }
+
+      function getWeatherIcon(type, size) {
+        const s = size || 24;
+        if (type === 'sun') {
+          return svgWrap(s,
+            '<circle cx="12" cy="12" r="4.5" stroke="#fbbf24" stroke-width="2" fill="rgba(251,191,36,0.18)"/>' +
+            '<path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="#fbbf24" stroke-width="2"/>'
+          );
+        }
+        if (type === 'partly') {
+          return svgWrap(s,
+            '<circle cx="9.2" cy="8.8" r="3.2" stroke="#fbbf24" stroke-width="1.9" fill="rgba(251,191,36,0.16)"/>' +
+            '<path d="M9.2 3.2v1.3M4.4 8.8H3.1M5.6 5.3l.9.9M12.7 5.3l-.9.9" stroke="#fbbf24" stroke-width="1.8"/>' +
+            '<path d="M8.5 18.2h9.2a3.8 3.8 0 0 0 .5-7.6A5.2 5.2 0 0 0 8.1 12a3.2 3.2 0 0 0 .4 6.2Z" stroke="#cbd5e1" stroke-width="1.9" fill="rgba(148,163,184,0.16)"/>'
+          );
+        }
+        if (type === 'cloudy') {
+          return svgWrap(s,
+            '<path d="M6.8 18h10.8a4.2 4.2 0 0 0 .6-8.3A5.8 5.8 0 0 0 6.8 11.2 3.5 3.5 0 0 0 6.8 18Z" stroke="#94a3b8" stroke-width="2" fill="rgba(148,163,184,0.16)"/>'
+          );
+        }
+        if (type === 'drizzle') {
+          return svgWrap(s,
+            '<path d="M6.8 15.2h10.5a3.8 3.8 0 0 0 .5-7.5A5.4 5.4 0 0 0 7.1 9.1a3.2 3.2 0 0 0-.3 6.1Z" stroke="#cbd5e1" stroke-width="1.9" fill="rgba(148,163,184,0.12)"/>' +
+            '<path d="M9 18.4l-.8 2.1M12.5 18.4l-.8 2.1M16 18.4l-.8 2.1" stroke="#7dd3fc" stroke-width="1.9"/>'
+          );
+        }
+        if (type === 'rain') {
+          return svgWrap(s,
+            '<path d="M6.5 14.8h10.8a3.9 3.9 0 0 0 .6-7.7A5.5 5.5 0 0 0 6.9 8.6a3.3 3.3 0 0 0-.4 6.2Z" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.18)"/>' +
+            '<path d="M8.8 18l-1.1 3M12.6 18l-1.1 3M16.4 18l-1.1 3" stroke="#22d3ee" stroke-width="2.1"/>'
+          );
+        }
+        if (type === 'storm') {
+          return svgWrap(s,
+            '<path d="M6.5 14.4h10.8a3.8 3.8 0 0 0 .6-7.5A5.4 5.4 0 0 0 6.9 8.3a3.2 3.2 0 0 0-.4 6.1Z" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.18)"/>' +
+            '<path d="M12.8 15.2l-2.3 3.6h2.2l-1.3 3.2" stroke="#fbbf24" stroke-width="2"/>' +
+            '<path d="M8 17.8l-.8 2.2M16.5 17.8l-.8 2.2" stroke="#22d3ee" stroke-width="1.9"/>'
+          );
+        }
+        return getWeatherIcon('cloudy', s);
+      }
+
+      const UI_ICONS = {
+        pin: svgWrap(13, '<path d="M12 21s6-5.6 6-10.5A6 6 0 1 0 6 10.5C6 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10.5" r="2" stroke="currentColor" stroke-width="2"/>'),
+        locate: svgWrap(14, '<circle cx="12" cy="12" r="4" stroke="#38bdf8" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#38bdf8" stroke-width="2"/>'),
+        plus: svgWrap(14, '<path d="M12 5v14M5 12h14" stroke="#94a3b8" stroke-width="2.2"/>'),
+        refresh: svgWrap(14, '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2"/>'),
+        umbrella: svgWrap(16, '<path d="M4 12a8 8 0 0 1 16 0H4Z" stroke="currentColor" stroke-width="2" fill="rgba(56,189,248,0.16)"/><path d="M12 12v6.5a2 2 0 0 1-4 0" stroke="currentColor" stroke-width="2"/>'),
+        eye: svgWrap(14, '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="#38bdf8" stroke-width="2"/><circle cx="12" cy="12" r="2.5" stroke="#38bdf8" stroke-width="2"/>'),
+        clock: svgWrap(15, '<circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="2"/><path d="M12 7v5l3.2 2" stroke="#38bdf8" stroke-width="2"/>'),
+        cal: svgWrap(15, '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="#38bdf8" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="#38bdf8" stroke-width="2"/>'),
+        widget: svgWrap(15, '<rect x="5" y="2.5" width="14" height="19" rx="2.5" stroke="#38bdf8" stroke-width="2"/><path d="M9 18h6" stroke="#38bdf8" stroke-width="2"/>'),
+        spark: svgWrap(13, '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="#38bdf8" stroke-width="1.8"/>'),
+        chev: svgWrap(13, '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2"/>')
+      };
+
+      /* 初始化靜態按鈕圖示 */
+      document.getElementById('icoLocate').innerHTML = UI_ICONS.locate;
+      document.getElementById('icoPlus').innerHTML = UI_ICONS.plus;
+      document.getElementById('icoRefresh').innerHTML = UI_ICONS.refresh;
+      document.getElementById('icoUmbrella').innerHTML = UI_ICONS.umbrella;
+      document.getElementById('icoEye').innerHTML = UI_ICONS.eye;
+      document.getElementById('icoClock').innerHTML = UI_ICONS.clock;
+      document.getElementById('icoCal').innerHTML = UI_ICONS.cal;
+      document.getElementById('icoWidget').innerHTML = UI_ICONS.widget;
+      document.getElementById('wIcoUmb').innerHTML = UI_ICONS.umbrella;
+
+      /* =========================================================
+         3. 天氣代碼與降雨判定（嚴格統一）
+      ========================================================= */
+      function isRainWmo(code) {
+        if (code == null) return false;
+        return (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99);
+      }
+      function isStormWmo(code) {
+        return code != null && code >= 95 && code <= 99;
+      }
+
+      /* 單點（即時或逐時）是否看雨：過濾 0.0mm 假警報 */
+      function detectPointRain(mm, code) {
+        const p = typeof mm === 'number' && !isNaN(mm) ? mm : null;
+        if (p !== null && p >= 0.05) return true;
+        if (isRainWmo(code) && (p === null || p >= 0.01)) return true;
+        return false;
+      }
+
+      /* 單日是否看雨 */
+      function detectDailyRain(mmSum, code) {
+        const p = typeof mmSum === 'number' && !isNaN(mmSum) ? mmSum : null;
+        if (p !== null && p >= 0.3) return true;
+        if (isRainWmo(code) && (p === null || p >= 0.1)) return true;
+        return false;
+      }
+
+      /* 依統一雨量級距決定模型圖示，讓同樣 0.3mm 的模型圖示完全一致 */
+      function getPointIconType(mm, code, isRain) {
+        if (isStormWmo(code)) return 'storm';
+        const p = typeof mm === 'number' && !isNaN(mm) ? mm : 0;
+        if (isRain) {
+          return p >= 0.5 ? 'rain' : 'drizzle';
+        }
+        if (code === 0 || code === 1) return 'sun';
+        if (code === 2) return 'partly';
+        return 'cloudy';
+      }
+
+      function formatMm(mm, isRain) {
+        const p = typeof mm === 'number' && !isNaN(mm) ? mm : 0;
+        if (p >= 0.05) return p.toFixed(1) + ' mm';
+        if (isRain) return '<0.1 mm';
+        return '0.0 mm';
+      }
+
+      /* 依看雨比例強制階梯化降雨機率，徹底消除矛盾 */
+      function calcConsistentPop(rainCount, total, weightedRainRatio, auxPop) {
+        if (total <= 0) return Math.round(auxPop || 0);
+        const aux = typeof auxPop === 'number' && !isNaN(auxPop) ? auxPop : null;
+        const modelPct = Math.round(weightedRainRatio * 100);
+        let blended = aux !== null ? Math.round(modelPct * 0.65 + aux * 0.35) : modelPct;
+
+        if (rainCount === 0) {
+          return Math.min(20, Math.max(0, aux !== null ? Math.min(aux, 20) : 5));
+        }
+        const ratio = rainCount / total;
+        if (ratio <= 0.25) return Math.max(20, Math.min(35, blended));
+        if (ratio <= 0.45) return Math.max(35, Math.min(55, blended));
+        if (ratio <= 0.65) return Math.max(55, Math.min(76, blended));
+        if (ratio < 1)     return Math.max(75, Math.min(92, blended));
+        return Math.max(88, Math.min(99, blended));
+      }
+
+      function calcDailyConsistentPop(rainCount, total, weightedRainRatio, auxPop) {
+        if (total <= 0) return Math.round(auxPop || 0);
+        const aux = typeof auxPop === 'number' && !isNaN(auxPop) ? auxPop : null;
+        const modelPct = Math.round(weightedRainRatio * 100);
+        let blended = aux !== null ? Math.round(modelPct * 0.6 + aux * 0.4) : modelPct;
+
+        if (rainCount === 0) {
+          return Math.min(20, Math.max(0, aux !== null ? Math.min(aux, 20) : 5));
+        }
+        const ratio = rainCount / total;
+        if (ratio <= 0.25) return Math.max(20, Math.min(32, blended));
+        if (ratio <= 0.45) return Math.max(35, Math.min(52, blended));
+        if (ratio <= 0.65) return Math.max(52, Math.min(72, blended));
+        if (ratio < 1)     return Math.max(72, Math.min(92, blended));
+        return Math.max(90, Math.min(100, blended));
+      }
+
+      function getConsensusLevel(rainCount, total) {
+        if (total <= 1 || rainCount === 0 || rainCount === total) {
+          return { key: 'high', text: '高度共識' };
+        }
+        if (rainCount === 1 || rainCount === total - 1) {
+          return { key: 'mid', text: '輕微分歧' };
+        }
+        return { key: 'low', text: '模型打架中' };
+      }
+
+      /* =========================================================
+         4. 自動學習（分區計分 + 30 分鐘冷卻覆蓋）
+      ========================================================= */
+      function getCityLearn(cityId) {
+        if (!learnData[cityId]) {
+          const scores = {};
+          MODELS.forEach(m => { scores[m.id] = { hits: 0, total: 0 }; });
+          learnData[cityId] = { scores: scores, count: 0, last: null };
+        }
+        MODELS.forEach(m => {
+          if (!learnData[cityId].scores[m.id]) {
+            learnData[cityId].scores[m.id] = { hits: 0, total: 0 };
           }
-        } catch (_) {}
-        return DEFAULT_LOCATIONS.map(function (l) { return Object.assign({}, l); });
+        });
+        return learnData[cityId];
       }
 
-      function saveLocations() {
-        safeStorage.set(STORAGE_KEYS.LOCATIONS, JSON.stringify(state.locations));
+      function getModelWeight(cityId, modelId) {
+        const st = getCityLearn(cityId).scores[modelId];
+        if (!st || st.total === 0) return 1.0;
+        /* 平滑貝氏權重：樣本少時溫和調整，範圍 0.55x ~ 1.65x */
+        const rate = (st.hits + 1.5) / (st.total + 3.0);
+        return Math.max(0.55, Math.min(1.65, 0.5 + rate * 1.15));
       }
 
-      function loadLearning() {
-        try {
-          const raw = safeStorage.get(STORAGE_KEYS.LEARNING);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              return {
-                byCity: parsed.byCity || {},
-                cooldowns: parsed.cooldowns || {}
-              };
+      function isCooldownActive(cityId) {
+        const last = getCityLearn(cityId).last;
+        return !!(last && (Date.now() - last.ts) < COOLDOWN_MS);
+      }
+
+      function recordFeedback(cityId, choice) {
+        const bundle = weatherCache[cityId];
+        if (!bundle || !bundle.models || bundle.models.length === 0) {
+          showToast('請等待氣象資料載入完成再回報');
+          return;
+        }
+        const rec = getCityLearn(cityId);
+        const withinCooldown = isCooldownActive(cityId);
+
+        /* 30 分鐘內先撤銷上一筆增量，改為覆蓋更新 */
+        if (withinCooldown && rec.last && rec.last.deltas) {
+          Object.keys(rec.last.deltas).forEach(mid => {
+            const d = rec.last.deltas[mid];
+            if (rec.scores[mid]) {
+              rec.scores[mid].hits = Math.max(0, rec.scores[mid].hits - d.hit);
+              rec.scores[mid].total = Math.max(0, rec.scores[mid].total - d.tot);
             }
+          });
+        } else {
+          rec.count += 1;
+        }
+
+        const deltas = {};
+        bundle.models.forEach(m => {
+          if (!m.ok) return;
+          let hit = 0;
+          if (choice === 'dry') {
+            hit = !m.current.isRain ? 1 : 0;
+          } else if (choice === 'rain') {
+            hit = m.current.isRain ? 1 : 0;
+          } else {
+            /* 陰天微飄：報有雨給 0.8 分、報陰雲給 0.7 分、報大晴天給 0 分 */
+            if (m.current.isRain) hit = 0.8;
+            else if (m.current.icon === 'cloudy' || m.current.icon === 'partly') hit = 0.7;
+            else hit = 0;
           }
-        } catch (_) {}
-        return { byCity: {}, cooldowns: {} };
-      }
+          rec.scores[m.id].hits += hit;
+          rec.scores[m.id].total += 1;
+          deltas[m.id] = { hit: hit, tot: 1 };
+        });
 
-      function saveLearning() {
-        safeStorage.set(STORAGE_KEYS.LEARNING, JSON.stringify(state.learning));
-      }
+        rec.last = { ts: Date.now(), choice: choice, deltas: deltas };
+        safeSet(STORAGE_KEY_LEARN, learnData);
 
-      function getLocKey(loc) {
-        return Number(loc.lat).toFixed(3) + ',' + Number(loc.lon).toFixed(3);
-      }
-
-      function getCityLearnData(loc) {
-        const key = getLocKey(loc);
-        if (!state.learning.byCity[key]) {
-          state.learning.byCity[key] = { total: 0, models: {} };
-        }
-        return state.learning.byCity[key];
-      }
-
-      function getModelWeight(loc, slug) {
-        const city = getCityLearnData(loc);
-        const rec = city.models[slug];
-        if (!rec || rec.total <= 0) return 1.0;
-        const smoothedRate = (rec.hits + 2) / (rec.total + 4);
-        return Number((0.6 + smoothedRate * 0.8).toFixed(2));
-      }
-
-      function isValidNum(v) {
-        return typeof v === 'number' && Number.isFinite(v);
-      }
-
-      function showToast(msg, duration) {
-        const el = document.getElementById('toast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(state.toastTimer);
-        state.toastTimer = setTimeout(function () {
-          el.classList.remove('show');
-        }, duration || 3000);
-      }
-
-      /* ========================================================================
-         5. 天氣代碼、統一雨量級距圖示與看雨判定
-         ======================================================================== */
-      function getWmoInfo(code) {
-        const c = isValidNum(code) ? code : 0;
-        if (c === 0) return { type: 'clear', text: '晴朗', rainLevel: 0 };
-        if (c <= 2) return { type: 'partly', text: '多雲時晴', rainLevel: 0 };
-        if (c === 3) return { type: 'overcast', text: '陰天', rainLevel: 0 };
-        if (c <= 48) return { type: 'overcast', text: '有霧', rainLevel: 0 };
-        if (c <= 57) return { type: 'drizzle', text: '毛毛雨', rainLevel: 1 };
-        if (c <= 65) return { type: 'rain', text: '降雨', rainLevel: 2 };
-        if (c <= 77) return { type: 'rain', text: '雨雪', rainLevel: 2 };
-        if (c <= 82) return { type: 'rain', text: '陣雨', rainLevel: 2 };
-        if (c >= 95) return { type: 'thunder', text: '雷雨', rainLevel: 3 };
-        return { type: 'partly', text: '多雲', rainLevel: 0 };
-      }
-
-      // 統一依雨量級距決定 5 家小卡圖示與 mm 格式
-      function evalInstantRain(code, precipMm) {
-        const mm = isValidNum(precipMm) ? precipMm : 0;
-        const c = isValidNum(code) ? code : 0;
-        const isRainy = (mm >= 0.05) || (c >= 51);
-        const info = getWmoInfo(c);
-
-        let type;
-        if (mm >= 0.5) {
-          type = info.rainLevel >= 3 ? 'thunder' : 'rain';
-        } else if (mm >= 0.05 || c >= 51) {
-          type = 'drizzle';
-        } else if (c === 0) {
-          type = 'clear';
-        } else if (c <= 2) {
-          type = 'partly';
+        renderActiveCity();
+        if (withinCooldown) {
+          showToast('已更新本次實況判斷（30 分鐘內覆蓋不重複加次數）');
         } else {
-          type = 'overcast';
+          showToast('已記錄現場實況，背景權重已微調');
         }
-
-        let mmText = '0.0 mm';
-        if (mm >= 0.1) mmText = mm.toFixed(1) + ' mm';
-        else if (mm > 0 || isRainy) mmText = '<0.1 mm';
-
-        return {
-          isRainy: isRainy,
-          mm: mm,
-          mmText: mmText,
-          code: c,
-          rainLevel: info.rainLevel,
-          type: type,
-          text: info.text
-        };
       }
 
-      // 單日看雨門檻：>= 0.3 mm 或 code >= 51
-      function evalDailyRain(code, precipSum) {
-        const mm = isValidNum(precipSum) ? precipSum : 0;
-        const c = isValidNum(code) ? code : 0;
-        const isRainy = (mm >= 0.3) || (c >= 51);
-        const info = getWmoInfo(c);
-
-        let type;
-        if (isRainy) {
-          if (info.rainLevel >= 3) type = 'thunder';
-          else if (info.rainLevel >= 2 || mm >= 5) type = 'rain';
-          else type = 'drizzle';
-        } else if (c <= 1) {
-          type = 'clear';
-        } else if (c === 2) {
-          type = 'partly';
-        } else {
-          type = 'overcast';
-        }
-
-        let mmText = '0.0 mm';
-        if (mm >= 0.05) mmText = mm.toFixed(1) + ' mm';
-        else if (isRainy) mmText = '<0.1 mm';
-
-        return {
-          isRainy: isRainy,
-          mm: mm,
-          mmText: mmText,
-          code: c,
-          rainLevel: info.rainLevel,
-          type: type,
-          text: isRainy ? info.text : (c <= 1 ? '晴朗' : '多雲')
-        };
-      }
-
-      /* ========================================================================
-         6. API 請求核心 (5 家獨立平行 + 1 輔助綜合備援 + 8 秒超時保護)
-         ======================================================================== */
-      async function fetchJsonWithTimeout(url, timeoutMs) {
-        const controller = new AbortController();
-        const timer = setTimeout(function () { controller.abort(); }, timeoutMs || FETCH_TIMEOUT_MS);
+      /* =========================================================
+         5. Open-Meteo 5 模型獨立平行抓取 + 備援機制
+      ========================================================= */
+      async function fetchWithTimeout(url, ms) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms || 8000);
         try {
-          const res = await fetch(url, { signal: controller.signal });
+          const res = await fetch(url, { signal: ctrl.signal });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return await res.json();
         } finally {
@@ -1832,1153 +1751,915 @@
         }
       }
 
-      function parseModelResponse(meta, data, usedSlug) {
-        const c = data.current || {};
-        const h = data.hourly || {};
-        const d = data.daily || {};
-        if (!isValidNum(c.temperature_2m)) throw new Error('缺少即時氣溫');
-        return {
-          slug: meta.slug,
-          short: meta.short,
-          name: meta.name,
-          ok: true,
-          usedSlug: usedSlug,
-          current: {
-            time: c.time || '',
-            temp: c.temperature_2m,
-            apparent: isValidNum(c.apparent_temperature) ? c.apparent_temperature : c.temperature_2m,
-            precip: isValidNum(c.precipitation) ? c.precipitation : 0,
-            code: c.weather_code
-          },
-          hourly: {
-            time: Array.isArray(h.time) ? h.time : [],
-            temp: Array.isArray(h.temperature_2m) ? h.temperature_2m : [],
-            precip: Array.isArray(h.precipitation) ? h.precipitation : [],
-            code: Array.isArray(h.weather_code) ? h.weather_code : []
-          },
-          daily: {
-            time: Array.isArray(d.time) ? d.time : [],
-            code: Array.isArray(d.weather_code) ? d.weather_code : [],
-            max: Array.isArray(d.temperature_2m_max) ? d.temperature_2m_max : [],
-            min: Array.isArray(d.temperature_2m_min) ? d.temperature_2m_min : [],
-            precipSum: Array.isArray(d.precipitation_sum) ? d.precipitation_sum : []
-          }
-        };
-      }
-
-      async function fetchOneModel(loc, meta) {
-        const base =
-          'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
-          '&current=temperature_2m,apparent_temperature,precipitation,weather_code' +
+      function buildModelUrl(lat, lon, modelName) {
+        const base = 'https://api.open-meteo.com/v1/forecast';
+        const params =
+          '?latitude=' + lat +
+          '&longitude=' + lon +
+          '&current=temperature_2m,precipitation,weather_code' +
           '&hourly=temperature_2m,precipitation,weather_code' +
           '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum' +
-          '&timezone=Asia%2FTaipei&forecast_days=7';
-
-        try {
-          const data = await fetchJsonWithTimeout(base + '&models=' + meta.slug);
-          return parseModelResponse(meta, data, meta.slug);
-        } catch (err1) {
-          if (meta.fallback) {
-            try {
-              const data2 = await fetchJsonWithTimeout(base + '&models=' + meta.fallback);
-              return parseModelResponse(meta, data2, meta.fallback);
-            } catch (err2) {
-              return Object.assign({}, meta, { ok: false, error: err2.message });
-            }
-          }
-          return Object.assign({}, meta, { ok: false, error: err1.message });
-        }
+          '&timezone=Asia%2FTaipei&forecast_days=7' +
+          (modelName ? '&models=' + encodeURIComponent(modelName) : '');
+        return base + params;
       }
 
-      // 輔助綜合請求：取得官方降雨機率，並可於 5 家全失敗時自動降級使用
-      async function fetchAuxData(loc) {
-        const url =
-          'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+      function buildAuxUrl(lat, lon) {
+        return 'https://api.open-meteo.com/v1/forecast' +
+          '?latitude=' + lat +
+          '&longitude=' + lon +
           '&current=temperature_2m,apparent_temperature,precipitation,weather_code' +
-          '&hourly=temperature_2m,precipitation,weather_code,precipitation_probability' +
+          '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code' +
           '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max' +
           '&timezone=Asia%2FTaipei&forecast_days=7';
-        const data = await fetchJsonWithTimeout(url);
-        return {
-          raw: data,
-          apparent: isValidNum(data.current && data.current.apparent_temperature) ? data.current.apparent_temperature : null,
-          hourlyTime: Array.isArray(data.hourly && data.hourly.time) ? data.hourly.time : [],
-          hourlyProb: Array.isArray(data.hourly && data.hourly.precipitation_probability) ? data.hourly.precipitation_probability : [],
-          dailyTime: Array.isArray(data.daily && data.daily.time) ? data.daily.time : [],
-          dailyProb: Array.isArray(data.daily && data.daily.precipitation_probability_max) ? data.daily.precipitation_probability_max : []
-        };
       }
 
-      async function fetchCityWeather(loc, forceRefresh) {
-        const key = getLocKey(loc);
-        const cached = state.cache[key];
-        if (!forceRefresh && cached && (Date.now() - cached.timestamp < CACHE_TTL_MS)) {
+      async function fetchSingleModel(city, modelDef) {
+        const tries = [modelDef.primary, modelDef.fallback];
+        for (let i = 0; i < tries.length; i++) {
+          try {
+            const data = await fetchWithTimeout(buildModelUrl(city.lat, city.lon, tries[i]), 8000);
+            if (data && data.current && typeof data.current.temperature_2m === 'number') {
+              const curMm = data.current.precipitation;
+              const curCode = data.current.weather_code;
+              const isRain = detectPointRain(curMm, curCode);
+              return {
+                id: modelDef.id,
+                name: modelDef.name,
+                ok: true,
+                usedModel: tries[i],
+                current: {
+                  temp: data.current.temperature_2m,
+                  mm: curMm,
+                  code: curCode,
+                  isRain: isRain,
+                  icon: getPointIconType(curMm, curCode, isRain)
+                },
+                hourly: data.hourly || null,
+                daily: data.daily || null
+              };
+            }
+          } catch (e) {}
+        }
+        return { id: modelDef.id, name: modelDef.name, ok: false };
+      }
+
+      async function fetchCityWeather(city, force) {
+        const cached = weatherCache[city.id];
+        if (!force && cached && (Date.now() - cached.fetchedAt) < CACHE_TTL_MS) {
           return cached;
         }
 
-        const results = await Promise.all([
-          Promise.allSettled(MODELS.map(function (m) { return fetchOneModel(loc, m); })),
-          Promise.allSettled([fetchAuxData(loc)])
-        ]);
+        const auxPromise = fetchWithTimeout(buildAuxUrl(city.lat, city.lon), 8000).catch(() => null);
+        const modelPromises = MODELS.map(m => fetchSingleModel(city, m));
 
-        const modelResults = results[0];
-        const auxResult = results[1][0];
-        const aux = auxResult.status === 'fulfilled' ? auxResult.value : null;
+        const [aux, ...modelResults] = await Promise.all([auxPromise, ...modelPromises]);
+        let okModels = modelResults.filter(m => m.ok);
 
-        let models = modelResults.map(function (r, i) {
-          return r.status === 'fulfilled' ? r.value : Object.assign({}, MODELS[i], { ok: false, error: '連線失敗' });
-        });
-
-        let okCount = models.filter(function (m) { return m.ok; }).length;
-
-        // 若 5 家全失敗但輔助綜合請求成功，自動降級為綜合資料，絕不卡在讀取中
-        if (okCount === 0 && aux && aux.raw) {
-          try {
-            const fallbackModel = parseModelResponse(
-              { slug: 'best_match', short: '綜合', name: 'Open-Meteo 綜合' },
-              aux.raw,
-              'best_match'
-            );
-            models = [fallbackModel];
-            okCount = 1;
-          } catch (_) {}
+        /* 極端斷網降級：若 5 模型全失聯但 aux 成功，退回 aux 綜合來源 */
+        if (okModels.length === 0 && aux && aux.current) {
+          const curMm = aux.current.precipitation;
+          const curCode = aux.current.weather_code;
+          const isRain = detectPointRain(curMm, curCode);
+          okModels = [{
+            id: 'aux',
+            name: '綜合',
+            ok: true,
+            current: {
+              temp: aux.current.temperature_2m,
+              mm: curMm,
+              code: curCode,
+              isRain: isRain,
+              icon: getPointIconType(curMm, curCode, isRain)
+            },
+            hourly: aux.hourly || null,
+            daily: aux.daily || null
+          }];
         }
 
-        if (okCount > 0) {
-          const bundle = { timestamp: Date.now(), models: models, aux: aux, error: null };
-          state.cache[key] = bundle;
-          return bundle;
-        }
-
-        return { timestamp: Date.now(), models: models, aux: aux, error: '氣象伺服器暫時無法連線，請稍後重試' };
+        const bundle = {
+          city: city,
+          fetchedAt: Date.now(),
+          aux: aux,
+          allResults: modelResults,
+          models: okModels
+        };
+        weatherCache[city.id] = bundle;
+        return bundle;
       }
 
-      /* ========================================================================
-         7. 共識演算法 (分區貝氏權重 + 階梯式降雨機率)
-         ======================================================================== */
-      function computeCurrentConsensus(loc, bundle) {
-        const valid = bundle.models.filter(function (m) { return m.ok; });
-        if (valid.length === 0) return null;
+      /* =========================================================
+         6. 多模型加權共識計算核心
+      ========================================================= */
+      function computeConsensus(bundle) {
+        const cityId = bundle.city.id;
+        const models = bundle.models || [];
+        const aux = bundle.aux;
+        const total = models.length;
+        if (total === 0) return null;
 
-        let wSum = 0;
-        let tempSum = 0;
-        let appSum = 0;
-        let rainWeightSum = 0;
-        let rainCount = 0;
-        let clearCount = 0;
-        let minSum = 0;
-        let maxSum = 0;
-        let mmCnt = 0;
+        let wSum = 0, tempWSum = 0, rainWSum = 0, rainCount = 0, maxMm = 0, hasStorm = false;
+        const nonRainVotes = { sun: 0, partly: 0, cloudy: 0 };
 
-        valid.forEach(function (m) {
-          const w = getModelWeight(loc, m.slug);
+        models.forEach(m => {
+          const w = m.id === 'aux' ? 1.0 : getModelWeight(cityId, m.id);
           wSum += w;
-          tempSum += m.current.temp * w;
-          appSum += (isValidNum(m.current.apparent) ? m.current.apparent : m.current.temp) * w;
-
-          const r = evalInstantRain(m.current.code, m.current.precip);
-          if (r.isRainy) {
-            rainCount++;
-            rainWeightSum += w;
-          } else if (r.code <= 1) {
-            clearCount++;
-          }
-
-          if (m.daily.min && m.daily.max && isValidNum(m.daily.min[0]) && isValidNum(m.daily.max[0])) {
-            minSum += m.daily.min[0];
-            maxSum += m.daily.max[0];
-            mmCnt++;
+          tempWSum += m.current.temp * w;
+          if (m.current.isRain) {
+            rainCount += 1;
+            rainWSum += w;
+            if (typeof m.current.mm === 'number' && m.current.mm > maxMm) maxMm = m.current.mm;
+            if (isStormWmo(m.current.code)) hasStorm = true;
+          } else {
+            nonRainVotes[m.current.icon] = (nonRainVotes[m.current.icon] || 0) + w;
           }
         });
 
-        const total = valid.length;
-        const temp = tempSum / wSum;
-        const apparent = (bundle.aux && bundle.aux.apparent !== null) ? bundle.aux.apparent : (appSum / wSum);
-        const todayMin = mmCnt > 0 ? minSum / mmCnt : null;
-        const todayMax = mmCnt > 0 ? maxSum / mmCnt : null;
+        const avgTemp = Math.round(tempWSum / wSum);
+        const feelsLike = aux && aux.current && typeof aux.current.apparent_temperature === 'number'
+          ? Math.round(aux.current.apparent_temperature)
+          : avgTemp;
 
-        let auxNowProb = null;
-        if (bundle.aux && valid[0].current.time) {
-          const prefix = valid[0].current.time.slice(0, 13) + ':00';
-          const idx = bundle.aux.hourlyTime.indexOf(prefix);
-          if (idx >= 0 && isValidNum(bundle.aux.hourlyProb[idx])) {
-            auxNowProb = bundle.aux.hourlyProb[idx];
-          }
-        }
+        const wRainRatio = rainWSum / wSum;
+        const nowIsoHour = findCurrentHourIndex(aux && aux.hourly ? aux.hourly.time : null);
+        const auxNowPop = (aux && aux.hourly && aux.hourly.precipitation_probability && nowIsoHour >= 0)
+          ? aux.hourly.precipitation_probability[nowIsoHour]
+          : null;
 
-        const weightedRatio = rainWeightSum / wSum;
-        let rainProb;
+        const pop = calcConsistentPop(rainCount, total, wRainRatio, auxNowPop);
+        const badge = getConsensusLevel(rainCount, total);
+
+        /* 決定主圖示、主狀態文字與帶傘建議 */
+        let mainIcon = 'cloudy';
+        let condText = '多雲陰天';
+        let umbrellaType = 'clear';
+        let umbrellaText = '免帶傘 · 各家模型皆看好無雨';
+
         if (rainCount === 0) {
-          rainProb = auxNowProb !== null ? Math.min(20, Math.round(auxNowProb * 0.4)) : 5;
-        } else if (rainCount === 1 && total >= 4) {
-          const base1 = 22 + Math.round(weightedRatio * 20);
-          rainProb = auxNowProb !== null ? Math.min(35, Math.max(20, Math.round(base1 * 0.7 + auxNowProb * 0.3))) : base1;
-        } else if (rainCount === 2 && total >= 4) {
-          const base2 = 38 + Math.round(weightedRatio * 20);
-          rainProb = auxNowProb !== null ? Math.min(50, Math.max(35, Math.round(base2 * 0.65 + auxNowProb * 0.35))) : base2;
+          if (nonRainVotes.sun >= nonRainVotes.partly && nonRainVotes.sun >= nonRainVotes.cloudy) {
+            mainIcon = 'sun'; condText = '晴朗穩定';
+          } else if (nonRainVotes.partly >= nonRainVotes.cloudy) {
+            mainIcon = 'partly'; condText = '晴時多雲';
+          } else {
+            mainIcon = 'cloudy'; condText = '多雲陰天';
+          }
+          umbrellaType = 'clear';
+          umbrellaText = '免帶傘 · 0/' + total + ' 家模型看雨';
+        } else if (rainCount / total < 0.5) {
+          mainIcon = 'drizzle';
+          condText = '局部陣雨可能';
+          umbrellaType = 'warn';
+          umbrellaText = '備傘較安心 · ' + rainCount + '/' + total + ' 家模型看雨';
         } else {
-          const rPct = Math.round(weightedRatio * 100);
-          rainProb = auxNowProb !== null
-            ? Math.min(100, Math.max(55, Math.round(rPct * 0.65 + auxNowProb * 0.35)))
-            : Math.max(55, rPct);
+          mainIcon = hasStorm ? 'storm' : (maxMm >= 0.4 || rainCount === total ? 'rain' : 'drizzle');
+          condText = hasStorm ? '雷陣雨警示' : (rainCount === total ? '降雨機率高' : '有降雨趨勢');
+          umbrellaType = 'rain';
+          umbrellaText = '建議帶傘 · ' + rainCount + '/' + total + ' 家模型預測有雨';
         }
 
-        let iconType = 'partly';
-        let desc = '多雲';
-        let verdict = '';
-        let verdictCls = 'verdict-box';
-        let verdictColor = '#38bdf8';
-        let badge = { text: '高度共識', cls: 'badge-high', dot: 'dot-green' };
+        /* 計算未來 24 小時（第 0 格強制與主卡片 100% 同步） */
+        const hourly = computeHourly(bundle, { temp: avgTemp, icon: mainIcon, pop: pop, isRain: rainCount > 0 });
 
-        if (rainCount >= Math.ceil(total * 0.6)) {
-          iconType = 'rain';
-          desc = '降雨機率高';
-          verdict = '建議帶傘 ・ ' + rainCount + '/' + total + ' 家模型預測有雨';
-          verdictCls = 'verdict-box verdict-rain';
-          verdictColor = '#38bdf8';
-          badge = rainCount === total
-            ? { text: '高度共識', cls: 'badge-high', dot: 'dot-green' }
-            : { text: '輕微分歧', cls: 'badge-mid', dot: 'dot-yellow' };
-        } else if (rainCount >= 2) {
-          iconType = 'drizzle';
-          desc = '局部陣雨可能';
-          verdict = '備傘較安心 ・ ' + rainCount + '/' + total + ' 家模型看雨';
-          verdictCls = 'verdict-box verdict-warn';
-          verdictColor = '#fbbf24';
-          badge = { text: '模型打架中', cls: 'badge-low', dot: 'dot-red' };
-        } else if (rainCount === 1) {
-          iconType = 'partly';
-          desc = '多雲偶飄雨';
-          verdict = '少數報雨 ・ 僅 1/' + total + ' 家看雨，可備輕傘';
-          verdictCls = 'verdict-box';
-          verdictColor = '#60a5fa';
-          badge = { text: '輕微分歧', cls: 'badge-mid', dot: 'dot-yellow' };
-        } else if (clearCount >= Math.ceil(total * 0.6)) {
-          iconType = 'clear';
-          desc = '晴朗穩定';
-          verdict = '免帶傘 ・ ' + total + ' 家模型均看晴朗';
-          verdictCls = 'verdict-box verdict-clear';
-          verdictColor = '#34d399';
-        } else {
-          iconType = 'overcast';
-          desc = '陰天無雨';
-          verdict = '免帶傘 ・ ' + total + ' 家模型目前皆未報雨';
-          verdictCls = 'verdict-box verdict-clear';
-          verdictColor = '#34d399';
-        }
+        /* 計算未來 7 天 */
+        const daily = computeDaily(bundle);
+        const todayLow = daily.length > 0 ? daily[0].low : avgTemp;
+        const todayHigh = daily.length > 0 ? daily[0].high : avgTemp;
 
         return {
-          temp: temp,
-          apparent: apparent,
-          rainProb: rainProb,
-          todayMin: todayMin,
-          todayMax: todayMax,
+          temp: avgTemp,
+          feelsLike: feelsLike,
+          low: todayLow,
+          high: todayHigh,
+          pop: pop,
           rainCount: rainCount,
           total: total,
-          iconType: iconType,
-          desc: desc,
-          verdict: verdict,
-          verdictCls: verdictCls,
-          verdictColor: verdictColor,
-          badge: badge
+          isRain: rainCount > 0,
+          shortCond: rainCount === 0 ? (mainIcon === 'sun' ? '晴' : '多雲') : (rainCount / total < 0.5 ? '微雨' : '有雨'),
+          condText: condText,
+          mainIcon: mainIcon,
+          badge: badge,
+          umbrellaType: umbrellaType,
+          umbrellaText: umbrellaText,
+          hourly: hourly,
+          daily: daily
         };
       }
 
-      /* ========================================================================
-         8. 介面渲染函式
-         ======================================================================== */
-      function renderLocationPills() {
-        const container = document.getElementById('location-pills');
-        if (!container) return;
-        container.innerHTML = '';
+      function findCurrentHourIndex(timeArr) {
+        if (!Array.isArray(timeArr) || timeArr.length === 0) return -1;
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        /* 依 Asia/Taipei 時間找最接近的整點 */
+        const tw = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
+        const key = tw.getFullYear() + '-' + pad(tw.getMonth() + 1) + '-' + pad(tw.getDate()) + 'T' + pad(tw.getHours()) + ':00';
+        let idx = timeArr.indexOf(key);
+        if (idx >= 0) return idx;
+        for (let i = 0; i < timeArr.length; i++) {
+          if (timeArr[i] >= key) return i;
+        }
+        return 0;
+      }
 
-        state.locations.forEach(function (loc) {
-          const isActive = Boolean(state.currentLoc && loc.id === state.currentLoc.id);
-          const pill = document.createElement('button');
-          pill.type = 'button';
-          pill.className = 'city-pill' + (isActive ? ' active' : '');
-          const pinColor = isActive ? '#062236' : '#38bdf8';
-          pill.innerHTML = SVG.pin(pinColor, 13) + '<span>' + loc.name + '</span>';
+      function computeHourly(bundle, nowSync) {
+        const cityId = bundle.city.id;
+        const models = bundle.models;
+        const aux = bundle.aux;
+        const baseTimes = (aux && aux.hourly && aux.hourly.time) || (models[0] && models[0].hourly && models[0].hourly.time) || [];
+        const startIdx = Math.max(0, findCurrentHourIndex(baseTimes));
+        const list = [];
 
-          if (!loc.locked) {
-            const del = document.createElement('span');
-            del.className = 'pill-del';
-            del.setAttribute('aria-label', '移除 ' + loc.name);
-            del.innerHTML = SVG.close(9);
-            del.addEventListener('click', function (e) {
-              e.stopPropagation();
-              removeCustomLocation(loc.id);
+        for (let offset = 0; offset < 24; offset++) {
+          const idx = startIdx + offset;
+          if (idx >= baseTimes.length) break;
+          const tStr = baseTimes[idx];
+          const hhmm = tStr.slice(11, 16);
+
+          if (offset === 0) {
+            list.push({
+              label: '現在',
+              temp: nowSync.temp,
+              icon: nowSync.icon,
+              pop: nowSync.pop,
+              isRain: nowSync.isRain
             });
-            pill.appendChild(del);
-          }
-
-          pill.addEventListener('click', function () {
-            selectLocation(loc);
-          });
-          container.appendChild(pill);
-        });
-      }
-
-      function renderCommuteCompare(sanxiaBundle, banqiaoBundle) {
-        const sanxiaLoc = state.locations.find(function (l) { return l.id === 'sanxia'; }) || DEFAULT_LOCATIONS[0];
-        const banqiaoLoc = state.locations.find(function (l) { return l.id === 'banqiao'; }) || DEFAULT_LOCATIONS[1];
-        const s = sanxiaBundle && !sanxiaBundle.error ? computeCurrentConsensus(sanxiaLoc, sanxiaBundle) : null;
-        const b = banqiaoBundle && !banqiaoBundle.error ? computeCurrentConsensus(banqiaoLoc, banqiaoBundle) : null;
-
-        if (s) {
-          document.getElementById('cmp-sanxia-icon').innerHTML = SVG.weather(s.iconType, 18);
-          document.getElementById('cmp-sanxia-temp').textContent = Math.round(s.temp) + '°';
-          const sWet = s.rainCount >= Math.ceil(s.total * 0.4);
-          const sEl = document.getElementById('cmp-sanxia-state');
-          sEl.textContent = sWet ? '有雨' : '無雨';
-          sEl.className = 'commute-state' + (sWet ? ' wet' : '');
-        }
-
-        if (b) {
-          document.getElementById('cmp-banqiao-icon').innerHTML = SVG.weather(b.iconType, 18);
-          document.getElementById('cmp-banqiao-temp').textContent = Math.round(b.temp) + '°';
-          const bWet = b.rainCount >= Math.ceil(b.total * 0.4);
-          const bEl = document.getElementById('cmp-banqiao-state');
-          bEl.textContent = bWet ? '有雨' : '無雨';
-          bEl.className = 'commute-state' + (bWet ? ' wet' : '');
-        }
-
-        const diffEl = document.getElementById('cmp-diff-line');
-        if (s && b) {
-          const sWet = s.rainCount >= Math.ceil(s.total * 0.4);
-          const bWet = b.rainCount >= Math.ceil(b.total * 0.4);
-          const tDiff = Math.round(b.temp) - Math.round(s.temp);
-          let text = '三峽與板橋目前天氣相近';
-          if (sWet && !bWet) text = '三峽有雨，板橋目前無雨';
-          else if (!sWet && bWet) text = '板橋有雨，三峽目前無雨';
-          else if (Math.abs(tDiff) >= 2) text = '板橋比三峽' + (tDiff > 0 ? '暖' : '冷') + '約 ' + Math.abs(tDiff) + '°C';
-          diffEl.innerHTML = SVG.spark('#38bdf8', 12) + '<span>' + text + '</span>';
-        }
-      }
-
-      function renderHero(bundle) {
-        const locNameEl = document.getElementById('hero-loc-name');
-        const badgeEl = document.getElementById('hero-badge');
-        const timeEl = document.getElementById('hero-time');
-        const iconEl = document.getElementById('hero-icon');
-        const tempEl = document.getElementById('hero-temp');
-        const descEl = document.getElementById('hero-desc-line');
-        const subEl = document.getElementById('hero-sub-line');
-        const verdictEl = document.getElementById('verdict-box');
-        const gridEl = document.getElementById('models-grid');
-        const wMiniEl = document.getElementById('widget-mini-models');
-
-        locNameEl.textContent = state.currentLoc.name;
-        const now = new Date(bundle.timestamp);
-        timeEl.textContent = now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }) + ' 更新';
-
-        const c = computeCurrentConsensus(state.currentLoc, bundle);
-        if (!c) {
-          badgeEl.className = 'consensus-badge badge-low';
-          badgeEl.innerHTML = '<span class="dot dot-red"></span>連線異常';
-          iconEl.innerHTML = SVG.weather('overcast', 54);
-          tempEl.textContent = '--°';
-          descEl.textContent = '無法取得氣象資料';
-          subEl.textContent = '請稍後點擊右上角更新重試';
-          verdictEl.className = 'verdict-box verdict-warn';
-          verdictEl.textContent = bundle.error || '請檢查網路連線';
-          gridEl.innerHTML = '';
-          wMiniEl.innerHTML = '';
-          renderDiagnostics(bundle);
-          return;
-        }
-
-        badgeEl.className = 'consensus-badge ' + c.badge.cls;
-        badgeEl.innerHTML = '<span class="dot ' + c.badge.dot + '"></span>' + c.badge.text;
-        iconEl.innerHTML = SVG.weather(c.iconType, 56);
-        tempEl.textContent = Math.round(c.temp) + '°';
-        descEl.textContent = c.desc + ' ・ 體感 ' + Math.round(c.apparent) + '°';
-        const hlTxt = (c.todayMin !== null && c.todayMax !== null)
-          ? ('高低 ' + Math.round(c.todayMin) + '° / ' + Math.round(c.todayMax) + '°')
-          : '高低 --° / --°';
-        subEl.textContent = hlTxt + ' ・ 降雨共識 ' + c.rainProb + '%';
-        verdictEl.className = c.verdictCls;
-        verdictEl.innerHTML = SVG.umbrella(c.verdictColor, 16) + '<span>' + c.verdict + '</span>';
-
-        gridEl.innerHTML = '';
-        wMiniEl.innerHTML = '';
-        bundle.models.forEach(function (m) {
-          const card = document.createElement('div');
-          const wDot = document.createElement('span');
-          wDot.className = 'w-mod-dot';
-
-          if (!m.ok) {
-            card.className = 'model-card offline';
-            card.innerHTML =
-              '<div class="mc-name">' + m.short + '</div>' +
-              '<div class="mc-icon">—</div>' +
-              '<div class="mc-temp">--°</div>' +
-              '<div class="mc-rain">離線</div>';
-            wDot.innerHTML = '<span class="dot dot-red"></span>' + m.short;
-          } else {
-            const r = evalInstantRain(m.current.code, m.current.precip);
-            card.className = 'model-card' + (r.isRainy ? ' wet' : '');
-            card.innerHTML =
-              '<div class="mc-name" title="' + m.name + '">' + m.short + '</div>' +
-              '<div class="mc-icon">' + SVG.weather(r.type, 22) + '</div>' +
-              '<div class="mc-temp">' + Math.round(m.current.temp) + '°</div>' +
-              '<div class="mc-rain">' + r.mmText + '</div>';
-            wDot.innerHTML = '<span class="dot" style="background:' + (r.isRainy ? '#38bdf8' : '#34d399') + '"></span>' + m.short;
-          }
-          gridEl.appendChild(card);
-          wMiniEl.appendChild(wDot);
-        });
-
-        updateLearningUI();
-        renderDiagnostics(bundle);
-      }
-
-      function updateLearningUI() {
-        const city = getCityLearnData(state.currentLoc);
-        const btn = document.getElementById('btn-open-learning');
-        btn.textContent = state.currentLoc.name + '學習：' + city.total + ' 筆 ▸';
-
-        const key = getLocKey(state.currentLoc);
-        const cd = state.learning.cooldowns[key];
-        const noteEl = document.getElementById('cooldown-note');
-        const active = Boolean(cd && (Date.now() - cd.timestamp < COOLDOWN_MS));
-
-        document.querySelectorAll('.truth-btn').forEach(function (b) {
-          b.classList.toggle('selected', Boolean(active && cd.truthType === b.dataset.truth));
-        });
-
-        if (active) {
-          const minsLeft = Math.max(1, Math.ceil((COOLDOWN_MS - (Date.now() - cd.timestamp)) / 60000));
-          noteEl.textContent = '已記錄本次判斷（可點其他按鈕修改）・ ' + minsLeft + ' 分後可再記一筆';
-          noteEl.classList.add('show');
-        } else {
-          noteEl.classList.remove('show');
-        }
-      }
-
-      function renderHourly(bundle) {
-        const strip = document.getElementById('hourly-strip');
-        const highlight = document.getElementById('hourly-highlight');
-        strip.innerHTML = '';
-
-        const valid = bundle.models.filter(function (m) { return m.ok && m.hourly.time.length > 0; });
-        if (valid.length === 0) {
-          highlight.textContent = '暫無資料';
-          return;
-        }
-
-        const nowConsensus = computeCurrentConsensus(state.currentLoc, bundle);
-        const times = valid[0].hourly.time;
-        const nowPrefix = (valid[0].current.time || '').slice(0, 13) + ':00';
-        let startIdx = times.findIndex(function (t) { return t >= nowPrefix; });
-        if (startIdx < 0) startIdx = 0;
-
-        let wetHours = 0;
-        for (let i = 0; i < 24; i++) {
-          const idx = startIdx + i;
-          if (idx >= times.length) break;
-          const tStr = times[idx];
-
-          // 第一格「現在」100% 同步主卡片的共識溫度、圖示與降雨機率
-          if (i === 0 && nowConsensus) {
-            const isWetNow = nowConsensus.rainCount >= Math.ceil(nowConsensus.total * 0.5);
-            if (isWetNow) wetHours++;
-            const itemNow = document.createElement('div');
-            itemNow.className = 'hour-item' + (isWetNow ? ' wet' : '');
-            itemNow.innerHTML =
-              '<div class="h-time">現在</div>' +
-              '<div class="h-icon">' + SVG.weather(nowConsensus.iconType, 22) + '</div>' +
-              '<div class="h-temp">' + Math.round(nowConsensus.temp) + '°</div>' +
-              '<div class="h-prob' + (nowConsensus.rainCount === 0 ? ' dry' : '') + '">' + nowConsensus.rainProb + '%</div>' +
-              '<div class="h-bar-bg"><div class="h-bar-fill" style="width:' + nowConsensus.rainProb + '%"></div></div>';
-            strip.appendChild(itemNow);
             continue;
           }
 
-          let tSum = 0;
-          let cnt = 0;
-          let rainCnt = 0;
-          let maxLvl = 0;
+          let wSum = 0, tSum = 0, rWSum = 0, rCnt = 0, avail = 0, maxMm = 0, storm = false;
+          const dryVotes = { sun: 0, partly: 0, cloudy: 0 };
 
-          valid.forEach(function (m) {
+          models.forEach(m => {
+            if (!m.hourly || !m.hourly.time) return;
             const mIdx = m.hourly.time.indexOf(tStr);
-            if (mIdx >= 0 && isValidNum(m.hourly.temp[mIdx])) {
-              tSum += m.hourly.temp[mIdx];
-              const r = evalInstantRain(m.hourly.code[mIdx], m.hourly.precip[mIdx]);
-              if (r.isRainy) rainCnt++;
-              if (r.rainLevel > maxLvl) maxLvl = r.rainLevel;
-              cnt++;
+            if (mIdx < 0) return;
+            const temp = m.hourly.temperature_2m[mIdx];
+            if (typeof temp !== 'number') return;
+            const mm = m.hourly.precipitation ? m.hourly.precipitation[mIdx] : null;
+            const code = m.hourly.weather_code ? m.hourly.weather_code[mIdx] : null;
+            const w = m.id === 'aux' ? 1.0 : getModelWeight(cityId, m.id);
+            const isR = detectPointRain(mm, code);
+
+            avail++;
+            wSum += w;
+            tSum += temp * w;
+            if (isR) {
+              rCnt++;
+              rWSum += w;
+              if (typeof mm === 'number' && mm > maxMm) maxMm = mm;
+              if (isStormWmo(code)) storm = true;
+            } else {
+              const ic = getPointIconType(mm, code, false);
+              dryVotes[ic] = (dryVotes[ic] || 0) + w;
             }
           });
 
-          if (cnt === 0) continue;
-          const avgT = tSum / cnt;
-          let auxP = null;
-          if (bundle.aux) {
-            const aIdx = bundle.aux.hourlyTime.indexOf(tStr);
-            if (aIdx >= 0 && isValidNum(bundle.aux.hourlyProb[aIdx])) {
-              auxP = bundle.aux.hourlyProb[aIdx];
-            }
-          }
+          if (avail === 0) continue;
+          const auxPop = (aux && aux.hourly && aux.hourly.precipitation_probability && aux.hourly.time)
+            ? aux.hourly.precipitation_probability[aux.hourly.time.indexOf(tStr)]
+            : null;
 
-          const ratio = rainCnt / cnt;
-          let avgP;
-          if (rainCnt === 0) {
-            avgP = auxP !== null ? Math.min(20, Math.round(auxP * 0.4)) : 5;
-          } else if (rainCnt === 1 && cnt >= 4) {
-            avgP = auxP !== null ? Math.min(35, Math.max(20, Math.round(25 * 0.7 + auxP * 0.3))) : 25;
-          } else if (rainCnt === 2 && cnt >= 4) {
-            avgP = auxP !== null ? Math.min(50, Math.max(35, Math.round(42 * 0.65 + auxP * 0.35))) : 42;
+          const pop = calcConsistentPop(rCnt, avail, rWSum / wSum, auxPop);
+          let icon = 'cloudy';
+          if (rCnt === 0) {
+            if (dryVotes.sun >= dryVotes.partly && dryVotes.sun >= dryVotes.cloudy) icon = 'sun';
+            else if (dryVotes.partly >= dryVotes.cloudy) icon = 'partly';
+            else icon = 'cloudy';
           } else {
-            const rPct = Math.round(ratio * 100);
-            avgP = auxP !== null ? Math.min(100, Math.max(55, Math.round(rPct * 0.65 + auxP * 0.35))) : Math.max(55, rPct);
+            icon = storm ? 'storm' : (maxMm >= 0.5 || rCnt / avail >= 0.6 ? 'rain' : 'drizzle');
           }
 
-          const isWet = rainCnt >= Math.ceil(cnt * 0.5);
-          if (isWet) wetHours++;
-          const type = isWet ? (maxLvl >= 2 ? 'rain' : 'drizzle') : (rainCnt > 0 ? 'partly' : (avgP <= 10 ? 'clear' : 'overcast'));
-
-          const item = document.createElement('div');
-          item.className = 'hour-item' + (isWet ? ' wet' : '');
-          item.innerHTML =
-            '<div class="h-time">' + tStr.slice(11, 16) + '</div>' +
-            '<div class="h-icon">' + SVG.weather(type, 22) + '</div>' +
-            '<div class="h-temp">' + Math.round(avgT) + '°</div>' +
-            '<div class="h-prob' + (rainCnt === 0 ? ' dry' : '') + '">' + avgP + '%</div>' +
-            '<div class="h-bar-bg"><div class="h-bar-fill" style="width:' + avgP + '%"></div></div>';
-          strip.appendChild(item);
+          list.push({
+            label: hhmm,
+            temp: Math.round(tSum / wSum),
+            icon: icon,
+            pop: pop,
+            isRain: rCnt > 0 && pop >= 35
+          });
         }
-
-        highlight.textContent = wetHours === 0 ? '24 小時大致無雨' : ('約 ' + wetHours + ' 小時有雨');
+        return list;
       }
 
-      function formatDayLabel(dateStr, idx) {
-        const parts = dateStr.split('-').map(Number);
-        const d = new Date(parts[0], parts[1] - 1, parts[2]);
-        const weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-        return {
-          main: idx === 0 ? '今天' : (idx === 1 ? '明天' : weekdays[d.getDay()]),
-          shortDate: String(parts[1]).padStart(2, '0') + '/' + String(parts[2]).padStart(2, '0')
-        };
-      }
+      function computeDaily(bundle) {
+        const cityId = bundle.city.id;
+        const models = bundle.models;
+        const aux = bundle.aux;
+        const baseDates = (aux && aux.daily && aux.daily.time) || (models[0] && models[0].daily && models[0].daily.time) || [];
+        const wkNames = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+        const days = [];
 
-      function renderDaily(bundle) {
-        const listEl = document.getElementById('daily-list');
-        const summaryEl = document.getElementById('week-summary');
-        const w4El = document.getElementById('widget-4day');
-        listEl.innerHTML = '';
-        w4El.innerHTML = '';
+        for (let i = 0; i < Math.min(7, baseDates.length); i++) {
+          const dStr = baseDates[i];
+          const dt = new Date(dStr + 'T12:00:00+08:00');
+          const dayName = i === 0 ? '今天' : (i === 1 ? '明天' : wkNames[dt.getDay()]);
+          const md = dStr.slice(5).replace('-', '/');
 
-        const valid = bundle.models.filter(function (m) { return m.ok && m.daily.time.length > 0; });
-        if (valid.length === 0) {
-          summaryEl.textContent = '暫無未來 7 天預報資料';
-          return;
-        }
+          let wSum = 0, minWSum = 0, maxWSum = 0, rWSum = 0, rCnt = 0, avail = 0, maxMm = 0, storm = false;
+          const dryVotes = { sun: 0, partly: 0, cloudy: 0 };
+          const perModel = [];
 
-        const baseDates = valid[0].daily.time.slice(0, 7);
-        const days = baseDates.map(function (dateStr, idx) {
-          let wSum = 0;
-          let minSum = 0;
-          let maxSum = 0;
-          let mmSum = 0;
-          let rainW = 0;
-          let rainCnt = 0;
-          let validCnt = 0;
-          let maxLvl = 0;
-          const details = [];
+          models.forEach(m => {
+            if (!m.daily || !m.daily.time) return;
+            const dIdx = m.daily.time.indexOf(dStr);
+            if (dIdx < 0) return;
+            const tMin = m.daily.temperature_2m_min[dIdx];
+            const tMax = m.daily.temperature_2m_max[dIdx];
+            if (typeof tMin !== 'number' || typeof tMax !== 'number') return;
+            const mmSum = m.daily.precipitation_sum ? m.daily.precipitation_sum[dIdx] : 0;
+            const code = m.daily.weather_code ? m.daily.weather_code[dIdx] : 3;
+            const isR = detectDailyRain(mmSum, code);
+            const w = m.id === 'aux' ? 1.0 : getModelWeight(cityId, m.id);
 
-          bundle.models.forEach(function (m) {
-            if (!m.ok) {
-              details.push({ name: m.name, ok: false });
-              return;
-            }
-            const dIdx = m.daily.time.indexOf(dateStr);
-            if (dIdx < 0) {
-              details.push({ name: m.name, ok: false });
-              return;
-            }
-            const tMin = m.daily.min[dIdx];
-            const tMax = m.daily.max[dIdx];
-            if (!isValidNum(tMin) || !isValidNum(tMax)) {
-              details.push({ name: m.name, ok: false });
-              return;
-            }
-            const pSum = isValidNum(m.daily.precipSum[dIdx]) ? m.daily.precipSum[dIdx] : 0;
-            const r = evalDailyRain(m.daily.code[dIdx], pSum);
-            const w = getModelWeight(state.currentLoc, m.slug);
-
+            avail++;
             wSum += w;
-            minSum += tMin * w;
-            maxSum += tMax * w;
-            mmSum += pSum * w;
-            if (r.isRainy) {
-              rainCnt++;
-              rainW += w;
+            minWSum += tMin * w;
+            maxWSum += tMax * w;
+            if (isR) {
+              rCnt++;
+              rWSum += w;
+              if (typeof mmSum === 'number' && mmSum > maxMm) maxMm = mmSum;
+              if (isStormWmo(code)) storm = true;
+            } else {
+              const ic = getPointIconType(0, code, false);
+              dryVotes[ic] = (dryVotes[ic] || 0) + w;
             }
-            if (r.rainLevel > maxLvl) maxLvl = r.rainLevel;
-            validCnt++;
 
-            details.push({
+            perModel.push({
               name: m.name,
-              ok: true,
-              type: r.type,
-              text: r.text,
-              tMin: tMin,
-              tMax: tMax,
-              mmText: r.mmText,
-              isRainy: r.isRainy
+              low: Math.round(tMin),
+              high: Math.round(tMax),
+              mm: typeof mmSum === 'number' ? mmSum : 0,
+              isRain: isR,
+              icon: isStormWmo(code) ? 'storm' : (isR ? (mmSum >= 3 ? 'rain' : 'drizzle') : getPointIconType(0, code, false))
             });
           });
 
-          if (validCnt === 0) return null;
-          const avgMin = minSum / wSum;
-          const avgMax = maxSum / wSum;
-          const avgMm = mmSum / wSum;
-          const rainRatio = rainW / wSum;
+          if (avail === 0) continue;
+          const auxIdx = (aux && aux.daily && aux.daily.time) ? aux.daily.time.indexOf(dStr) : -1;
+          const auxPop = (auxIdx >= 0 && aux.daily.precipitation_probability_max) ? aux.daily.precipitation_probability_max[auxIdx] : null;
+          const pop = calcDailyConsistentPop(rCnt, avail, rWSum / wSum, auxPop);
+          const consensus = getConsensusLevel(rCnt, avail);
 
-          let auxDayProb = null;
-          if (bundle.aux) {
-            const aIdx = bundle.aux.dailyTime.indexOf(dateStr);
-            if (aIdx >= 0 && isValidNum(bundle.aux.dailyProb[aIdx])) {
-              auxDayProb = bundle.aux.dailyProb[aIdx];
-            }
-          }
-
-          // 清晰階梯式降雨機率：0/5(<=20%)、1/5(20-35%)、2/5(35-50%)、3/5+(55-100%)
-          let avgProb;
-          if (rainCnt === 0) {
-            avgProb = auxDayProb !== null ? Math.min(20, Math.round(auxDayProb * 0.4)) : 5;
-          } else if (rainCnt === 1 && validCnt >= 4) {
-            const base1 = 22 + Math.round(rainRatio * 20);
-            avgProb = auxDayProb !== null ? Math.min(35, Math.max(20, Math.round(base1 * 0.7 + auxDayProb * 0.3))) : base1;
-          } else if (rainCnt === 2 && validCnt >= 4) {
-            const base2 = 38 + Math.round(rainRatio * 20);
-            avgProb = auxDayProb !== null ? Math.min(50, Math.max(35, Math.round(base2 * 0.65 + auxDayProb * 0.35))) : base2;
+          let icon = 'cloudy';
+          if (rCnt === 0) {
+            if (dryVotes.sun >= dryVotes.partly && dryVotes.sun >= dryVotes.cloudy) icon = 'sun';
+            else if (dryVotes.partly >= dryVotes.cloudy) icon = 'partly';
+            else icon = 'cloudy';
           } else {
-            const rPct = Math.round(rainRatio * 100);
-            avgProb = auxDayProb !== null
-              ? Math.min(100, Math.max(55, Math.round(rPct * 0.65 + auxDayProb * 0.35)))
-              : Math.max(55, rPct);
+            icon = storm ? 'storm' : (rCnt / avail >= 0.6 || maxMm >= 3 ? 'rain' : 'drizzle');
           }
 
-          let iconType = 'partly';
-          if (rainCnt === 0) {
-            iconType = avgProb <= 10 ? 'clear' : 'partly';
-          } else if (rainCnt >= Math.ceil(validCnt * 0.6)) {
-            iconType = (maxLvl >= 3) ? 'thunder' : ((maxLvl >= 2 || avgMm >= 5) ? 'rain' : 'drizzle');
-          } else if (rainCnt >= 2) {
-            iconType = 'drizzle';
-          } else {
-            iconType = 'partly';
-          }
+          days.push({
+            date: dStr,
+            dayName: dayName,
+            md: md,
+            low: Math.round(minWSum / wSum),
+            high: Math.round(maxWSum / wSum),
+            pop: pop,
+            rainCount: rCnt,
+            total: avail,
+            icon: icon,
+            consensus: consensus.key,
+            perModel: perModel
+          });
+        }
+        return days;
+      }
 
-          let dotCls = 'dot-green';
-          if (rainCnt > 0 && rainCnt < validCnt) {
-            const rawR = rainCnt / validCnt;
-            dotCls = (rawR >= 0.35 && rawR <= 0.65) ? 'dot-red' : 'dot-yellow';
-          }
+      /* =========================================================
+         7. 介面渲染（完整版 + 升級版小工具模式）
+      ========================================================= */
+      function formatTwTime(ts) {
+        const d = new Date(ts);
+        return d.toLocaleTimeString('zh-TW', {
+          timeZone: 'Asia/Taipei',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+      function formatShort24(ts) {
+        const d = new Date(ts);
+        return d.toLocaleTimeString('zh-TW', {
+          timeZone: 'Asia/Taipei',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+      }
 
-          const lbl = formatDayLabel(dateStr, idx);
-          return {
-            main: lbl.main,
-            shortDate: lbl.shortDate,
-            avgMin: avgMin,
-            avgMax: avgMax,
-            avgProb: avgProb,
-            rainCnt: rainCnt,
-            validCnt: validCnt,
-            iconType: iconType,
-            dotCls: dotCls,
-            details: details
-          };
-        }).filter(Boolean);
+      function renderCityPills() {
+        const wrap = document.getElementById('cityPills');
+        wrap.innerHTML = cities.map(c => {
+          const active = c.id === activeCityId ? ' active' : '';
+          const del = c.pinned ? '' : '<span class="del-chip" data-del="' + c.id + '">✕</span>';
+          return '<button class="city-pill' + active + '" data-city="' + c.id + '" type="button">' +
+            UI_ICONS.pin + '<span>' + escapeHtml(c.name) + '</span>' + del + '</button>';
+        }).join('');
+      }
 
-        const rainyDays = days.filter(function (d) { return d.rainCnt >= Math.ceil(d.validCnt * 0.6); });
-        if (rainyDays.length === 0) {
-          summaryEl.innerHTML = SVG.weather('clear', 16) + '<span>本週大多乾爽，通勤免帶傘。</span>';
-        } else if (rainyDays.length >= 4) {
-          summaryEl.innerHTML = SVG.umbrella('#38bdf8', 15) + '<span>本週多雨，建議通勤常備折疊傘。</span>';
-        } else {
-          summaryEl.innerHTML = SVG.umbrella('#38bdf8', 15) + '<span>本週偶有陣雨，出門記得帶傘。</span>';
+      function renderCommuteComparison() {
+        const sxBundle = weatherCache['sanxia'];
+        const bqBundle = weatherCache['banqiao'];
+        const sx = sxBundle ? computeConsensus(sxBundle) : null;
+        const bq = bqBundle ? computeConsensus(bqBundle) : null;
+
+        if (sx) {
+          document.getElementById('cmpSxIcon').innerHTML = getWeatherIcon(sx.mainIcon, 18);
+          document.getElementById('cmpSxTemp').textContent = sx.temp + '°';
+          document.getElementById('cmpSxCond').textContent = sx.shortCond;
+        }
+        if (bq) {
+          document.getElementById('cmpBqIcon').innerHTML = getWeatherIcon(bq.mainIcon, 18);
+          document.getElementById('cmpBqTemp').textContent = bq.temp + '°';
+          document.getElementById('cmpBqCond').textContent = bq.shortCond;
         }
 
-        const weekMin = Math.min.apply(null, days.map(function (d) { return d.avgMin; }));
-        const weekMax = Math.max.apply(null, days.map(function (d) { return d.avgMax; }));
-        const span = Math.max(1, weekMax - weekMin);
+        const noteEl = document.getElementById('cmpNote');
+        if (sx && bq) {
+          const diff = Math.abs(sx.temp - bq.temp);
+          let msg = '';
+          if (sx.isRain !== bq.isRain) {
+            msg = sx.isRain ? '三峽有雨、板橋暫晴，出門別忘帶傘' : '板橋有雨、三峽暫晴，通勤記得帶傘';
+          } else if (diff >= 2) {
+            msg = (sx.temp < bq.temp ? '三峽比板橋涼 ' : '板橋比三峽涼 ') + diff + '°';
+          } else {
+            msg = '三峽與板橋目前天氣相近';
+          }
+          noteEl.innerHTML = UI_ICONS.spark + '<span>' + msg + '</span>';
+        }
+      }
 
-        days.forEach(function (d) {
-          const leftPct = Math.max(0, Math.min(86, ((d.avgMin - weekMin) / span) * 100));
-          const widthPct = Math.max(14, Math.min(100 - leftPct, ((d.avgMax - d.avgMin) / span) * 100));
+      function renderActiveCity() {
+        const city = cities.find(c => c.id === activeCityId) || cities[0];
+        const bundle = weatherCache[city.id];
+        if (!bundle) return;
+        const cons = computeConsensus(bundle);
+        if (!cons) return;
 
-          const wrapper = document.createElement('div');
-          wrapper.className = 'day-wrapper';
+        /* 更新完整模式 */
+        document.getElementById('mainCity').textContent = city.name;
+        const badgeEl = document.getElementById('mainBadge');
+        badgeEl.className = 'consensus-badge ' + cons.badge.key;
+        document.getElementById('mainBadgeText').textContent = cons.badge.text;
+        document.getElementById('mainUpdate').textContent = formatTwTime(bundle.fetchedAt) + ' 更新';
 
-          const detailsHtml = d.details.map(function (pm) {
-            if (!pm.ok) {
-              return '<div class="detail-row"><span class="detail-name">' + pm.name + '</span><span class="detail-cond">無資料</span></div>';
-            }
-            return (
-              '<div class="detail-row">' +
-                '<span class="detail-name">' + pm.name + '</span>' +
-                '<span class="detail-cond">' + SVG.weather(pm.type, 15) + '<span>' + pm.text + '</span></span>' +
-                '<span class="detail-temp">' + Math.round(pm.tMin) + '°~' + Math.round(pm.tMax) + '°</span>' +
-                '<span class="detail-mm" style="color:' + (pm.isRainy ? '#38bdf8' : '#64748b') + '">' + pm.mmText + '</span>' +
-              '</div>'
-            );
+        document.getElementById('mainIcon').innerHTML = getWeatherIcon(cons.mainIcon, 60);
+        document.getElementById('mainTemp').textContent = cons.temp + '°';
+        document.getElementById('mainCond').textContent = cons.condText + ' · 體感 ' + cons.feelsLike + '°';
+        document.getElementById('mainSub').textContent = '高低 ' + cons.low + '° / ' + cons.high + '° · 降雨共識 ' + cons.pop + '%';
+
+        const umbEl = document.getElementById('umbrellaBanner');
+        umbEl.className = 'umbrella-banner ' + (cons.umbrellaType === 'rain' ? '' : cons.umbrellaType);
+        document.getElementById('umbrellaText').textContent = cons.umbrellaText;
+
+        /* 5 模型 3+2 平衡網格 */
+        const gridEl = document.getElementById('modelsGrid');
+        const list = bundle.models;
+        gridEl.innerHTML = list.map((m, idx) => {
+          const wide = (list.length === 5 && idx >= 3) || (list.length === 2) ? ' bottom-wide' : '';
+          const rainCls = m.current.isRain ? ' is-rain' : '';
+          const mmText = formatMm(m.current.mm, m.current.isRain);
+          const mmDry = m.current.isRain ? '' : ' dry';
+          return '<div class="model-tile' + wide + rainCls + '">' +
+            '<div class="model-name">' + m.name + '</div>' +
+            getWeatherIcon(m.current.icon, 24) +
+            '<div class="model-temp">' + Math.round(m.current.temp) + '°</div>' +
+            '<div class="model-mm' + mmDry + '">' + mmText + '</div>' +
+          '</div>';
+        }).join('');
+
+        /* 實況回饋列 + 30 分鐘冷卻亮框 */
+        const rec = getCityLearn(city.id);
+        document.getElementById('btnLearnStats').textContent = city.name + '學習：' + rec.count + ' 筆 ▸';
+        const activeChoice = isCooldownActive(city.id) && rec.last ? rec.last.choice : null;
+        const fbMeta = [
+          { choice: 'dry',     icon: getWeatherIcon('sun', 15),     label: '沒下雨/晴' },
+          { choice: 'drizzle', icon: getWeatherIcon('cloudy', 15),  label: '陰天微飄' },
+          { choice: 'rain',    icon: getWeatherIcon('drizzle', 15), label: '正在下雨' }
+        ];
+        const fbBtns = document.querySelectorAll('#feedbackBtns .fb-btn');
+        fbMeta.forEach((item, i) => {
+          const btn = fbBtns[i];
+          const isSel = activeChoice === item.choice;
+          btn.classList.toggle('selected', isSel);
+          btn.innerHTML = item.icon + '<span>' + item.label + '</span>' + (isSel ? '<span class="fb-check">✓</span>' : '');
+        });
+
+        /* 未來 24 小時 */
+        const rainHrs = cons.hourly.filter(h => h.isRain).length;
+        document.getElementById('hourlySub').textContent = rainHrs > 0 ? ('約 ' + rainHrs + ' 小時有雨') : '未來 24 小時無明顯降雨';
+        document.getElementById('hourlyScroll').innerHTML = cons.hourly.map((h, i) => {
+          return '<div class="hour-card' + (i === 0 ? ' is-now' : '') + '">' +
+            '<div class="hour-label">' + h.label + '</div>' +
+            getWeatherIcon(h.icon, 24) +
+            '<div class="hour-temp">' + h.temp + '°</div>' +
+            '<div class="hour-pop' + (h.pop < 25 ? ' dry' : '') + '">' + h.pop + '%</div>' +
+            '<div class="hour-bar-bg"><div class="hour-bar-fill" style="width:' + h.pop + '%"></div></div>' +
+          '</div>';
+        }).join('');
+
+        /* 未來 7 天 */
+        const wetDays = cons.daily.filter(d => d.pop >= 45).length;
+        let weekMsg = '本週大致晴朗穩定，通勤免帶傘。';
+        if (wetDays >= 4) weekMsg = '本週多雨，建議通勤常備折疊傘。';
+        else if (wetDays >= 1) weekMsg = '未來一週有 ' + wetDays + ' 天降雨機率高，出門留意帶傘。';
+        document.getElementById('weekSummary').innerHTML = UI_ICONS.umbrella + '<span>' + weekMsg + '</span>';
+
+        const allLows = cons.daily.map(d => d.low);
+        const allHighs = cons.daily.map(d => d.high);
+        const wMin = Math.min.apply(null, allLows);
+        const wMax = Math.max.apply(null, allHighs);
+        const span = Math.max(1, wMax - wMin);
+
+        document.getElementById('dailyList').innerHTML = cons.daily.map((d, idx) => {
+          const leftPct = Math.round(((d.low - wMin) / span) * 100);
+          const widthPct = Math.max(14, Math.round(((d.high - d.low) / span) * 100));
+          const detailCells = d.perModel.map(pm => {
+            const mmTxt = pm.mm >= 0.1 ? pm.mm.toFixed(1) + 'mm' : '0mm';
+            return '<div class="dd-cell">' +
+              '<div class="dd-name">' + pm.name + '</div>' +
+              getWeatherIcon(pm.icon, 18) +
+              '<div class="dd-temp">' + pm.low + '°/' + pm.high + '°</div>' +
+              '<div class="dd-mm' + (pm.isRain ? '' : ' dry') + '">' + mmTxt + '</div>' +
+            '</div>';
           }).join('');
 
-          wrapper.innerHTML =
-            '<button type="button" class="day-row">' +
-              '<div>' +
-                '<div class="day-label-main">' + d.main + '</div>' +
-                '<div class="day-label-date">' + d.shortDate + '</div>' +
-              '</div>' +
-              '<div class="day-icon">' + SVG.weather(d.iconType, 22) + '</div>' +
-              '<div class="day-rain-col">' +
-                '<span class="day-prob' + (d.rainCnt === 0 ? ' dry' : '') + '">' + d.avgProb + '%</span>' +
-                '<span class="day-ratio">' + d.rainCnt + '/' + d.validCnt + '看雨</span>' +
-              '</div>' +
-              '<div class="temp-range-wrap">' +
-                '<span class="t-min">' + Math.round(d.avgMin) + '°</span>' +
-                '<div class="t-bar-track">' +
-                  '<div class="t-bar-fill" style="left:' + leftPct + '%;width:' + widthPct + '%"></div>' +
-                '</div>' +
-                '<span class="t-max">' + Math.round(d.avgMax) + '°</span>' +
-              '</div>' +
-              '<div class="day-dot-cell"><span class="dot ' + d.dotCls + '"></span></div>' +
-              '<div class="day-arrow">' + SVG.chevron(12) + '</div>' +
+          return '<div class="day-item" data-day-idx="' + idx + '">' +
+            '<button class="day-row" type="button">' +
+              '<div class="day-date-col"><span class="day-name">' + d.dayName + '</span><span class="day-md">' + d.md + '</span></div>' +
+              '<div>' + getWeatherIcon(d.icon, 22) + '</div>' +
+              '<div class="day-pop-col"><span class="day-pop' + (d.pop < 25 ? ' dry' : '') + '">' + d.pop + '%</span><span class="day-ratio">' + d.rainCount + '/' + d.total + '看雨</span></div>' +
+              '<div class="day-low">' + d.low + '°</div>' +
+              '<div class="temp-track"><div class="temp-fill" style="left:' + Math.min(86, leftPct) + '%;width:' + Math.min(100 - Math.min(86, leftPct), widthPct) + '%"></div></div>' +
+              '<div class="day-high">' + d.high + '°</div>' +
+              '<div class="day-dot-cell"><span class="dot-ind ' + d.consensus + '"></span></div>' +
+              '<div class="day-chev">' + UI_ICONS.chev + '</div>' +
             '</button>' +
-            '<div class="day-detail">' + detailsHtml + '</div>';
+            '<div class="day-detail"><div class="day-detail-grid">' + detailCells + '</div></div>' +
+          '</div>';
+        }).join('');
 
-          wrapper.querySelector('.day-row').addEventListener('click', function () {
-            wrapper.classList.toggle('open');
-          });
-          listEl.appendChild(wrapper);
-        });
+        /* 底部連線診斷 */
+        const okCount = bundle.allResults.filter(r => r.ok).length;
+        document.getElementById('diagTitle').textContent = '已連線 ' + okCount + '/' + MODELS.length + ' 模型';
+        document.getElementById('diagChips').innerHTML = bundle.allResults.map(r => {
+          return '<span class="diag-chip"><span class="diag-dot ' + (r.ok ? 'ok' : 'fail') + '"></span>' + r.name + '</span>';
+        }).join('');
 
-        days.slice(0, 4).forEach(function (d) {
-          const item = document.createElement('div');
-          item.className = 'w4-item';
-          item.innerHTML =
-            '<div class="w4-day">' + d.main + '</div>' +
-            '<div class="w4-icon">' + SVG.weather(d.iconType, 19) + '</div>' +
-            '<div class="w4-temp">' + Math.round(d.avgMin) + '°/' + Math.round(d.avgMax) + '°</div>' +
-            '<div class="w4-prob">' + d.avgProb + '%</div>';
-          w4El.appendChild(item);
-        });
+        /* 同步更新小工具精簡版 */
+        renderWidgetView(city, bundle, cons);
       }
 
-      function renderDiagnostics(bundle) {
-        const statusEl = document.getElementById('diag-status');
-        const chipsEl = document.getElementById('diag-chips');
-        const okCount = bundle.models.filter(function (m) { return m.ok; }).length;
-        statusEl.textContent = '已連線 ' + okCount + '/' + bundle.models.length + ' 模型';
-        chipsEl.innerHTML = '';
-        bundle.models.forEach(function (m) {
-          const chip = document.createElement('span');
-          chip.className = 'diag-chip';
-          chip.innerHTML = '<span class="dot ' + (m.ok ? 'dot-green' : 'dot-red') + '"></span>' + m.short;
-          chipsEl.appendChild(chip);
-        });
-      }
+      function renderWidgetView(city, bundle, cons) {
+        document.getElementById('wCity').textContent = city.name;
+        const wBadge = document.getElementById('wBadge');
+        wBadge.className = 'consensus-badge ' + cons.badge.key;
+        document.getElementById('wBadgeText').textContent = cons.badge.text;
+        document.getElementById('wTime').textContent = formatShort24(bundle.fetchedAt) + ' 更新';
 
-      /* ========================================================================
-         9. 自動學習機制 (30 分鐘防連點覆蓋 + 分區計分 + 命中率排行與二段重置)
-         ======================================================================== */
-      function handleTruthReport(truthType) {
-        const key = getLocKey(state.currentLoc);
-        const bundle = state.cache[key];
-        if (!bundle || bundle.error) {
-          showToast('請等待氣象資料載入完成');
-          return;
-        }
-        const valid = bundle.models.filter(function (m) { return m.ok; });
-        if (valid.length === 0) return;
+        document.getElementById('wIcon').innerHTML = getWeatherIcon(cons.mainIcon, 46);
+        document.getElementById('wTemp').textContent = cons.temp + '°';
+        document.getElementById('wCond').textContent = cons.condText + ' · 體感 ' + cons.feelsLike + '°';
+        document.getElementById('wSub').textContent = '高低 ' + cons.low + '°/' + cons.high + '° · 降雨 ' + cons.pop + '%';
 
-        const city = getCityLearnData(state.currentLoc);
-        const prevCd = state.learning.cooldowns[key];
-        const isCooldown = Boolean(prevCd && (Date.now() - prevCd.timestamp < COOLDOWN_MS));
+        const wUmb = document.getElementById('wUmbrella');
+        wUmb.className = 'w-umbrella ' + (cons.umbrellaType === 'rain' ? '' : cons.umbrellaType);
+        document.getElementById('wUmbText').textContent = cons.umbrellaText;
 
-        if (isCooldown && prevCd.deltas) {
-          Object.keys(prevCd.deltas).forEach(function (slug) {
-            const d = prevCd.deltas[slug];
-            if (city.models[slug]) {
-              city.models[slug].total = Math.max(0, city.models[slug].total - d.total);
-              city.models[slug].hits = Math.max(0, city.models[slug].hits - d.hits);
-            }
-          });
-        } else {
-          city.total += 1;
-        }
-
-        const newDeltas = {};
-        const hits = [];
-        const misses = [];
-
-        valid.forEach(function (m) {
-          const r = evalInstantRain(m.current.code, m.current.precip);
-          let isHit = false;
-          if (truthType === 'dry') isHit = !r.isRainy;
-          else if (truthType === 'drizzle') isHit = (r.isRainy || m.current.code === 3);
-          else if (truthType === 'rain') isHit = r.isRainy;
-
-          if (!city.models[m.slug]) city.models[m.slug] = { hits: 0, total: 0 };
-          city.models[m.slug].total += 1;
-          if (isHit) {
-            city.models[m.slug].hits += 1;
-            hits.push(m.short);
-          } else {
-            misses.push(m.short);
+        /* 雙城通勤即時對比條（目前看三峽就顯示板橋，看板橋就顯示三峽） */
+        const otherId = city.id === 'banqiao' ? 'sanxia' : 'banqiao';
+        const otherName = otherId === 'banqiao' ? '板橋' : '三峽';
+        const otherBundle = weatherCache[otherId];
+        const otherCons = otherBundle ? computeConsensus(otherBundle) : null;
+        if (otherCons) {
+          const diff = otherCons.temp - cons.temp;
+          let diffTxt = '兩地相近';
+          if (otherCons.isRain !== cons.isRain) {
+            diffTxt = otherCons.isRain ? (otherName + '正在下雨') : (otherName + '目前無雨');
+          } else if (Math.abs(diff) >= 1) {
+            diffTxt = '溫差 ' + (diff > 0 ? '+' + diff : diff) + '°';
           }
-          newDeltas[m.slug] = { total: 1, hits: isHit ? 1 : 0 };
-        });
-
-        state.learning.cooldowns[key] = {
-          timestamp: isCooldown ? prevCd.timestamp : Date.now(),
-          truthType: truthType,
-          deltas: newDeltas
-        };
-
-        saveLearning();
-        renderHero(bundle);
-        renderDaily(bundle);
-
-        const minsLeft = Math.max(1, Math.ceil((COOLDOWN_MS - (Date.now() - state.learning.cooldowns[key].timestamp)) / 60000));
-        if (isCooldown) {
-          showToast('已更新本次判斷 ・ ' + minsLeft + ' 分後可再記一筆', 3200);
-        } else {
-          const summary = hits.length > 0
-            ? ('已記錄！' + hits.join('、') + ' 準確' + (misses.length ? '；' + misses.join('、') + ' 翻車' : '（全數命中）'))
-            : ('已記錄！這次 ' + misses.join('、') + ' 全數翻車');
-          showToast(summary, 3500);
+          document.getElementById('wCommutePair').innerHTML =
+            UI_ICONS.pin + '<span>' + otherName + '</span>' +
+            getWeatherIcon(otherCons.mainIcon, 16) +
+            '<span>' + otherCons.temp + '° ' + otherCons.shortCond + ' (' + otherCons.pop + '%)</span>';
+          document.getElementById('wCommuteDiff').textContent = diffTxt;
         }
+
+        /* 未來 4 小時逐時雨勢 */
+        const next4h = cons.hourly.slice(0, 4);
+        const maxPop4h = next4h.reduce((acc, h) => Math.max(acc, h.pop), 0);
+        document.getElementById('w4hHint').textContent = maxPop4h >= 50 ? '短時留意降雨' : (maxPop4h >= 30 ? '偶有零星飄雨' : '短時降雨機率低');
+        document.getElementById('w4hGrid').innerHTML = next4h.map((h, i) => {
+          return '<div class="w-4h-cell' + (i === 0 ? ' now' : '') + '">' +
+            '<div class="w-4h-time">' + h.label + '</div>' +
+            getWeatherIcon(h.icon, 20) +
+            '<div class="w-4h-temp">' + h.temp + '°</div>' +
+            '<div class="w-4h-pop' + (h.pop < 25 ? ' dry' : '') + '">' + h.pop + '%</div>' +
+          '</div>';
+        }).join('');
+
+        /* 5 家模型燈號列（藍=看雨 / 綠=無雨） */
+        document.getElementById('wModelsBar').innerHTML = bundle.allResults.map(r => {
+          let cls = 'off';
+          if (r.ok) cls = r.current.isRain ? 'rain' : 'dry';
+          return '<span class="w-m-item"><span class="w-m-dot ' + cls + '"></span>' + r.name + '</span>';
+        }).join('');
+
+        /* 未來 4 天迷你預報 */
+        const next4d = cons.daily.slice(0, 4);
+        const wet4d = next4d.filter(d => d.pop >= 45).length;
+        document.getElementById('w4dHint').textContent = wet4d > 0 ? (wet4d + '/4 天有雨') : '4 天大致穩定';
+        document.getElementById('w4dGrid').innerHTML = next4d.map(d => {
+          return '<div class="w-4d-cell">' +
+            '<div class="w-4d-name">' + d.dayName + '</div>' +
+            getWeatherIcon(d.icon, 19) +
+            '<div class="w-4d-hl">' + d.low + '°/' + d.high + '°</div>' +
+            '<div class="w-4d-pop' + (d.pop < 25 ? ' dry' : '') + '">' + d.pop + '%</div>' +
+          '</div>';
+        }).join('');
+
+        /* 同步預覽切換按鈕亮燈 */
+        document.getElementById('wpBtnSx').classList.toggle('active', activeCityId === 'sanxia');
+        document.getElementById('wpBtnBq').classList.toggle('active', activeCityId === 'banqiao');
       }
 
-      function openLearningModal() {
-        state.resetArmed = false;
-        const resetBtn = document.getElementById('btn-reset-learning');
-        resetBtn.classList.remove('confirm');
-        resetBtn.textContent = '重置「' + state.currentLoc.name + '」學習紀錄';
-
-        const city = getCityLearnData(state.currentLoc);
-        document.getElementById('learn-modal-heading').textContent = state.currentLoc.name + ' 模型命中率（共 ' + city.total + ' 筆）';
-
-        const listEl = document.getElementById('learn-stats-list');
-        listEl.innerHTML = '';
-
-        MODELS.forEach(function (m) {
-          const rec = city.models[m.slug] || { hits: 0, total: 0 };
-          const pct = rec.total > 0 ? Math.round((rec.hits / rec.total) * 100) : 50;
-          const weight = getModelWeight(state.currentLoc, m.slug);
-
-          const row = document.createElement('div');
-          row.className = 'learn-row';
-          row.innerHTML =
-            '<div class="learn-row-top">' +
-              '<span class="learn-name">' + m.name + '</span>' +
-              '<span class="learn-meta">' +
-                '<span>' + (rec.total > 0 ? (rec.hits + '/' + rec.total + ' (' + pct + '%)') : '尚無紀錄') + '</span>' +
-                '<span class="learn-weight">' + weight.toFixed(2) + 'x</span>' +
-              '</span>' +
-            '</div>' +
-            '<div class="learn-bar-bg">' +
-              '<div class="learn-bar-fill" style="width:' + (rec.total > 0 ? pct : 50) + '%"></div>' +
-            '</div>';
-          listEl.appendChild(row);
-        });
-
-        document.getElementById('learn-modal').classList.add('open');
-      }
-
-      function closeLearningModal() {
-        state.resetArmed = false;
-        document.getElementById('learn-modal').classList.remove('open');
-      }
-
-      function handleResetLearning() {
-        const btn = document.getElementById('btn-reset-learning');
-        if (!state.resetArmed) {
-          state.resetArmed = true;
-          btn.classList.add('confirm');
-          btn.textContent = '再次點擊確認清空「' + state.currentLoc.name + '」紀錄';
-          return;
-        }
-        const key = getLocKey(state.currentLoc);
-        state.learning.byCity[key] = { total: 0, models: {} };
-        delete state.learning.cooldowns[key];
-        saveLearning();
-        closeLearningModal();
-        const bundle = state.cache[key];
-        if (bundle) {
-          renderHero(bundle);
-          renderDaily(bundle);
-        }
-        showToast('已重置「' + state.currentLoc.name + '」的學習紀錄與權重');
-      }
-
-      /* ========================================================================
-         10. 地點切換、三層容錯定位與搜尋彈窗
-         ======================================================================== */
-      async function selectLocation(loc, forceRefresh) {
-        state.currentLoc = loc;
-        safeStorage.set(STORAGE_KEYS.LAST_LOC, loc.id);
-        renderLocationPills();
-
-        const refreshIcon = document.getElementById('refresh-icon');
-        if (refreshIcon) refreshIcon.classList.add('spin');
+      /* =========================================================
+         8. 載入流程與三層容錯定位
+      ========================================================= */
+      async function loadAll(force) {
+        const refIco = document.querySelector('#icoRefresh svg');
+        if (refIco) refIco.classList.add('spin');
 
         try {
-          const sanxia = state.locations.find(function (l) { return l.id === 'sanxia'; }) || DEFAULT_LOCATIONS[0];
-          const banqiao = state.locations.find(function (l) { return l.id === 'banqiao'; }) || DEFAULT_LOCATIONS[1];
+          const sx = cities.find(c => c.id === 'sanxia');
+          const bq = cities.find(c => c.id === 'banqiao');
+          const active = cities.find(c => c.id === activeCityId) || sx;
 
-          const bundles = await Promise.all([
-            fetchCityWeather(loc, Boolean(forceRefresh)),
-            fetchCityWeather(sanxia, Boolean(forceRefresh && loc.id === 'sanxia')),
-            fetchCityWeather(banqiao, Boolean(forceRefresh && loc.id === 'banqiao'))
-          ]);
+          /* 優先抓取當前城市 + 雙城對比，確保小工具與對比條同步就緒 */
+          const targets = [active];
+          if (sx && !targets.includes(sx)) targets.push(sx);
+          if (bq && !targets.includes(bq)) targets.push(bq);
 
-          renderHero(bundles[0]);
-          renderHourly(bundles[0]);
-          renderDaily(bundles[0]);
-          renderCommuteCompare(bundles[1], bundles[2]);
+          await Promise.all(targets.map(c => fetchCityWeather(c, force)));
+          renderCityPills();
+          renderCommuteComparison();
+          renderActiveCity();
         } catch (err) {
-          reportFatalError(err && err.message ? err.message : '資料更新失敗');
+          showToast('連線略慢，請稍後點右上角更新');
         } finally {
-          if (refreshIcon) refreshIcon.classList.remove('spin');
+          if (refIco) refIco.classList.remove('spin');
         }
       }
 
-      function removeCustomLocation(id) {
-        const target = state.locations.find(function (l) { return l.id === id; });
-        if (!target || target.locked) return;
-        state.locations = state.locations.filter(function (l) { return l.id !== id; });
-        saveLocations();
-        if (state.currentLoc && state.currentLoc.id === id) {
-          selectLocation(state.locations[0]);
-        } else {
-          renderLocationPills();
-        }
-        renderPinnedList();
-        showToast('已移除「' + target.name + '」');
-      }
+      async function handleLocate() {
+        showToast('正在偵測目前位置...');
+        /* 第 1 層：原生 GPS 定位 */
+        const gpsPos = await new Promise(resolve => {
+          if (!navigator.geolocation) return resolve(null);
+          navigator.geolocation.getCurrentPosition(
+            p => resolve({ lat: p.coords.latitude, lon: p.coords.longitude, via: 'GPS' }),
+            () => resolve(null),
+            { enableHighAccuracy: false, timeout: 6000, maximumAge: 180000 }
+          );
+        });
 
-      function upsertLocation(loc) {
-        const idx = state.locations.findIndex(function (l) { return l.id === loc.id || l.name === loc.name; });
-        if (idx >= 0) {
-          state.locations[idx] = Object.assign({}, state.locations[idx], loc);
-        } else {
-          state.locations.push(loc);
-        }
-        saveLocations();
-      }
-
-      async function handleGeolocate() {
-        showToast('正在取得目前位置...');
-        if ('geolocation' in navigator) {
+        if (gpsPos) {
+          let label = '目前位置';
           try {
-            const pos = await new Promise(function (resolve, reject) {
-              navigator.geolocation.getCurrentPosition(resolve, reject, {
-                enableHighAccuracy: false,
-                timeout: 5000,
-                maximumAge: 60000
-              });
-            });
-            const loc = {
-              id: 'gps_current',
-              name: '目前位置',
-              lat: pos.coords.latitude,
-              lon: pos.coords.longitude,
-              locked: false
-            };
-            upsertLocation(loc);
-            selectLocation(loc, true);
-            showToast('已透過 GPS 定位更新');
-            return;
-          } catch (_) {}
-        }
-
-        try {
-          const d = await fetchJsonWithTimeout('https://ipwho.is/', 5000);
-          if (d && d.success !== false && isValidNum(d.latitude) && isValidNum(d.longitude)) {
-            const loc = {
-              id: 'ip_current',
-              name: (d.city || '目前區域') + '(IP)',
-              lat: d.latitude,
-              lon: d.longitude,
-              locked: false
-            };
-            upsertLocation(loc);
-            selectLocation(loc, true);
-            showToast('GPS 受限，已改用網路定位：' + (d.city || '目前區域'));
-            return;
-          }
-        } catch (_) {}
-
-        showToast('目前環境無法自動定位，請使用「地點」搜尋城市', 3500);
-      }
-
-      function renderPresetChips() {
-        const box = document.getElementById('preset-chips');
-        box.innerHTML = '';
-        QUICK_PRESETS.forEach(function (p) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'preset-chip';
-          btn.textContent = '+ ' + p.name;
-          btn.addEventListener('click', function () {
-            const newLoc = Object.assign({}, p, { locked: false });
-            upsertLocation(newLoc);
-            closeLocModal();
-            selectLocation(newLoc);
-            showToast('已釘選「' + p.name + '」');
-          });
-          box.appendChild(btn);
-        });
-      }
-
-      function renderPinnedList() {
-        const box = document.getElementById('pinned-list');
-        if (!box) return;
-        box.innerHTML = '';
-        state.locations.forEach(function (loc) {
-          const row = document.createElement('div');
-          row.className = 'list-row';
-          row.innerHTML = '<span style="display:inline-flex;align-items:center;gap:5px;">' + SVG.pin('#38bdf8', 13) + loc.name + '</span>';
-          if (loc.locked) {
-            const tag = document.createElement('span');
-            tag.className = 'section-sub';
-            tag.textContent = '預設通勤';
-            row.appendChild(tag);
-          } else {
-            const delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'mini-btn danger';
-            delBtn.textContent = '刪除';
-            delBtn.addEventListener('click', function () { removeCustomLocation(loc.id); });
-            row.appendChild(delBtn);
-          }
-          box.appendChild(row);
-        });
-      }
-
-      async function searchCity() {
-        const input = document.getElementById('search-input');
-        const resultsEl = document.getElementById('search-results');
-        const q = input.value.trim();
-        if (!q) {
-          showToast('請輸入要搜尋的地名');
+            const geo = await fetchWithTimeout(
+              'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + gpsPos.lat + '&longitude=' + gpsPos.lon + '&localityLanguage=zh-Hant',
+              5000
+            );
+            label = geo.locality || geo.city || geo.principalSubdivision || '目前位置';
+            label = label.replace(/區$|市$/, '') || label;
+          } catch (e) {}
+          selectDynamicLocation(label, gpsPos.lat, gpsPos.lon, '已透過 GPS 定位至 ' + label);
           return;
         }
-        resultsEl.innerHTML = '<div class="section-sub">搜尋中...</div>';
+
+        /* 第 2 層：IP 網路定位備援 */
         try {
-          const url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=6&language=zh&format=json';
-          const data = await fetchJsonWithTimeout(url, 6000);
-          const list = Array.isArray(data.results) ? data.results : [];
-          if (list.length === 0) {
-            resultsEl.innerHTML = '<div class="section-sub">找不到相符地點，請換個關鍵字試試</div>';
+          const ip = await fetchWithTimeout('https://ipwho.is/', 5000);
+          if (ip && ip.success && typeof ip.latitude === 'number') {
+            const label = ip.city || '目前位置';
+            selectDynamicLocation(label, ip.latitude, ip.longitude, '瀏覽器未開放 GPS，已改用網路定位（' + label + '）');
             return;
           }
-          resultsEl.innerHTML = '';
-          list.forEach(function (item) {
-            const label = [item.name, item.admin1, item.country].filter(Boolean).join('・');
-            const row = document.createElement('div');
-            row.className = 'list-row';
-            row.innerHTML = '<span>' + label + '</span>';
-            const addBtn = document.createElement('button');
-            addBtn.type = 'button';
-            addBtn.className = 'mini-btn';
-            addBtn.textContent = '釘選';
-            addBtn.addEventListener('click', function () {
-              const newLoc = {
-                id: 'custom_' + (item.id || Date.now()),
-                name: item.name,
-                lat: item.latitude,
-                lon: item.longitude,
-                locked: false
-              };
-              upsertLocation(newLoc);
-              closeLocModal();
-              selectLocation(newLoc);
-              showToast('已釘選「' + newLoc.name + '」');
-            });
-            row.appendChild(addBtn);
-            resultsEl.appendChild(row);
-          });
-        } catch (_) {
-          resultsEl.innerHTML = '<div class="section-sub">搜尋服務暫時無法連線，請稍後再試</div>';
+        } catch (e) {}
+
+        /* 第 3 層：溫和提示 */
+        showToast('無法取得定位權限，請直接使用上方地點切換');
+      }
+
+      function selectDynamicLocation(name, lat, lon, toastMsg) {
+        const dynId = 'loc_current';
+        const existing = cities.findIndex(c => c.id === dynId);
+        const item = { id: dynId, name: name, lat: lat, lon: lon, pinned: false };
+        if (existing >= 0) cities[existing] = item;
+        else cities.push(item);
+        activeCityId = dynId;
+        delete weatherCache[dynId];
+        renderCityPills();
+        showToast(toastMsg);
+        loadAll(true);
+      }
+
+      /* =========================================================
+         9. 互動事件綁定
+      ========================================================= */
+      function applyWidgetVisibility() {
+        document.body.classList.toggle('is-widget', widgetMode);
+        /* 網址直接帶 ?widget=1 時隱藏預覽控制列，零遮擋重疊 */
+        const previewBar = document.getElementById('widgetPreviewBar');
+        previewBar.classList.toggle('hidden', isUrlWidget);
+      }
+
+      document.getElementById('cityPills').addEventListener('click', e => {
+        const del = e.target.closest('[data-del]');
+        if (del) {
+          e.stopPropagation();
+          const id = del.getAttribute('data-del');
+          cities = cities.filter(c => c.id !== id);
+          savedCustom = cities.filter(c => !c.pinned && c.id !== 'loc_current');
+          safeSet(STORAGE_KEY_CITIES, savedCustom);
+          if (activeCityId === id) activeCityId = 'sanxia';
+          renderCityPills();
+          loadAll(false);
+          return;
         }
-      }
+        const pill = e.target.closest('[data-city]');
+        if (!pill) return;
+        activeCityId = pill.getAttribute('data-city');
+        renderCityPills();
+        if (weatherCache[activeCityId]) {
+          renderActiveCity();
+          loadAll(false);
+        } else {
+          loadAll(false);
+        }
+      });
 
-      function openLocModal() {
-        document.getElementById('loc-modal').classList.add('open');
-        renderPresetChips();
-        renderPinnedList();
-      }
+      document.getElementById('btnLocate').addEventListener('click', handleLocate);
+      document.getElementById('btnRefresh').addEventListener('click', () => loadAll(true));
 
-      function closeLocModal() {
-        document.getElementById('loc-modal').classList.remove('open');
-      }
+      document.getElementById('feedbackBtns').addEventListener('click', e => {
+        const btn = e.target.closest('.fb-btn');
+        if (!btn) return;
+        recordFeedback(activeCityId, btn.getAttribute('data-choice'));
+      });
 
-      /* ========================================================================
-         11. 初始化與事件綁定 (DOMContentLoaded 立即同步渲染膠囊按鈕)
-         ======================================================================== */
-      function init() {
+      document.getElementById('dailyList').addEventListener('click', e => {
+        const row = e.target.closest('.day-row');
+        if (!row) return;
+        const item = row.closest('.day-item');
+        if (item) item.classList.toggle('open');
+      });
+
+      /* 小工具預覽切換 */
+      document.getElementById('btnWidgetPreview').addEventListener('click', () => {
+        widgetMode = true;
+        applyWidgetVisibility();
+        window.scrollTo(0, 0);
+      });
+      document.getElementById('btnExitWidget').addEventListener('click', () => {
+        widgetMode = false;
+        applyWidgetVisibility();
+      });
+      document.getElementById('wpBtnSx').addEventListener('click', () => {
+        activeCityId = 'sanxia';
+        loadAll(false);
+      });
+      document.getElementById('wpBtnBq').addEventListener('click', () => {
+        activeCityId = 'banqiao';
+        loadAll(false);
+      });
+
+      /* 新增地點彈窗 */
+      const addModal = document.getElementById('addModal');
+      document.getElementById('btnAddCity').addEventListener('click', () => {
+        addModal.classList.remove('hidden');
+        document.getElementById('citySearchInput').focus();
+      });
+      document.getElementById('closeAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
+      addModal.addEventListener('click', e => { if (e.target === addModal) addModal.classList.add('hidden'); });
+
+      async function doCitySearch() {
+        const q = document.getElementById('citySearchInput').value.trim();
+        const box = document.getElementById('searchResults');
+        if (!q) return;
+        box.innerHTML = '<div class="learn-note">搜尋中...</div>';
         try {
-          const params = new URLSearchParams(window.location.search);
-          if (params.get('widget') === '1') {
-            document.body.classList.add('widget-mode');
+          const res = await fetchWithTimeout(
+            'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=6&language=zh&format=json',
+            6000
+          );
+          const list = (res && res.results) || [];
+          if (list.length === 0) {
+            box.innerHTML = '<div class="learn-note">找不到相符地點，可嘗試輸入較大行政區（如：新北、板橋、中和）。</div>';
+            return;
           }
-
-          const lastId = safeStorage.get(STORAGE_KEYS.LAST_LOC);
-          const startLoc = state.locations.find(function (l) { return l.id === lastId; }) || state.locations[0];
-          state.currentLoc = startLoc;
-
-          // 立即同步渲染頂部城市膠囊，絕不等待 API
-          renderLocationPills();
-
-          document.getElementById('btn-refresh').addEventListener('click', function () {
-            selectLocation(state.currentLoc, true);
-            showToast('已重新抓取最新 5 家模型資料');
-          });
-
-          document.getElementById('btn-geolocate').addEventListener('click', handleGeolocate);
-          document.getElementById('btn-open-modal').addEventListener('click', openLocModal);
-          document.getElementById('btn-close-loc-modal').addEventListener('click', closeLocModal);
-          document.getElementById('loc-modal').addEventListener('click', function (e) {
-            if (e.target.id === 'loc-modal') closeLocModal();
-          });
-          document.getElementById('btn-search-city').addEventListener('click', searchCity);
-          document.getElementById('search-input').addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') searchCity();
-          });
-
-          document.getElementById('btn-open-learning').addEventListener('click', openLearningModal);
-          document.getElementById('btn-close-learn-modal').addEventListener('click', closeLearningModal);
-          document.getElementById('learn-modal').addEventListener('click', function (e) {
-            if (e.target.id === 'learn-modal') closeLearningModal();
-          });
-          document.getElementById('btn-reset-learning').addEventListener('click', handleResetLearning);
-
-          document.querySelectorAll('.truth-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              handleTruthReport(btn.dataset.truth);
-            });
-          });
-
-          document.getElementById('btn-toggle-widget').addEventListener('click', function () {
-            document.body.classList.add('widget-mode');
-          });
-          document.getElementById('btn-exit-widget').addEventListener('click', function () {
-            document.body.classList.remove('widget-mode');
-          });
-
-          selectLocation(startLoc);
-        } catch (err) {
-          reportFatalError(err && err.message ? err.message : '初始化失敗');
+          box.innerHTML = list.map((item, idx) => {
+            const sub = [item.admin1, item.country].filter(Boolean).join(' · ');
+            return '<button class="result-item" data-ridx="' + idx + '" type="button">' +
+              '<span class="result-name">' + escapeHtml(item.name) + '</span>' +
+              '<span class="result-sub">' + escapeHtml(sub) + '</span>' +
+            '</button>';
+          }).join('');
+          box._results = list;
+        } catch (e) {
+          box.innerHTML = '<div class="learn-note">搜尋逾時，請稍後再試。</div>';
         }
       }
+      document.getElementById('btnDoSearch').addEventListener('click', doCitySearch);
+      document.getElementById('citySearchInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') doCitySearch();
+      });
+      document.getElementById('searchResults').addEventListener('click', e => {
+        const btn = e.target.closest('[data-ridx]');
+        if (!btn) return;
+        const list = document.getElementById('searchResults')._results || [];
+        const picked = list[Number(btn.getAttribute('data-ridx'))];
+        if (!picked) return;
+        const id = 'c_' + picked.id;
+        if (!cities.some(c => c.id === id)) {
+          cities.push({ id: id, name: picked.name, lat: picked.latitude, lon: picked.longitude, pinned: false });
+          savedCustom = cities.filter(c => !c.pinned && c.id !== 'loc_current');
+          safeSet(STORAGE_KEY_CITIES, savedCustom);
+        }
+        activeCityId = id;
+        addModal.classList.add('hidden');
+        renderCityPills();
+        loadAll(true);
+      });
 
-      window.addEventListener('DOMContentLoaded', init);
+      /* 學習統計與二段重置彈窗 */
+      const learnModal = document.getElementById('learnModal');
+      function renderLearnModal() {
+        const city = cities.find(c => c.id === activeCityId) || cities[0];
+        const rec = getCityLearn(city.id);
+        resetConfirmArmed = false;
+        document.getElementById('btnResetLearn').textContent = '重置「' + city.name + '」學習紀錄';
+        document.getElementById('learnModalTitle').textContent = city.name + ' · 5 家模型命中率';
+
+        document.getElementById('learnList').innerHTML = MODELS.map(m => {
+          const st = rec.scores[m.id] || { hits: 0, total: 0 };
+          const pct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : 50;
+          const w = getModelWeight(city.id, m.id).toFixed(2) + 'x';
+          const pctTxt = st.total > 0 ? (pct + '%') : '尚無';
+          return '<div class="learn-row">' +
+            '<span>' + m.name + '</span>' +
+            '<div class="learn-bar-bg"><div class="learn-bar-fill" style="width:' + pct + '%"></div></div>' +
+            '<span style="text-align:right;font-weight:700">' + pctTxt + '</span>' +
+            '<span style="text-align:right;color:#7dd3fc;font-weight:700">' + w + '</span>' +
+          '</div>';
+        }).join('');
+
+        document.getElementById('learnNote').textContent =
+          '已累積 ' + rec.count + ' 筆獨立實況紀錄。三峽與板橋分開計分；同一地點 30 分鐘內重複點擊只會覆蓋當次判斷，避免重複洗分。';
+      }
+
+      document.getElementById('btnLearnStats').addEventListener('click', () => {
+        renderLearnModal();
+        learnModal.classList.remove('hidden');
+      });
+      document.getElementById('closeLearnModal').addEventListener('click', () => learnModal.classList.add('hidden'));
+      learnModal.addEventListener('click', e => { if (e.target === learnModal) learnModal.classList.add('hidden'); });
+      document.getElementById('btnResetLearn').addEventListener('click', () => {
+        const city = cities.find(c => c.id === activeCityId) || cities[0];
+        if (!resetConfirmArmed) {
+          resetConfirmArmed = true;
+          document.getElementById('btnResetLearn').textContent = '再次點擊確認歸零「' + city.name + '」紀錄';
+          return;
+        }
+        delete learnData[city.id];
+        safeSet(STORAGE_KEY_LEARN, learnData);
+        renderLearnModal();
+        renderActiveCity();
+        showToast('已重置 ' + city.name + ' 模型權重為出廠平均');
+      });
+
+      /* 小工具與安全輔助 */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      window.onerror = function () {
+        showToast('畫面執行發生異常，請重新整理');
+      };
+
+      /* 啟動 */
+      applyWidgetVisibility();
+      renderCityPills();
+      loadAll(false);
     })();
   </script>
 </body>

@@ -1427,7 +1427,7 @@
       <div class="cwa-steps">
         1. 前往 <a href="https://opendata.cwa.gov.tw/userLogin" target="_blank" rel="noopener noreferrer">氣象署開放資料平台</a> 免費註冊登入。<br/>
         2. 點選「取得授權碼」，複製以 <b>CWA-</b> 開頭的字串。<br/>
-        3. 貼入下方儲存（自動清除前後空白，僅存於你手機本機）。
+        3. 貼入下方儲存（內建多條免費代理自動競速繞過跨網域限制，授權碼僅存於你手機本機）。
       </div>
       <div class="search-row">
         <input class="search-input" id="cwaKeyInput" type="text" placeholder="貼上 CWA-XXXXXXXX-XXXX-..." autocomplete="off" />
@@ -1488,6 +1488,40 @@
         { id: 'gem',   name: '加拿大', primary: 'gem_seamless', fallback: 'gem_global' }
       ];
 
+      /* 免費公開 CORS 代理池（直連受阻時多條同時競速，取最快回傳有效資料的通道） */
+      const CWA_PROXIES = [
+        {
+          id: 'allorigins_raw',
+          label: 'AllOrigins',
+          build: u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+          unwrap: d => d
+        },
+        {
+          id: 'codetabs',
+          label: 'CodeTabs',
+          build: u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+          unwrap: d => d
+        },
+        {
+          id: 'corsproxy_io',
+          label: 'CorsProxy',
+          build: u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+          unwrap: d => d
+        },
+        {
+          id: 'cors_lol',
+          label: 'CorsLol',
+          build: u => 'https://api.cors.lol/?url=' + encodeURIComponent(u),
+          unwrap: d => d
+        },
+        {
+          id: 'allorigins_json',
+          label: 'AllOrigins-J',
+          build: u => 'https://api.allorigins.win/get?url=' + encodeURIComponent(u),
+          unwrap: d => (d && typeof d.contents === 'string') ? JSON.parse(d.contents) : d
+        }
+      ];
+
       const POINT_RAIN_MM = 0.2;
       const POINT_TRACE_MM = 0.05;
       const DAILY_RAIN_MM = 1.0;
@@ -1527,7 +1561,6 @@
         } catch (e) {}
       }
 
-      /* 自動清理貼上的授權碼（容許使用者不小心多複製到中文前綴或空白） */
       function normalizeCwaKey(raw) {
         const s = String(raw || '').trim();
         const m = s.match(/(CWA|CWB)-[A-Za-z0-9-]+/i);
@@ -1561,7 +1594,8 @@
       let activeCityId = resolveInitialCity(cities);
       let widgetMode = isUrlWidget;
       let weatherCache = {};
-      let cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, loading: false, error: '' };
+      let cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, loading: false, loadingText: '', route: '', error: '' };
+      let preferredCwaRoute = null;
       let radarOpen = false;
       let resetConfirmArmed = false;
 
@@ -1807,7 +1841,7 @@
       }
 
       /* =========================================================
-         中央氣象署 Opendata（改良：非阻塞、25 秒逾時、雨量優先、精準錯誤診斷）
+         中央氣象署 Opendata（內建免費公開 CORS 代理自動競速繞過限制）
       ========================================================= */
       function haversineKm(lat1, lon1, lat2, lon2) {
         const R = 6371;
@@ -1896,19 +1930,8 @@
         return wxList;
       }
 
-      function classifyCwaError(err) {
-        if (!err) return '氣象署連線異常，請重試';
-        if (err.name === 'AbortError') return '氣象署連線逾時（>25秒，全台資料較大），請點重試';
-        if (err.httpStatus === 401 || err.httpStatus === 403 || err.message === 'AUTH_OR_FORMAT') {
-          return '授權碼無效（HTTP ' + (err.httpStatus || 401) + '），請點右上確認 CWA- 字串';
-        }
-        if (err.httpStatus) return '氣象署伺服器回應異常（HTTP ' + err.httpStatus + '）';
-        if (err.name === 'TypeError') return '瀏覽器無法連線氣象署（網路中斷或跨網域阻擋）';
-        return '氣象署資料解析失敗（' + (err.message || '未知錯誤') + '）';
-      }
-
-      async function fetchWithTimeout(url, ms) {
-        const ctrl = new AbortController();
+      async function fetchWithTimeout(url, ms, externalCtrl) {
+        const ctrl = externalCtrl || new AbortController();
         const timer = setTimeout(() => ctrl.abort(), ms || 10000);
         try {
           const res = await fetch(url, { signal: ctrl.signal });
@@ -1923,10 +1946,123 @@
         }
       }
 
+      function validateCwaPayload(json) {
+        if (!json || typeof json !== 'object') {
+          const e = new Error('NOT_JSON');
+          throw e;
+        }
+        if (String(json.success).toLowerCase() === 'false') {
+          const e = new Error('AUTH_REJECTED');
+          e.isAuth = true;
+          throw e;
+        }
+        if (String(json.success).toLowerCase() !== 'true' || !json.records || !Array.isArray(json.records.Station)) {
+          const e = new Error('BAD_SCHEMA');
+          throw e;
+        }
+        return json;
+      }
+
+      async function trySingleCwaRoute(routeObj, targetUrl, timeoutMs, ctrl) {
+        const reqUrl = routeObj ? routeObj.build(targetUrl) : targetUrl;
+        const raw = await fetchWithTimeout(reqUrl, timeoutMs, ctrl);
+        const unwrapped = routeObj ? routeObj.unwrap(raw) : raw;
+        const valid = validateCwaPayload(unwrapped);
+        return { data: valid, routeId: routeObj ? routeObj.id : 'direct', routeLabel: routeObj ? routeObj.label : '直連' };
+      }
+
+      /* 競速執行多條公開代理：任一條回傳有效資料即勝出並取消其餘連線；若確認授權碼無效則立刻回報 */
+      function raceCwaProxies(proxyList, targetUrl, timeoutMs) {
+        return new Promise((resolve, reject) => {
+          const ctrls = proxyList.map(() => new AbortController());
+          let settled = false;
+          let remaining = proxyList.length;
+          let authErr = null;
+          const failLogs = [];
+
+          function abortOthers(skipIdx) {
+            ctrls.forEach((c, i) => {
+              if (i !== skipIdx) {
+                try { c.abort(); } catch (e) {}
+              }
+            });
+          }
+
+          proxyList.forEach((p, idx) => {
+            trySingleCwaRoute(p, targetUrl, timeoutMs, ctrls[idx]).then(res => {
+              if (settled) return;
+              settled = true;
+              abortOthers(idx);
+              resolve(res);
+            }).catch(err => {
+              if (settled) return;
+              if (err && (err.isAuth || err.httpStatus === 401)) {
+                authErr = err;
+                settled = true;
+                abortOthers(idx);
+                reject(err);
+                return;
+              }
+              const code = err && err.httpStatus ? ('HTTP ' + err.httpStatus) : (err && err.name === 'AbortError' ? '逾時' : '受阻');
+              failLogs.push(p.label + ':' + code);
+              remaining -= 1;
+              if (remaining <= 0) {
+                settled = true;
+                const finalErr = authErr || new Error('ALL_PROXIES_FAILED');
+                finalErr.details = failLogs.join(' / ');
+                reject(finalErr);
+              }
+            });
+          });
+        });
+      }
+
+      async function fetchCwaViaBestRoute(targetUrl, onProgress) {
+        /* 若剛剛已有成功通道，優先嘗試該通道（省流量、速度最快） */
+        if (preferredCwaRoute) {
+          const pObj = preferredCwaRoute === 'direct' ? null : CWA_PROXIES.find(p => p.id === preferredCwaRoute);
+          try {
+            if (onProgress) onProgress('正在透過「' + (pObj ? pObj.label : '直連') + '」抓取氣象署實測...');
+            return await trySingleCwaRoute(pObj, targetUrl, 16000);
+          } catch (e) {
+            if (e && (e.isAuth || e.httpStatus === 401)) throw e;
+            preferredCwaRoute = null;
+          }
+        }
+
+        /* 第 1 步：快速嘗試直連（CORS 阻擋通常在 0.3 秒內結束） */
+        try {
+          if (onProgress) onProgress('正在連線氣象署（先測直連）...');
+          const directRes = await trySingleCwaRoute(null, targetUrl, 6000);
+          preferredCwaRoute = 'direct';
+          return directRes;
+        } catch (err) {
+          if (err && (err.isAuth || err.httpStatus === 401)) throw err;
+        }
+
+        /* 第 2 步：直連受跨網域阻擋，同時啟用 5 條免費公開代理競速 */
+        if (onProgress) onProgress('直連受跨網域限制，正在多條免費公開代理競速抓取...');
+        const proxyRes = await raceCwaProxies(CWA_PROXIES, targetUrl, 22000);
+        preferredCwaRoute = proxyRes.routeId;
+        return proxyRes;
+      }
+
+      function classifyCwaError(err) {
+        if (!err) return '氣象署連線異常，請點重試';
+        if (err.isAuth || err.httpStatus === 401) {
+          return '授權碼被氣象署拒絕（HTTP 401），請點右上確認 CWA- 字串是否完整';
+        }
+        if (err.message === 'ALL_PROXIES_FAILED') {
+          return '免費公開代理目前皆擁塞或限流（' + (err.details || '無回應') + '），可稍後重試或改用 GitHub Actions 排程';
+        }
+        if (err.name === 'AbortError') return '氣象署連線逾時，請點重試';
+        return '氣象署連線失敗（' + (err.message || '未知錯誤') + '）';
+      }
+
       async function fetchCwaData(force) {
         const key = getCwaKey();
         if (!key) {
-          cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, loading: false, error: '' };
+          cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, loading: false, loadingText: '', route: '', error: '' };
           return cwaCache;
         }
         if (!force && cwaCache.ok && (Date.now() - cwaCache.fetchedAt) < CACHE_TTL_MS) {
@@ -1934,6 +2070,7 @@
         }
 
         cwaCache.loading = true;
+        cwaCache.loadingText = '正在連線氣象署 10 分鐘實測站...';
         cwaCache.error = '';
         renderActiveCity();
 
@@ -1942,12 +2079,11 @@
         const wxUrl   = 'https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0001-001?Authorization=' + enc + '&format=JSON';
 
         try {
-          /* 先單獨抓雨量站（避免跟氣象站搶行動網路頻寬），逾時拉長到 25 秒 */
-          const rainJson = await fetchWithTimeout(rainUrl, 25000);
-          if (!rainJson || String(rainJson.success).toLowerCase() !== 'true') {
-            throw new Error('AUTH_OR_FORMAT');
-          }
-          const rainList = parseRainJson(rainJson);
+          const rainRes = await fetchCwaViaBestRoute(rainUrl, msg => {
+            cwaCache.loadingText = msg;
+            renderActiveCity();
+          });
+          const rainList = parseRainJson(rainRes.data);
           if (rainList.length === 0) throw new Error('NO_STATION');
 
           cwaCache = {
@@ -1956,14 +2092,17 @@
             wxStations: cwaCache.wxStations || [],
             ok: true,
             loading: false,
+            loadingText: '',
+            route: rainRes.routeLabel,
             error: ''
           };
           renderActiveCity();
 
-          /* 雨量站成功顯示後，再於背景補抓自動氣象站溫濕度 */
-          fetchWithTimeout(wxUrl, 25000).then(wxJson => {
-            if (wxJson && String(wxJson.success).toLowerCase() === 'true') {
-              cwaCache.wxStations = parseWxJson(wxJson);
+          /* 背景補抓自動氣象站（溫濕度），優先用剛贏得競速的同一條通道 */
+          fetchCwaViaBestRoute(wxUrl, null).then(wxRes => {
+            const wxList = parseWxJson(wxRes.data);
+            if (wxList.length > 0) {
+              cwaCache.wxStations = wxList;
               renderActiveCity();
             }
           }).catch(() => {});
@@ -1976,6 +2115,8 @@
             wxStations: [],
             ok: false,
             loading: false,
+            loadingText: '',
+            route: '',
             error: classifyCwaError(err)
           };
           renderActiveCity();
@@ -2485,7 +2626,7 @@
         const liveBox = document.getElementById('cwaLiveBox');
 
         topBtn.classList.toggle('cwa-active', hasKey && cwaCache.ok);
-        inlineBtn.textContent = hasKey ? (cwaCache.ok ? '已連線 ⚙' : (cwaCache.loading ? '連線中...' : '檢查授權碼 ⚙')) : '設定授權碼 ▸';
+        inlineBtn.textContent = hasKey ? (cwaCache.ok ? ('已連線(' + cwaCache.route + ') ⚙') : (cwaCache.loading ? '連線中...' : '檢查授權碼 ⚙')) : '設定授權碼 ▸';
 
         if (!hasKey) {
           setupBox.classList.remove('hidden');
@@ -2504,7 +2645,7 @@
 
           if (cwaCache.loading) {
             verdictEl.className = 'cwa-verdict';
-            verdictTxt.textContent = '正在下載氣象署 10 分鐘實測站...';
+            verdictTxt.textContent = cwaCache.loadingText || '正在下載氣象署 10 分鐘實測站...';
             obsTimeEl.textContent = '';
             retryBtn.classList.add('hidden');
           } else if (!cwaCache.ok) {
@@ -2703,7 +2844,7 @@
         document.getElementById('diagTitle').textContent = '已連線 ' + okCount + '/' + MODELS.length + ' 國際模型（有感門檻 ≥0.2 mm/h）';
         const hasKey = !!getCwaKey();
         const cwaDotCls = !hasKey ? 'idle' : (cwaCache.loading ? 'loading' : (cwaCache.ok ? 'ok' : 'fail'));
-        const cwaChipTxt = !hasKey ? '氣象署未設' : (cwaCache.loading ? '氣象署連線中' : (cwaCache.ok ? '氣象署測站' : '氣象署異常'));
+        const cwaChipTxt = !hasKey ? '氣象署未設' : (cwaCache.loading ? '氣象署連線中' : (cwaCache.ok ? ('氣象署(' + cwaCache.route + ')') : '氣象署異常'));
         document.getElementById('diagChips').innerHTML =
           bundle.allResults.map(r => '<span class="diag-chip"><span class="diag-dot ' + (r.ok ? 'ok' : 'fail') + '"></span>' + r.name + '</span>').join('') +
           '<span class="diag-chip"><span class="diag-dot ' + cwaDotCls + '"></span>' + cwaChipTxt + '</span>';
@@ -2802,12 +2943,11 @@
         document.getElementById('wpBtnBq').classList.toggle('active', activeCityId === 'banqiao');
       }
 
-      /* 載入流程：5 模型與氣象署解耦，互不阻塞 */
+      /* 載入流程：5 模型與氣象署完全解耦 */
       async function loadAll(force) {
         const refIco = document.querySelector('#icoRefresh svg');
         if (refIco) refIco.classList.add('spin');
 
-        /* 氣象署在背景獨立抓取，絕不拖慢 5 家國際模型首屏顯示 */
         fetchCwaData(force);
 
         try {
@@ -2909,7 +3049,10 @@
 
       document.getElementById('btnLocate').addEventListener('click', handleLocate);
       document.getElementById('btnRefresh').addEventListener('click', () => loadAll(true));
-      document.getElementById('btnCwaRetry').addEventListener('click', () => fetchCwaData(true));
+      document.getElementById('btnCwaRetry').addEventListener('click', () => {
+        preferredCwaRoute = null;
+        fetchCwaData(true);
+      });
 
       document.getElementById('feedbackBtns').addEventListener('click', e => {
         const btn = e.target.closest('.fb-btn');
@@ -2945,10 +3088,10 @@
           diagEl.className = 'cwa-diag-msg hidden';
         } else if (cwaCache.loading) {
           diagEl.className = 'cwa-diag-msg';
-          diagEl.textContent = '正在測試連線氣象署伺服器...';
+          diagEl.textContent = cwaCache.loadingText || '正在多通道測試連線氣象署...';
         } else if (cwaCache.ok) {
           diagEl.className = 'cwa-diag-msg ok';
-          diagEl.textContent = '連線成功！已載入全台 ' + cwaCache.rainStations.length + ' 座雨量站。';
+          diagEl.textContent = '連線成功（通道：' + cwaCache.route + '）！已載入全台 ' + cwaCache.rainStations.length + ' 座雨量站。';
         } else if (cwaCache.error) {
           diagEl.className = 'cwa-diag-msg err';
           diagEl.textContent = '目前狀態：' + cwaCache.error;
@@ -2975,15 +3118,16 @@
         }
         document.getElementById('cwaKeyInput').value = cleaned;
         safeSetStr(STORAGE_KEY_CWA, cleaned);
+        preferredCwaRoute = null;
         updateCwaModalState();
         const diagEl = document.getElementById('cwaDiagMsg');
         diagEl.className = 'cwa-diag-msg';
-        diagEl.textContent = '已儲存，正在測試連線氣象署（最多等 25 秒）...';
+        diagEl.textContent = '已儲存，正在透過多條免費代理競速測試氣象署...';
 
         await fetchCwaData(true);
         updateCwaModalState();
         if (cwaCache.ok) {
-          showToast('氣象署 10 分鐘實測站連線成功！');
+          showToast('氣象署測站連線成功（' + cwaCache.route + '）！');
         }
       });
 
@@ -3005,7 +3149,8 @@
 
       document.getElementById('btnClearCwaKey').addEventListener('click', () => {
         safeSetStr(STORAGE_KEY_CWA, '');
-        cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, loading: false, error: '' };
+        preferredCwaRoute = null;
+        cwaCache = { fetchedAt: 0, rainStations: [], wxStations: [], ok: false, loading: false, loadingText: '', route: '', error: '' };
         cwaModal.classList.add('hidden');
         renderActiveCity();
         showToast('已移除本機氣象署授權碼');

@@ -231,7 +231,7 @@
     }
     .t-int { font-size: 70px; font-weight: 300; color: var(--t1); }
     .t-dec { font-size: 30px; font-weight: 300; color: var(--t2); margin-left: 1px; letter-spacing: -0.02em; }
-    .t-deg { font-size: 24px; font-weight: 300; color: var(--t3); align-self: flex-start; margin-top: 7px; margin-left: 2px; }
+    .t-deg { font-size: 20px; font-weight: 300; color: var(--t2); align-self: baseline; transform: translateY(-13px); margin-left: 1px; }
     .hero-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     .cond-line {
@@ -299,6 +299,13 @@
       line-height: 1.4;
     }
     .guidance-upwind strong { font-weight: 700; color: var(--t1); }
+    .guidance-note {
+      font-size: 12px;
+      color: var(--t2);
+      padding-top: 5px;
+      border-top: 1px solid var(--line-soft);
+      line-height: 1.4;
+    }
 
     .metrics-grid {
       display: grid;
@@ -900,6 +907,7 @@
           <span id="icoUmb"></span>
           <span id="decisionTxt">正在綜合實體測站、1.25km 雷達與高解析模型...</span>
         </div>
+        <div class="guidance-note hidden" id="guidanceNote"></div>
         <div class="guidance-upwind hidden" id="upwindLine"></div>
       </div>
 
@@ -921,7 +929,7 @@
 
       <div class="chart-outer">
         <div class="chart-scroll">
-          <svg class="chart-svg" id="hourlySvg" width="1080" height="158" viewBox="0 0 1080 158"></svg>
+          <svg class="chart-svg" id="hourlySvg" width="1080" height="162" viewBox="0 0 1080 162"></svg>
         </div>
       </div>
       <div class="range-strip" id="rainRangeLine">
@@ -1141,7 +1149,7 @@
       const MODELS = [
         { id: 'jma',   name: '日本',   res: '5km',     hi: true,  ai: false, rainShort: true,  mult: 1.55, tempMult: 1.20, midMult: 1.05, tries: ['jma_seamless', 'jma_msm'] },
         { id: 'ecmwf', name: '歐洲',   res: '9km',     hi: true,  ai: false, rainShort: true,  mult: 1.35, tempMult: 1.30, midMult: 1.25, tries: ['ecmwf_ifs', 'ecmwf_ifs025'] },
-        { id: 'aifs',  name: '歐洲AI', res: '28km溫趨', hi: false, ai: true,  rainShort: false, mult: 0.0,  tempMult: 1.25, midMult: 1.20, tries: ['ecmwf_aifs025', 'ecmwf_aifs025_single'] },
+        { id: 'aifs',  name: '歐洲AI', res: '28km',     hi: false, ai: true,  rainShort: false, mult: 0.0,  tempMult: 1.25, midMult: 1.20, tries: ['ecmwf_aifs025', 'ecmwf_aifs025_single'] },
         { id: 'ukmo',  name: '英國',   res: '10km',    hi: false, ai: false, rainShort: true,  mult: 1.10, tempMult: 1.05, midMult: 1.05, tries: ['ukmo_global_deterministic_10km', 'ukmo_seamless', 'gem_seamless'] },
         { id: 'icon',  name: '德國',   res: '11km',    hi: false, ai: false, rainShort: true,  mult: 1.05, tempMult: 1.05, midMult: 1.00, tries: ['icon_seamless', 'icon_global'] },
         { id: 'gfs',   name: '美國',   res: '13km',    hi: false, ai: false, rainShort: true,  mult: 0.85, tempMult: 0.95, midMult: 0.95, tries: ['gfs_seamless', 'gfs_global'] }
@@ -1361,9 +1369,9 @@
       function formatMm(mm, st) {
         const p = typeof mm === 'number' && !isNaN(mm) ? mm : 0;
         if (st === 'rain') return p.toFixed(1) + ' mm';
-        if (p >= 0.15) return '<0.2 mm';
-        if (p >= 0.1) return '0.1 mm';
-        if (p >= 0.05 || st === 'trace') return '<0.1 mm';
+        if (p >= 0.15) return p.toFixed(2) + ' mm';
+        if (p >= 0.05) return p.toFixed(1) + ' mm';
+        if (st === 'trace') return '微量';
         return '0.0 mm';
       }
       function formatDailyMm(mm, st) {
@@ -2000,14 +2008,15 @@
       function renderHourlySvg(hourly) {
         const svg = document.getElementById('hourlySvg');
         if (!hourly || !hourly.length) { svg.innerHTML = ''; return; }
-        const step = 46, padL = 24, padR = 24, H = 158;
+        const step = 46, padL = 24, padR = 24, H = 162;
         const W = Math.max(360, padL + padR + (hourly.length - 1) * step);
         svg.setAttribute('width', W);
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
 
         const temps = hourly.map(h => h.temp);
         const tMin = Math.min(...temps), tMax = Math.max(...temps), tSpan = Math.max(3, tMax - tMin);
-        const yTop = 42, yBot = 72, barBase = 136, barMaxH = 34;
+        const yTop = 44, yBot = 72, barBase = 140, barMaxH = 40;
+        const maxMm24 = Math.max(1.0, ...hourly.map(h => h.mmAvg || 0));
 
         const pts = hourly.map((h, i) => ({ x: padL + i * step, y: yBot - ((h.temp - tMin) / tSpan) * (yBot - yTop), h: h }));
         let onsetIdx = -1;
@@ -2023,15 +2032,16 @@
         let body =
           '<defs>' +
             '<linearGradient id="tGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2f3f5" stop-opacity="0.14"/><stop offset="100%" stop-color="#f2f3f5" stop-opacity="0"/></linearGradient>' +
-            '<linearGradient id="rGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#56ccf2"/><stop offset="100%" stop-color="#2c7da0" stop-opacity="0.72"/></linearGradient>' +
+            '<linearGradient id="rGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ea8de"/><stop offset="100%" stop-color="#255c7a" stop-opacity="0.72"/></linearGradient>' +
+            '<linearGradient id="rHeavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.88"/></linearGradient>' +
           '</defs>' +
           '<line x1="8" y1="' + barBase + '" x2="' + (W - 8) + '" y2="' + barBase + '" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
 
+        /* 跨日虛線與轉雨引導線 */
         pts.forEach((p, i) => {
           if (i > 0 && p.h.hhmm === '00:00') {
             const mx = (p.x - step / 2).toFixed(1);
-            body += '<line x1="' + mx + '" y1="18" x2="' + mx + '" y2="' + (H - 4) + '" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 3"/>';
-            body += '<text x="' + (p.x - step / 2 + 4).toFixed(1) + '" y="14" fill="#949aa6" font-size="9.5" font-weight="700">明日</text>';
+            body += '<line x1="' + mx + '" y1="6" x2="' + mx + '" y2="' + (H - 4) + '" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="3 3"/>';
           }
           if (i === onsetIdx) body += '<line x1="' + p.x + '" y1="22" x2="' + p.x + '" y2="' + barBase + '" stroke="rgba(229,169,60,0.34)" stroke-width="1" stroke-dasharray="2 2"/>';
         });
@@ -2039,19 +2049,35 @@
         body += '<path d="' + areaD + '" fill="url(#tGrad)"/><path d="' + lineD + '" fill="none" stroke="#d4d8e0" stroke-width="1.8" stroke-linecap="round"/>';
 
         pts.forEach((p, i) => {
-          const h = p.h, isWet = h.pop >= 40;
-          const bh = Math.max(3, Math.min(barMaxH, Math.round((h.pop / 100) * 24 + Math.min(10, h.mmAvg * 5))));
+          const h = p.h, isWet = h.pop >= 40, isMidnight = (i > 0 && h.hhmm === '00:00');
+          /* 依 24h 最大雨量動態拉出高度層次，避免大雨時全數撞頂平頭 */
+          let bh = 3;
+          if (h.mmAvg >= 0.2) {
+            const mmNorm = Math.sqrt(h.mmAvg / maxMm24);
+            bh = Math.max(8, Math.min(barMaxH, Math.round(7 + mmNorm * (barMaxH - 7))));
+          } else if (isWet) {
+            bh = Math.max(6, Math.round((h.pop / 100) * 14));
+          } else {
+            bh = Math.max(3, Math.round((h.pop / 100) * 9));
+          }
           const by = barBase - bh;
-          const bFill = isWet ? 'url(#rGrad)' : 'rgba(255,255,255,0.1)';
-          const pCol = isWet ? '#4ea8de' : '#5b616e';
+          const isHeavy = h.mmAvg >= 2.5;
+          const bFill = isWet ? (isHeavy ? 'url(#rHeavy)' : 'url(#rGrad)') : 'rgba(255,255,255,0.1)';
+          const pCol = isHeavy ? '#67e8f9' : (isWet ? '#4ea8de' : '#5b616e');
           const lCol = i === 0 ? '#f2f3f5' : (i === onsetIdx ? '#e5a93c' : '#8e94a0');
 
-          body += '<text x="' + p.x + '" y="14" text-anchor="middle" fill="' + lCol + '" font-size="10.5" font-weight="' + (i === 0 || i === onsetIdx ? '700' : '500') + '">' + h.label + '</text>';
+          /* 00:00 改以清晰微膠囊「明日」取代，徹底根絕重疊 */
+          if (isMidnight) {
+            body += '<rect x="' + (p.x - 16) + '" y="4" width="32" height="15" rx="4" fill="rgba(255,255,255,0.11)"/>';
+            body += '<text x="' + p.x + '" y="14.5" text-anchor="middle" fill="#f2f3f5" font-size="10" font-weight="700">明日</text>';
+          } else {
+            body += '<text x="' + p.x + '" y="15" text-anchor="middle" fill="' + lCol + '" font-size="10.5" font-weight="' + (i === 0 || i === onsetIdx ? '700' : '500') + '">' + h.label + '</text>';
+          }
           body += '<text x="' + p.x + '" y="' + (p.y - 8).toFixed(1) + '" text-anchor="middle" fill="#f2f3f5" font-size="12" font-weight="600">' + h.temp + '°</text>';
           body += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="' + (i === 0 ? '3.5' : '2.2') + '" fill="' + (i === 0 ? '#f2f3f5' : '#949aa6') + '" stroke="#101217" stroke-width="1.4"/>';
-          if (h.mmAvg >= 0.2) body += '<text x="' + p.x + '" y="' + (by - 4) + '" text-anchor="middle" fill="#949aa6" font-size="9.5" font-weight="600">' + h.mmAvg.toFixed(1) + '</text>';
+          if (h.mmAvg >= 0.2) body += '<text x="' + p.x + '" y="' + (by - 4) + '" text-anchor="middle" fill="' + (isHeavy ? '#e2e8f0' : '#949aa6') + '" font-size="9.5" font-weight="' + (isHeavy ? '700' : '600') + '">' + h.mmAvg.toFixed(1) + '</text>';
           body += '<rect x="' + (p.x - 8) + '" y="' + by + '" width="16" height="' + bh + '" rx="3.5" fill="' + bFill + '"/>';
-          body += '<text x="' + p.x + '" y="151" text-anchor="middle" fill="' + pCol + '" font-size="10.5" font-weight="' + (isWet ? '700' : '500') + '">' + h.pop + '%</text>';
+          body += '<text x="' + p.x + '" y="155" text-anchor="middle" fill="' + pCol + '" font-size="10.5" font-weight="' + (isWet ? '700' : '500') + '">' + h.pop + '%</text>';
         });
         svg.innerHTML = body;
       }
@@ -2121,40 +2147,68 @@
           }
         });
 
-        /* 周邊真實地標（迷你畫布只標最近 4 個避免擁擠，放大畫布標全部） */
-        const kmLat = 111.0, kmLon = 111.0 * Math.cos(city.lat * Math.PI / 180);
-        const nearbyLm = LANDMARKS
-          .map(lm => ({ lm: lm, dist: haversineKm(city.lat, city.lon, lm.lat, lm.lon) }))
-          .filter(x => x.dist >= 1.8 && x.dist <= 13.8)
-          .sort((a, b) => a.dist - b.dist);
-        const showLm = isMini ? nearbyLm.slice(0, 4) : nearbyLm;
+        /* 預留保護框（避免地標撞到中心點、N/E/S/W 與風向箭頭） */
+        const placed = [
+          { x1: cx - 18, y1: cy - 18, x2: cx + 18, y2: cy + 18 },
+          { x1: cx - 14, y1: 0, x2: cx + 14, y2: 22 },
+          { x1: cx - 14, y1: H - 22, x2: cx + 14, y2: H },
+          { x1: 0, y1: cy - 14, x2: 22, y2: cy + 14 },
+          { x1: W - 22, y1: cy - 14, x2: W, y2: cy + 14 }
+        ];
 
-        showLm.forEach(({ lm }) => {
-          const lx = cx + (lm.lon - city.lon) * kmLon * pxPerKm;
-          const ly = cy - (lm.lat - city.lat) * kmLat * pxPerKm;
-          if (lx < 24 || lx > W - 24 || ly < 24 || ly > H - 16) return;
-          ctx.beginPath(); ctx.arc(lx, ly, isMini ? 3.5 : 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(242,243,245,0.8)'; ctx.fill();
-          ctx.font = isMini ? '700 16px sans-serif' : '600 10px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = 'rgba(242,243,245,0.86)';
-          ctx.fillText(lm.name, lx, ly - (isMini ? 7 : 5));
-        });
-
+        /* 風向來源箭頭改放於 10km 外側緣向內指，徹底避開圈內 5-10km 地標與回波 */
         if (typeof windDir === 'number' && !isNaN(windDir)) {
           const rad = (windDir - 90) * Math.PI / 180;
-          const rOut = 10.6 * pxPerKm, rIn = 6.2 * pxPerKm;
+          const rOut = Math.min(W * 0.46, 13.0 * pxPerKm), rIn = 10.1 * pxPerKm;
           const x1 = cx + Math.cos(rad) * rOut, y1 = cy + Math.sin(rad) * rOut;
           const x2 = cx + Math.cos(rad) * rIn,  y2 = cy + Math.sin(rad) * rIn;
           ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-          ctx.strokeStyle = '#e5a93c'; ctx.lineWidth = isMini ? 3.4 : 2; ctx.stroke();
-          const a = Math.atan2(y2 - y1, x2 - x1), hl = isMini ? 11 : 7;
+          ctx.strokeStyle = '#e5a93c'; ctx.lineWidth = isMini ? 3.2 : 2.2; ctx.stroke();
+          const a = Math.atan2(y2 - y1, x2 - x1), hl = isMini ? 10 : 7;
           ctx.beginPath();
           ctx.moveTo(x2, y2);
           ctx.lineTo(x2 - hl * Math.cos(a - 0.48), y2 - hl * Math.sin(a - 0.48));
           ctx.lineTo(x2 - hl * Math.cos(a + 0.48), y2 - hl * Math.sin(a + 0.48));
           ctx.closePath(); ctx.fillStyle = '#e5a93c'; ctx.fill();
+          placed.push({ x1: Math.min(x1, x2) - 8, y1: Math.min(y1, y2) - 8, x2: Math.max(x1, x2) + 8, y2: Math.max(y1, y2) + 8 });
         }
+
+        /* 2D 防重疊地標投影（撞車自動換位或略過，絕不擠成一團） */
+        const kmLat = 111.0, kmLon = 111.0 * Math.cos(city.lat * Math.PI / 180);
+        const nearbyLm = LANDMARKS
+          .map(lm => ({ lm: lm, dist: haversineKm(city.lat, city.lon, lm.lat, lm.lon) }))
+          .filter(x => x.dist >= 2.2 && x.dist <= 13.5)
+          .sort((a, b) => a.dist - b.dist);
+        const maxLm = isMini ? 3 : 8;
+        const lblW = isMini ? 36 : 24, lblH = isMini ? 16 : 12;
+        const overlaps = b => placed.some(p => !(b.x2 < p.x1 || b.x1 > p.x2 || b.y2 < p.y1 || b.y1 > p.y2));
+        let drawnLm = 0;
+
+        ctx.font = isMini ? '700 14.5px sans-serif' : '600 10px sans-serif';
+        ctx.textAlign = 'center';
+        nearbyLm.forEach(({ lm }) => {
+          if (drawnLm >= maxLm) return;
+          const lx = cx + (lm.lon - city.lon) * kmLon * pxPerKm;
+          const ly = cy - (lm.lat - city.lat) * kmLat * pxPerKm;
+          if (lx < 22 || lx > W - 22 || ly < 22 || ly > H - 18) return;
+          const cands = [
+            { tx: lx, ty: ly - (isMini ? 7 : 5) },
+            { tx: lx, ty: ly + (isMini ? 17 : 12) },
+            { tx: lx + (isMini ? 22 : 16), ty: ly + 4 },
+            { tx: lx - (isMini ? 22 : 16), ty: ly + 4 }
+          ];
+          const picked = cands.find(c => {
+            const box = { x1: c.tx - lblW / 2, y1: c.ty - lblH, x2: c.tx + lblW / 2, y2: c.ty + 2 };
+            return box.x1 > 6 && box.x2 < W - 6 && box.y1 > 6 && box.y2 < H - 6 && !overlaps(box);
+          });
+          if (!picked) return;
+          placed.push({ x1: picked.tx - lblW / 2 - 2, y1: picked.ty - lblH - 2, x2: picked.tx + lblW / 2 + 2, y2: picked.ty + 4 });
+          ctx.beginPath(); ctx.arc(lx, ly, isMini ? 3 : 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(242,243,245,0.85)'; ctx.fill();
+          ctx.fillStyle = 'rgba(242,243,245,0.88)';
+          ctx.fillText(lm.name, picked.tx, picked.ty);
+          drawnLm++;
+        });
 
         ctx.beginPath(); ctx.arc(cx, cy, isMini ? 6.5 : 4, 0, Math.PI * 2);
         ctx.fillStyle = '#f2f3f5'; ctx.fill();
@@ -2286,12 +2340,25 @@
           document.getElementById('heroTemp').innerHTML = '<span class="t-int">' + cons.temp + '</span><span class="t-deg">°</span>';
         }
 
-        /* 6. 唯一行動決策引導 */
+        /* 6. 唯一行動決策引導（精確對齊轉雨時點與當下機率＋獨立副行提醒降溫與強風） */
         const next6 = cons.hourly.slice(1, 7), next8 = cons.hourly.slice(1, 9);
         const soonRainHr = next6.find(h => h.pop >= 60) || next6.find(h => h.isRain && h.pop >= 50);
+        const heavyRainHr = next6.find(h => h.mmAvg >= 1.2 || (h.pop >= 90 && h.mmAvg >= 0.8));
         const maxPop6 = next6.length ? Math.max(...next6.map(h => h.pop)) : 0;
         const minTemp8 = next8.length ? Math.min(...next8.map(h => h.temp)) : Math.round(realTemp);
         const tempDrop8 = Math.round(realTemp) - minTemp8;
+
+        function buildSoonRainLine() {
+          if (!soonRainHr) return '';
+          const isLight = (soonRainHr.mmAvg || 0) < 0.8;
+          let line = '目前無雨 · ' + soonRainHr.label + (isLight ? ' 轉微雨（' : ' 起轉雨（') + soonRainHr.pop + '%）';
+          if (heavyRainHr && heavyRainHr.label !== soonRainHr.label) {
+            line += '，' + heavyRainHr.label + ' 後雨勢加大・記得帶傘';
+          } else {
+            line += '，久留記得帶傘';
+          }
+          return line;
+        }
 
         let hIcon = cons.icon, hCond = (wx && wx.weather) ? wx.weather : cons.cond;
         let dType = cons.uType, dTxt = cons.uTxt;
@@ -2308,21 +2375,23 @@
             if (!cons.isRain) hIcon = 'drizzle';
             dType = 'warn'; dTxt = '1.25km 雷達偵測頭頂有回波（' + topDbz + ' dBZ），恐開始飄細雨・建議備傘';
           } else if (soonRainHr && maxPop6 >= 60) {
-            dType = 'warn'; dTxt = '目前無雨 · ' + soonRainHr.label + ' 起轉雨（' + maxPop6 + '%），久留記得帶傘';
+            dType = 'warn'; dTxt = buildSoonRainLine();
           } else if (cons.rCnt >= 3) {
             dType = 'warn'; dTxt = '方圓 5 km 實測無雨 · 但 ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，建議備傘';
           } else if (soonRainHr && maxPop6 >= 45) {
-            dType = 'mist'; dTxt = '目前無雨 · ' + soonRainHr.label + ' 後局部機率升至 ' + maxPop6 + '%，久留可備傘';
+            dType = 'mist'; dTxt = '目前無雨 · ' + soonRainHr.label + ' 後局部機率升至 ' + soonRainHr.pop + '%，久留可備傘';
           } else if (cons.rCnt >= 1) {
             dType = 'mist'; dTxt = '方圓 5 km 實測無雨 · 僅 ' + cons.rCnt + '/' + cons.tot + ' 模型估零星雨';
           } else {
             dType = 'clear'; dTxt = '方圓 5 km 實測無雨 · 未來 6 小時無明顯降雨，免帶傘';
           }
         } else if ((dType === 'clear' || dType === 'mist') && soonRainHr && maxPop6 >= 60) {
-          dType = 'warn'; dTxt = '目前無雨 · ' + soonRainHr.label + ' 起轉雨（' + maxPop6 + '%），久留記得帶傘';
+          dType = 'warn'; dTxt = buildSoonRainLine();
         }
-        if (tempDrop8 >= 4) dTxt += ' · 稍後降至 ' + minTemp8 + '°，加件外套';
-        if (gustBft >= 6 && (dType === 'rain' || dType === 'danger' || dType === 'warn')) dTxt += '（陣風 ' + gustBft + ' 級易開花）';
+
+        const subNotes = [];
+        if (tempDrop8 >= 4) subNotes.push('晚間驟降至 ' + minTemp8 + '° · 記得多帶外套');
+        if (gustBft >= 6 && (dType === 'rain' || dType === 'danger' || dType === 'warn')) subNotes.push('陣風 ' + gustBft + ' 級易開花，改穿雨衣更佳');
 
         document.getElementById('heroIcon').innerHTML = wxIcon(hIcon, 52);
         document.getElementById('heroCond').textContent = hCond;
@@ -2333,6 +2402,9 @@
         const gb = document.getElementById('guidanceBar');
         gb.className = 'guidance-bar ' + dType;
         document.getElementById('decisionTxt').textContent = dTxt;
+        const gn = document.getElementById('guidanceNote');
+        if (subNotes.length) { gn.textContent = subNotes.join(' · '); gn.classList.remove('hidden'); }
+        else gn.classList.add('hidden');
 
         const upwind = computeUpwindAlert(city, cwa, b.aux, radarSl);
         const uwLine = document.getElementById('upwindLine');
@@ -2441,8 +2513,8 @@
           rsM5.textContent = radarSl.max_5km_dbz + ' dBZ';
           rsM5.className = 'rs-v ' + (radarSl.max_5km_dbz >= 30 ? 'wet' : (radarSl.max_5km_dbz >= 18 ? 'warn' : 'ok'));
           rsN.textContent = radarSl.max_5km_dbz >= 20
-            ? '5 km 內已有降雨回波，留意箭頭方向移入。'
-            : ('目前方圓 5 km 無明顯回波' + (upwind ? ('（' + upwind.compass + '風）') : '') + '。');
+            ? '5 km 內有降雨回波 · 留意箭頭來向'
+            : ('方圓 5 km 無回波' + (upwind ? (' · ' + upwind.compass + '風') : ''));
         } else {
           rObs.textContent = '無雲端切片';
           rsOv.textContent = '--'; rsOv.className = 'rs-v';
@@ -2452,7 +2524,7 @@
         renderRadarExpand(city, radarSl, windDir);
 
         /* 6 家模型緊湊比對網格 */
-        document.getElementById('modelsSummary').textContent = cons.rCnt + '/' + cons.tot + ' 高解析看雨（不含 28km AI）';
+        document.getElementById('modelsSummary').textContent = cons.rCnt + '/' + cons.tot + ' 物理看雨 · AI 僅校溫';
         document.getElementById('modelsGrid').innerHTML = b.models.map(m => {
           const mCls = m.cur.state === 'rain' ? '' : (m.cur.state === 'trace' ? ' trace' : ' dry');
           const tCls = m.ai ? ' ai' : (m.hi ? ' hi' : '');

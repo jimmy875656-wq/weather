@@ -1281,11 +1281,19 @@
 
       function getFreshCloudRadar(city) {
         if (!cloudRadar || !cloudRadar.radar_ok || !cloudRadar.cities || !city) return null;
-        const ts = Date.parse(cloudRadar.updated_at || '');
-        if (!isNaN(ts) && (Date.now() - ts) > 45 * 60000) return null;
+        const obsMs = Date.parse(cloudRadar.obs_time || '');
+        const updMs = Date.parse(cloudRadar.updated_at || '');
+        const refMs = !isNaN(obsMs) ? obsMs : updMs;
+        const ageMin = !isNaN(refMs) ? Math.max(0, Math.round((Date.now() - refMs) / 60000)) : 0;
+        if (!isNaN(updMs) && (Date.now() - updMs) > 75 * 60000) return null;
         const sl = cloudRadar.cities[city.id];
         if (!sl) return null;
-        return Object.assign({ obs: (cloudRadar.obs_time || cloudRadar.updated_at || '').slice(11, 16), updated_at: cloudRadar.updated_at }, sl);
+        return Object.assign({
+          obs: (cloudRadar.obs_time || cloudRadar.updated_at || '').slice(11, 16),
+          updated_at: cloudRadar.updated_at,
+          ageMin: ageMin,
+          stale: ageMin >= 28
+        }, sl);
       }
 
       function computeUpwindAlert(city, cwaSum, auxBundle, radarSl) {
@@ -1327,7 +1335,7 @@
           };
         }
 
-        if (radarSl) {
+        if (radarSl && !radarSl.stale) {
           const dbz8 = (radarSl.sectors_8km && radarSl.sectors_8km[secKey]) || 0;
           const dbz16 = (radarSl.sectors_16km && radarSl.sectors_16km[secKey]) || 0;
           if (dbz8 >= 24 || dbz16 >= 28) {
@@ -1795,12 +1803,45 @@
         return { status: status, max10: max10, max1h: max1h, obs: (use[0].st.obs || '').slice(11, 16), stations: use, nearestWx: nWx };
       }
 
+      function getCloudUrls(file) {
+        const bust = '?t=' + Date.now();
+        let owner = 'jimmy875656-wq', repo = 'weather';
+        const host = String(location.hostname || '');
+        if (host.endsWith('.github.io')) {
+          owner = host.replace(/\.github\.io$/, '') || owner;
+          const seg = String(location.pathname || '').split('/').filter(Boolean)[0];
+          if (seg) repo = seg;
+        }
+        return [
+          'https://raw.githubusercontent.com/' + owner + '/' + repo + '/main/data/' + file + bust,
+          'https://raw.githubusercontent.com/' + owner + '/' + repo + '/master/data/' + file + bust,
+          './data/' + file + bust
+        ];
+      }
+
+      async function fetchFreshCloudJson(file) {
+        const urls = getCloudUrls(file);
+        for (let i = 0; i < urls.length; i++) {
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 7000);
+            try {
+              const r = await fetch(urls[i], { signal: ctrl.signal, cache: 'no-store' });
+              if (r.ok) {
+                const j = await r.json();
+                if (j && typeof j === 'object') return j;
+              }
+            } finally { clearTimeout(t); }
+          } catch (e) {}
+        }
+        return null;
+      }
+
       function fetchCloudArtifacts() {
-        const bust = '?t=' + Math.floor(Date.now() / 60000);
-        fetchJson('./data/radar_local.json' + bust, 5000).then(d => {
-          if (d && typeof d === 'object') { cloudRadar = d; renderAll(); }
+        fetchFreshCloudJson('radar_local.json').then(d => {
+          if (d) { cloudRadar = d; renderAll(); }
         }).catch(() => {});
-        fetchJson('./data/weights.json' + bust, 5000).then(d => {
+        fetchFreshCloudJson('weights.json').then(d => {
           if (d && d.cities) { cloudWeights = d; renderAll(); }
         }).catch(() => {});
       }
@@ -1925,7 +1966,7 @@
           });
           if (!av || !htw) continue;
           const aPop = (aux && aux.hourly && aux.hourly.precipitation_probability && aux.hourly.time) ? aux.hourly.precipitation_probability[aux.hourly.time.indexOf(tStr)] : null;
-          const hPop = off === 0 ? pop : calcPop(hr, htr, av, her / hw, aPop, false);
+          const hPop = calcPop(hr, htr, av, hw > 0 ? her / hw : 0, aPop, false);
           let hIcon = 'cloudy';
           if (hPop < 35) {
             if (hr > 0 || htr / av >= 0.5) hIcon = 'trace';
@@ -1934,8 +1975,8 @@
           } else hIcon = hStm ? 'storm' : ((hMax >= 1.2 || hPop >= 60) ? 'rain' : 'drizzle');
           hourly.push({
             label: off === 0 ? '現在' : tStr.slice(11, 16), hhmm: tStr.slice(11, 16),
-            temp: off === 0 ? avgT : Math.round(ht / htw), icon: off === 0 ? icon : hIcon,
-            pop: hPop, mmAvg: hSum / hw, isRain: hr > 0 && hPop >= 40, isTrace: hPop < 40 && (hr > 0 || htr > 0)
+            temp: off === 0 ? avgT : Math.round(ht / htw), icon: hIcon,
+            pop: hPop, mmAvg: hSum / hw, rCnt: hr, isRain: hr > 0 && hPop >= 40, isTrace: hPop < 40 && (hr > 0 || htr > 0)
           });
         }
 
@@ -1993,11 +2034,15 @@
           });
         }
 
-        const shortCond = rC > 0 && pop >= 35 ? (rC / rainTot < 0.5 ? '微雨' : '有雨') : (tC / rainTot >= 0.5 ? '微飄' : (icon === 'sun' ? '晴' : '多雲'));
+        const hr0 = hourly.length ? hourly[0] : null;
+        const effPop = hr0 ? Math.max(pop, hr0.pop) : pop;
+        const effRain = (rC > 0 && effPop >= 35) || (!!hr0 && hr0.pop >= 55 && hr0.mmAvg >= 0.25);
+        const effIcon = (effRain && (icon === 'cloudy' || icon === 'partly' || icon === 'sun' || icon === 'trace') && hr0) ? hr0.icon : icon;
+        const shortCond = effRain ? (effPop < 55 ? '微雨' : '有雨') : (tC / rainTot >= 0.5 ? '微飄' : (effIcon === 'sun' ? '晴' : '多雲'));
         return {
           temp: avgT, low: daily.length ? daily[0].low : avgT, high: daily.length ? daily[0].high : avgT,
-          pop: pop, rCnt: rC, tCnt: tC, tot: rainTot, isRain: rC > 0 && pop >= 35,
-          icon: icon, cond: cond, shortCond: shortCond, badge: badge, uType: uType, uTxt: uTxt,
+          pop: effPop, rCnt: rC, hr0RainCnt: hr0 ? (hr0.rCnt || 0) : 0, tCnt: tC, tot: rainTot, isRain: effRain,
+          icon: effIcon, cond: cond, shortCond: shortCond, badge: badge, uType: uType, uTxt: uTxt,
           hourly: hourly, daily: daily, per6: per6, min6: min6 === Infinity ? 0 : min6, max6: max6
         };
       }
@@ -2340,9 +2385,10 @@
           document.getElementById('heroTemp').innerHTML = '<span class="t-int">' + cons.temp + '</span><span class="t-deg">°</span>';
         }
 
-        /* 6. 唯一行動決策引導（精確對齊轉雨時點與當下機率＋獨立副行提醒降溫與強風） */
+        /* 6. 唯一行動決策引導（整合本小時轉雨＋未來 6h 轉雨/加大＋獨立副行降溫與強風） */
+        const nowHr = cons.hourly.length ? cons.hourly[0] : null;
         const next6 = cons.hourly.slice(1, 7), next8 = cons.hourly.slice(1, 9);
-        const soonRainHr = next6.find(h => h.pop >= 60) || next6.find(h => h.isRain && h.pop >= 50);
+        const soonRainHr = next6.find(h => h.pop >= 55) || next6.find(h => h.isRain && h.pop >= 45);
         const heavyRainHr = next6.find(h => h.mmAvg >= 1.2 || (h.pop >= 90 && h.mmAvg >= 0.8));
         const maxPop6 = next6.length ? Math.max(...next6.map(h => h.pop)) : 0;
         const minTemp8 = next8.length ? Math.min(...next8.map(h => h.temp)) : Math.round(realTemp);
@@ -2365,16 +2411,22 @@
         if (cwa) {
           if (cwa.status === 'wet') {
             hIcon = 'rain';
-            dType = cons.rCnt === 0 ? 'danger' : 'rain';
-            dTxt = cons.rCnt === 0 ? ('測站實測降雨 ' + cwa.max10.toFixed(1) + ' mm（模型漏報），出門請帶傘') : ('周邊實測降雨 ' + cwa.max10.toFixed(1) + ' mm · ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，請帶傘');
+            const modelMissed = cons.rCnt === 0 && cons.hr0RainCnt === 0;
+            dType = modelMissed ? 'danger' : 'rain';
+            if (modelMissed) dTxt = '測站實測降雨 ' + cwa.max10.toFixed(1) + ' mm（模型漏報），出門請帶傘';
+            else if (cons.rCnt === 0) dTxt = '周邊實測降雨 ' + cwa.max10.toFixed(1) + ' mm · 本小時雨勢進行中，請帶傘';
+            else dTxt = '周邊實測降雨 ' + cwa.max10.toFixed(1) + ' mm · ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，請帶傘';
           } else if (cwa.status === 'recent') {
             if (!cons.isRain) hIcon = 'drizzle';
             dType = 'warn'; dTxt = '周邊剛飄過雨（1h ' + cwa.max1h.toFixed(1) + ' mm），建議備傘';
-          } else if (radarSl && (radarSl.overhead_dbz >= 20 || radarSl.max_3km_dbz >= 24)) {
+          } else if (radarSl && !radarSl.stale && (radarSl.overhead_dbz >= 20 || radarSl.max_3km_dbz >= 24)) {
             const topDbz = Math.max(radarSl.overhead_dbz, radarSl.max_3km_dbz);
             if (!cons.isRain) hIcon = 'drizzle';
             dType = 'warn'; dTxt = '1.25km 雷達偵測頭頂有回波（' + topDbz + ' dBZ），恐開始飄細雨・建議備傘';
-          } else if (soonRainHr && maxPop6 >= 60) {
+          } else if (nowHr && nowHr.pop >= 60 && nowHr.mmAvg >= 0.25) {
+            dType = 'warn';
+            dTxt = '測站未跳格 · 本小時降雨機率 ' + nowHr.pop + '%（' + nowHr.mmAvg.toFixed(1) + 'mm）' + (heavyRainHr ? ('，' + heavyRainHr.label + ' 後轉大・請帶傘') : '，出門請帶傘');
+          } else if (soonRainHr && maxPop6 >= 55) {
             dType = 'warn'; dTxt = buildSoonRainLine();
           } else if (cons.rCnt >= 3) {
             dType = 'warn'; dTxt = '方圓 5 km 實測無雨 · 但 ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，建議備傘';
@@ -2385,7 +2437,7 @@
           } else {
             dType = 'clear'; dTxt = '方圓 5 km 實測無雨 · 未來 6 小時無明顯降雨，免帶傘';
           }
-        } else if ((dType === 'clear' || dType === 'mist') && soonRainHr && maxPop6 >= 60) {
+        } else if ((dType === 'clear' || dType === 'mist') && soonRainHr && maxPop6 >= 55) {
           dType = 'warn'; dTxt = buildSoonRainLine();
         }
 
@@ -2507,16 +2559,21 @@
         const rObs = document.getElementById('radarObsMeta');
         const rsOv = document.getElementById('rsOverhead'), rsM5 = document.getElementById('rsMax5'), rsN = document.getElementById('rsNote');
         if (radarSl) {
-          rObs.textContent = (radarSl.obs || '最新') + ' 切片';
+          rObs.textContent = (radarSl.obs || '最新') + (radarSl.stale ? (' 切片（延遲' + radarSl.ageMin + '分）') : ' 切片');
+          rObs.style.color = radarSl.stale ? 'var(--yamabuki)' : '';
           rsOv.textContent = radarSl.overhead_dbz + ' dBZ';
           rsOv.className = 'rs-v ' + (radarSl.overhead_dbz >= 30 ? 'wet' : (radarSl.overhead_dbz >= 18 ? 'warn' : 'ok'));
           rsM5.textContent = radarSl.max_5km_dbz + ' dBZ';
           rsM5.className = 'rs-v ' + (radarSl.max_5km_dbz >= 30 ? 'wet' : (radarSl.max_5km_dbz >= 18 ? 'warn' : 'ok'));
-          rsN.textContent = radarSl.max_5km_dbz >= 20
-            ? '5 km 內有降雨回波 · 留意箭頭來向'
-            : ('方圓 5 km 無回波' + (upwind ? (' · ' + upwind.compass + '風') : ''));
+          if (radarSl.stale) {
+            rsN.textContent = '雲端排程略有延遲 · 即時動態可點下方 Windy';
+          } else {
+            rsN.textContent = radarSl.max_5km_dbz >= 20
+              ? '5 km 內有降雨回波 · 留意箭頭來向'
+              : ('方圓 5 km 無回波' + (upwind ? (' · ' + upwind.compass + '風') : ''));
+          }
         } else {
-          rObs.textContent = '無雲端切片';
+          rObs.textContent = '無雲端切片'; rObs.style.color = '';
           rsOv.textContent = '--'; rsOv.className = 'rs-v';
           rsM5.textContent = '--'; rsM5.className = 'rs-v';
           rsN.textContent = '尚未讀到 1.25km 切片，可直接點下方 Windy 看動態。';

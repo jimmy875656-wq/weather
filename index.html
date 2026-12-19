@@ -13,27 +13,25 @@
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%B8%89%E5%B3%BD%E3%83%BB%E6%9D%BF%E6%A9%8B%20%E6%97%A5%E5%BC%8F%E7%B2%BE%E5%AF%86%E6%B0%A3%E8%B1%A1%22%2C%22short_name%22%3A%22%E9%80%9A%E5%8B%A4%E6%B0%A3%E8%B1%A1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2308090c%22%2C%22theme_color%22%3A%22%2308090c%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAABgFBMVEXq9v3a7/zM6v3C5/3810X8zkT7zkS74/y14Pza2JKv3vyn2/yh2Pub1fuS0/uLz/pd1fn6zETqyk7mwkm2oU6DzPptyvhTwPVJiKNRWls%2BR1EuTWE1QVAxPU8sOk4hOFMlNU8iMk4fMlAeME8bL1EZLVEbLU0cLUoUNFMVMU8VLk0SLkoXK1IXK04SK0gXKk8WKlAVKlAWKVAVKU8VKU4VKE4XKUwVKEwWKEkTKksUKEwUJ0sSKEcQKEMUJkkTJkkTJUgTJUYSJUYSJEYSJEQSI0QRI0MRIkIRIUESIj4PJUAPIj4QIUAOITsQID8QID4QHz4PHz0PHjwOHzoPHjoPHToOHToOHTkOHTgOHDgOHDcNHjcMHDUOGzcNGzcNGzYNGzUNGjUMGzUMGzMNGjQMGjIMGTMMGTIMGTAMGDEMGDAKGjELGDAJGC4LFzALFy8LFy4JFy0LFi0KFi0KFiwKFSsKFCoJFCkJEygFFC8IEiYIESQHECMHDyEHDyAADSW6v4FFAAASxklEQVR42qWaiUNS6RrGj2bZtHlVTBBEkRlQSFrcSEGjCBMlM0gNuGKlZrmWWlNzx/71%2By7fds4By3xHnTTz%2BX3P%2B3zbQevRo0czUFNYk5OTY2OjI1j3Rd0z68GDEa77IyOjUJNY9C/xR8BPevzkyZPs06e5XG529tmzhYXnzxdfLC0tvSyVXi2vvH5dLq/V1t9sbGxtvX//4cPuwcHh588W60uAMQEg5O/cuXOvHsJ9J4EB8IQAcgLguQZAAgbYZIB9DeAYvxj7HZe%2BoEAL7iPA6ITDg8YEDFCusQUI8HH34PAQAOT47foj9%2B7cY/U7TGLCkA8gP1bfA9UEAli0WVCTPdhGgIODz1Z9faF%2Bx1kmAgCMCQQHgSsFL9GCZe5BTfcAQnBomfrKfpa6U7fu3r1LDCOMoAmmHE1wWyB78Eb0YJ8BVP6k/j23/F%2BiFAQlQZhgeGBakHNagD14vcYASPARY2i59R3yf7lqeHj4LvrwwEEw08ACGcNlBsAUbAIB9ACaYM2cqf9X/SIEeAMEdww4h24LjBiSBQJA6Y9qfZf8n6LgT/JLdwkBTbATOHIoLbD3QM2DfQUAP8ip7xA3StkARkAXJiYmXE3IqonwXFhg9mCDl4KPH8mBSWEATz%2Bp31heIdwlAojBxMSo0wLbWiAAVA9qai1SAKPcgHs2fa0XHuAKD4TDYY0wzHGEILotcALo1XBNh%2BDDPgOA/qhN3xz8gLuIIaIIxtEDTWCzwOjBS90DYzG0KIFa/55D36kdChEB%2BaBm5DjGYIoIHBbkZh3zQG2JNBEhhVadBrjk%2B/r6dWmESMQkQCvty6ELoOQKwe6uZTPA3n63uGRggvCfEd2F0YmpuikQPVjiHpgh0ABsgHP8YZY3AYL0Jm1gAgQYh5pAAtuOUGcpkCEQKwGkEACMBpj65uiDovoDgVCw34YQiUTAASKYmJwSKTB64JqI6MAatoBXgl1rzG6AXb/PlO/t93V2%2BvBTQRAaIIBIZJxLAczY5oEthUBgT6E1NkkJGKmnr%2BR7qQKdHR2dAWEGm2AjmDBi%2BMgRAttKQCnk/egjZGCUDpk2ANKX8kI90NuDAD3wZ00QYoJhYYF9HtSZiObJEFrwHgGUAffq6pM2FwC0ePoDvRrBQcAxVA6YE9GVQnkmYIARDSDy75ZXAAGJYBAIgEnbPKAQmNNApJDWQgXABowY%2Bn9K/V4l34PFAMGeACOoMNoIBEAm86hBCvXBkBbjDwAwyh24azSAxz8w0KvlsSgDAYMg2D8xBR7QXHQDOFOoAdbUjkwAI2TAsG4ALzq9Ho9NXgCgF5KgP%2Bjx9EdCKgUTKoWZx3UBSrZ5KABA/wEacEeugCHuv6elxdPbYxauA/wngRDC7wlrCyaSU40AFu3zsA7AsGkA6Pd0dHa2%2BII99pKGUG/CPviejt5oKCosmEgmJUDGOQ/rAGyJFoxSBBgA9NmA3l5PS0dHhy9gaPuwZCQDvUEftKTFExIpGBcWTM9QCB7X2RDrrEQSAI5XIoEhOQEDHgBo8ZD3%2BO7xtEN1ejw%2B8iFAf9/hCdJUjEYj48ICAnikAGZ/BeDBXbcBgUA/jzDgQ/XOyy0tl7FaWto9aANkBELpmwjiYhCFcgNknQAv6wHgZvQAtnQJIAzA/PeDBlrg87S3XL7S3n4Fq70dGAChl/4y0hvE5SgsCJIIMP1rAHIaCgDpgDYAffZ0gOE%2BT8vl9iuXdbUDD4QD/jKAc9GwAAHIgowT4PnZACICYQLQ%2Btj9gK%2B9xSZPCFegNYEeuSCaANNTjTNQD4DOA/eGzQiYAIAAcpdddaUdFglaDGwWJJFAAmR/MQNjoyNgwF1nB9Ty1%2BLWpyjgInEWQNYNUG8WjOGtCO84ABBWANoAj1tfZLH9ii%2BoAFA/miSA5LQNIHcugFBIzwFugEtfysNsgCZwCEKSADJIALgSZrO/tBJOTEAIGgM4DVDqVGBBQBAIfXYgIybBU%2BOO3mgvgDuNBnBl0NdSp/miOjvbPcFgdG5urjQXjYbOAjhrNwQHxuBuAwCRiAsg4DDA0O%2Bk6unxYvlCwUpBAExPpzIEkM3%2B0nnABsAt6FXHAF/n5St19Vn%2BD0tVk9dXLBJBZjrjADj7RDQJBOMIgKcKBugPA0NvEBh87SaAQ9%2BQp7rmK2SiGVn1AMwz4YY6lEIIxtECCRCM%2BGCl78EPjg5IgLryWDcW15IKgGbh7OzsT0/FQDAuLUAAOGW04DmjpcMXtAHI8TfUt6yrvh1B8PgxGYAACz%2B5F0iACGcgOAa7HB7%2B8KhhAvx0/FS%2Bb8ksViabdZ7Kl5z3c3EzmoJ5iFt5hAnIASqHA7%2BkDwTLmVyW1LNPZ3PCgMXnje%2BG6AABSAv6IQNU9gyYBjTWb7KaksvZ2afZXO7p06eiAQuLi2fcjie5BwZAMBShyQAXAN8VNQtM/aYzyro5N5eDoec4gM9sAI6HRPx8AC7VCkDMQ70SqmloNqDpzLK83zKoTfMP/ccW4EJcqv%2BEZEoCGBbo/Vj0QO4AnT81AKo5uowNX8pkF3gCKAPqPiPCO70GEBZID3oJQO9/v2AAWUAbw7edpdkFUn%2BBACWMwLL7KdlUvR4oC3At1hvgLxnQ1NR6s/lSc3Or1zf3bXkOvF/COVgs6YfFeh3cpQeVU2zBsOqB3QL7/uP5o6n5JyWdaGr1Rr8RwctScanU8EkppmBcExgWBCiGdn1P8zmqqdn3Y65UgtEX4f3VynLdZ8X2FABAyACAM7FtAzwfAHSCCLherazyVuh4Wj41ZaYg7EgBXoCUPOj/0Xx%2BglfLoF4qrQgA%2B%2BsF8iUrJBgej0SjZIE8lwV4Kortv/XS%2BQsI9kB65dUrMGC1XDZXgQ/0ko0g4OUwAgQhwwK8/PR4OoGg43fUoVovtc5tFVdfAwHp14zz4K4GmBIANoJAmK5/waCPR9/6O3Wptbnr22p51QBwvGomLJhIEkKUCeh28BcII0BPsOeP1gvUJf%2B3Uhnaj/rl9XXzdUMGYIJkkjyAiz7nsD/o6ezo7MDnRMGuS1ev/rb%2B1Wbvj1K5zAC1dZwC6pVTAODXjqeZIEkEGEQAwINJpw%2ByGPKB/gWq9cbcTrlcqZQVgPnacYZfvgcCAECCCHoAMQjgucwXRv2rV69dpK5eT%2B7DIaBS/m%2BZz%2BPiMLTPr55nZiTBFDQhSRYgAD0BC%2BG9p6312sWqFXpQW6vxHNxw/v5Ahj2YJg/geokAaMFAv88XhCj291y/oP51AChC%2BmsSgA0Qv0Hx%2BLEimKabDc0E2hLuD8MdITjnvXr9goUA1draGi0ChgEE8ORJJqNyIAnAggHcEuhZcNe1GxfTv3EVWlBFA9Q%2BJH974PMRACgPZqaT1AVcjsK8IoN%2B743rNy5Y1zADtVqltq7vhMIABAAETSABIviwAisavHVR/Rs3k3vVarVSqdWq2IH3Yg6i/jEBIEFGEyRxWwzjVVkA3LxY3Wib26lWwQAGkL/BIgCeZuEiTx4gAwdR7MuEEO2/dUH9W9e9PyrVSrlSZQPkRgz6n49PLLjBZLPsARNMYxOYYGAgDABtN29dsPxfCaCCAO9sBpwggCBghAx5IA6oUNFwyXuj7WL6bYWdCpUGYAOOjgGA7lCGCdOaIByOhKPROf8F5W9631UlQPWdPYIEwARPhAkUg4fjw7FI5E8CiEa7brVdpG56fxQMgE2bAQQgPBAmoAUAMDwcw18SgK2p4L3ZdSGCqOgA7IhvAWBbrQEnEkAjkAloAejHYkMEkIx627p%2Bv9q8m5UiAawCwObmpvw9OjLgxIJbpEFAExIteEgAQ7FILBpNRy%2Bi3zW/UyhUishQrr0lA3a1AV%2BsZ7M2BPQgNYMWxIYBABBisWje3/X7HvhBv1AsIkG5%2Bu7d5va2YcAXAGCCWSIAhMdAMDPDFgiAeKzi7/5t/e8FqmJxtVLBSbC9TQcRYcAXa2GBEMgGQiALph4%2BjDEAEiRihbwXf9rtcxX23/8pLwEqDLBjJuDLVwCQBLPsAhCkUjMPH44KACZIFPze2%2Bcc/G2vd17qA4EGwG2YG/D1q/X8%2BYJpQo66kEo91BZQF%2BKJQiXh956rYpVvhXxhfn6%2BMK8BtiGCugESYOHZgnIBkohNMABEEOLpws7Pao/qE9Tet71CPp2fz%2BfnsRhgY3NzZ3dXJ/Dr178BgBEkQS6HFlAMGWBwUCIksNJp%2BBAXlXBVGiqfT6f5/6IQADNQBQCtf4L6f1uLiwphQRJAD2ZSwoJBLEYAvXRicDCfIAapKN6Vfj7dN1QQEHlBgQDcAWGAbAAAvHhBBBohRx7oFAwyAkAAQdzb3e3Pw/9jMU5GIlEowucJ5Ug6DvPFX0nrEgBFMIAiYCTwbwBYWrIhYBzZAyIYkgDIEIsPgT4QpNUMjScGvV4mEh7FunHN8hfYGkEwT9MQtiI04NBoAAEwAbZCm6AsMADAg0HU7/bmB2Vn4oPe/wBRIj6EFg2BCX04AW95C9yilHCAMlitwjJ4YDfgb%2BvlEiNgaYRsNuW2YDDuZ4C0%2Bkoa9bu7B%2BNDIipxP29AAMAdkQ4IfWmA1P9uvSQCibAoECgGwgKDgPS7/XFtCvUEAKRHfdSBLn9aRgIB0IBViiAY8MlswPfvVqlUBwGXg8cugiE2oHtw0Imkm8QGdENemEAYUBT7ACxCUl8DOBGeE4AZgyHbcP1GLv0OS2J8dPDGBUAqJSKICYQOHLIBqgEA8OoVEUiEF6IL5EEqldBBHJIG9DU0AIBov7jdJw1IcQTZAJiDLv3v1vKyIGAEtGFhUcWACHg5HIyzAV4jEyKUOqVkQJs3PiT1lQEN9P%2BxVlYkAj7OJAZowzwR4GqQEl2IDQ2KDhgGOL/SR8eG2/54XAOoBmzuygYY%2BgQgEKgIYXFJepASXcAt2e8ywNkBbQDPQQqA0YC9wyNbAAng9euVlRUTocQuEEFOEsCsrjMHHREcYgO6vAm5b6klCI9iu3ufcAmwNYAAXhPDssGAcZiHLizkcnJFihdkAox1QRggv5D33kL97qG4WATVJvAOG7C3d3R87NT/xyq/roMgCWZxU0uhC4mi6HdCTUphgDc%2BKGbJPAG0%2BdMJ/Cdi/LQE4gwEfQBw6v/PWltTCMuryysrrxTB0iIwiDakUvN%2BVovHiQA%2BpAWS/MJQGlehW93xRDqVShv%2BgwEN9f9n1WoGAgSSniuLCYEEC/k8TAfwoehHfUiXOCel5bqISDhN4vF5IPDG9CYsx6/0Txz6DAAFCGXBsAr/USYJAc4ySEBni/zQIO6xcZqV8ZgIBa76MdaH2A32JYwzgDn%2BTw797yQPAG/WBUJZ%2BLCKBXngOVlYJIR0Dt7hDeeEOI4VxEaIh5GYmPapvDwDieFXxFVETADWNxoAABtv3qwTg%2BgEPk99vYrdKFEjCvOAkJ/N5/iQhXlM8EYXp6MAegKThKZ9Sh0E5SmU8wf6xw30/7U2NiTCGtogCMq0OjAB9oF/bFpOCV5k4nAYgpOP%2BDyl9efFRaSqxn%2Bs/bfr/2ttbjBCTTFwYSBWCaGwVKCTtUBgCBRLV8oF81OWn59X9yCx/pyl/6%2B1tYUIb1QnAKKmEFZXVwTDEiEsSAgerXg3D%2BF8BaDR8/C39w7P0j%2B13r/f2toQNkiGdX6wWy6vlhFhpVQsUCN4ThCECptTXI3eZv/J1wb6CIAIygZggG6scyiwAAEY4HZdkK1QkbAVX39Y3ZDH5Vfrf3fpn1ofPgiEDcXwpra%2BIRgAAt4qq6sV9AEpCorCLHkDpjs4qtPux8M/Ux8BCGFra0u1AiA2NtbhjRtCGJUKMBSpCnWryGPX8jJ99vY79U%2Btjx8FAkMwA0DgG3xAJ6pVQODnTNwNWfzkoyi1pbqSd7ffpX9q7e4SgeqEhuBgilwIM2CW0kpJcqC7UtFV5c5r%2BSMx/LP0T62D/X1g%2BKgZFIXGoAInyAt%2B3mavalWob5K6lrfr/%2BPWBwAsYPigGQBCUODs2ORCa9%2B9XX/3tvoW3oCkWhW6AAfXThKHm0dj%2Bbr6p9bhIREAgmRgiPdbW/JdoFBtCBSuDXoTI98Bdbz8Cnnu/s/0T63PnxmBbFAMkuK9Tga%2B0LJZt%2BjZCIvDuffTEct/UcO3t9%2BujwCfkUH7YEBAbb83C1S2N8WfhfQ21y6pH4rBC/l6w3fon1rHR5%2BZ4YAZyAikMDFsRYI46F1d%2BCIsqH9idVP%2BJ/qn1snJsWIQzdg/EBQ4Qz%2Baha80uOuQx86znm4%2BddxX7bfrIwAgHB0phgORCMLY33eKwRfgy/wdhyxN6sdS3S1/xvAlgI2BjJAUnAxRxtcO6UW/Q/p%2BEboTqf/1PPoKgDpxrBEOqR%2BHJggJH9IHLPG9R1qbRn9O/VML/42GODKcMFB0GX8H33l8ZFfX4qb6GfIA8NVGcIJu2hAa1dHR0XHjwf%2By/un/AYG4V7z4Eqo5AAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22128x128%22%2C%22type%22%3A%22image/png%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
   <style>
     /* =========================================================
-       日式精密引導風・墨黑深色系統 (Sumi Dark Wayfinding)
-       核心原則：無彩色打底、髮絲線網格、「間」的留白、色彩只為資訊發光
+       日式墨黑・一條龍直滑全覽 (Sumi Dark Continuous Flow)
+       無懸浮遮擋、無彈窗阻斷，單指由上而下絲滑比對全資訊
     ========================================================= */
     :root {
-      --sumi-0: #08090c;      /* OLED 墨黑底 */
-      --sumi-1: #101217;      /* 卡片基底 */
-      --sumi-2: #171a21;      /* 次層微浮起 */
-      --sumi-glass: rgba(16, 18, 23, 0.86);
+      --sumi-0: #08090c;
+      --sumi-1: #101217;
+      --sumi-2: #161920;
       --line: rgba(255, 255, 255, 0.068);
       --line-soft: rgba(255, 255, 255, 0.042);
-      --t1: #f2f3f5;          /* 主字・暖白 */
-      --t2: #949aa6;          /* 次字・灰銀 */
-      --t3: #5b616e;          /* 輔助・淡墨 */
+      --t1: #f2f3f5;
+      --t2: #949aa6;
+      --t3: #5b616e;
 
-      /* 語意色（平時克制，有訊號才亮起） */
-      --ai: #4ea8de;          /* 藍・雨勢 */
+      --ai: #4ea8de;
       --ai-hi: #56ccf2;
-      --tokiwa: #4eb883;      /* 常磐綠・安全/即時 */
-      --yamabuki: #e5a93c;    /* 山吹黃・留意/轉雨/陣風 */
-      --shuiro: #e05a6d;      /* 朱紅・警戒/特報 */
-      --fuji: #9d8df1;        /* 藤紫・AI模型 */
+      --tokiwa: #4eb883;
+      --yamabuki: #e5a93c;
+      --shuiro: #e05a6d;
+      --fuji: #9d8df1;
 
       --wash-top: rgba(148, 163, 184, 0.07);
     }
@@ -50,8 +48,7 @@
     html, body {
       min-height: 100%;
       background-color: var(--sumi-0);
-      background-image:
-        radial-gradient(ellipse 100% 34% at 50% -8%, var(--wash-top) 0%, transparent 72%);
+      background-image: radial-gradient(ellipse 100% 34% at 50% -8%, var(--wash-top) 0%, transparent 72%);
       background-attachment: fixed;
       color: var(--t1);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
@@ -69,10 +66,10 @@
     .app {
       max-width: 460px;
       margin: 0 auto;
-      padding: 12px 16px calc(92px + env(safe-area-inset-bottom, 0px));
+      padding: 10px 15px calc(28px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
     .svg-i { display: inline-block; vertical-align: middle; flex-shrink: 0; }
@@ -80,49 +77,50 @@
     @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     /* =========================================================
-       1. 極簡頂部狀態列（高頻切換改至底部拇指區，頂部留白呼吸）
+       1. 單行無框頂部導覽（不懸浮、不遮擋任何卡片）
     ========================================================= */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 2px 0;
     }
-    .loc-head {
+    .city-tabs {
       display: flex;
-      flex-direction: column;
-      gap: 1px;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
       min-width: 0;
     }
-    .loc-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .loc-name {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--t1);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .loc-sub {
+    .city-tabs::-webkit-scrollbar { display: none; }
+
+    .ctab {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      gap: 4px;
+      font-size: 16px;
+      font-weight: 600;
       color: var(--t3);
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      padding: 4px 1px 6px;
+      transition: color 0.16s ease;
     }
-    .live-dot { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--tokiwa); flex-shrink: 0; }
-    .live-dot.model { background: var(--t2); }
-    .live-dot.stale { background: var(--yamabuki); }
+    .ctab.active { color: var(--t1); font-weight: 700; }
+    .ctab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--t1);
+    }
+    .ctab .del-x { font-size: 11px; color: var(--t3); margin-left: 2px; padding: 2px; }
 
     .top-tools { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
     .t-icon-btn {
@@ -134,7 +132,7 @@
       align-items: center;
       justify-content: center;
       color: var(--t2);
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.14s ease, color 0.14s ease;
     }
     .t-icon-btn:active { background: rgba(255,255,255,0.08); color: var(--t1); }
     .cwa-pip {
@@ -154,7 +152,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
       background: var(--sumi-1);
       border: 1px solid var(--line);
@@ -172,14 +170,51 @@
     }
 
     /* =========================================================
-       2. 主視覺區（精密儀表字體階層 + 無堆疊警示 + 生活判讀）
+       2. 主視覺區（日式精密數字階層 + 單一決策引導 + 生活翻譯）
     ========================================================= */
     .hero {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       padding: 2px 0;
     }
+
+    .src-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .loc-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--t3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .live-dot { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--tokiwa); flex-shrink: 0; }
+    .live-dot.model { background: var(--t2); }
+    .live-dot.stale { background: var(--yamabuki); }
+
+    .other-whisper {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--t2);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--sumi-1);
+      border: 1px solid var(--line-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .other-whisper.wet { border-color: rgba(78, 168, 222, 0.35); color: var(--t1); }
+    .other-whisper strong { color: var(--t1); font-weight: 700; font-variant-numeric: tabular-nums; }
 
     .hero-top {
       display: flex;
@@ -187,8 +222,6 @@
       justify-content: space-between;
       gap: 12px;
     }
-
-    /* 整數主角 + 小數點退居二線（日式精密儀表排版） */
     .temp-display {
       display: inline-flex;
       align-items: baseline;
@@ -196,34 +229,10 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.04em;
     }
-    .t-int { font-size: 72px; font-weight: 300; color: var(--t1); }
-    .t-dec { font-size: 32px; font-weight: 300; color: var(--t2); margin-left: 1px; letter-spacing: -0.02em; }
-    .t-deg { font-size: 26px; font-weight: 300; color: var(--t3); align-self: flex-start; margin-top: 8px; margin-left: 2px; }
-
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      padding-bottom: 4px;
-    }
-    .hero-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
-
-    /* 通勤對照低語（無框純字） */
-    .other-whisper {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      color: var(--t2);
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--sumi-1);
-      border: 1px solid var(--line-soft);
-      white-space: nowrap;
-    }
-    .other-whisper.wet { border-color: rgba(78, 168, 222, 0.35); color: var(--t1); }
-    .other-whisper strong { color: var(--t1); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .t-int { font-size: 70px; font-weight: 300; color: var(--t1); }
+    .t-dec { font-size: 30px; font-weight: 300; color: var(--t2); margin-left: 1px; letter-spacing: -0.02em; }
+    .t-deg { font-size: 24px; font-weight: 300; color: var(--t3); align-self: flex-start; margin-top: 7px; margin-left: 2px; }
+    .hero-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     .cond-line {
       display: flex;
@@ -244,7 +253,6 @@
     .cons-chip.mid { color: var(--yamabuki); }
     .cons-chip.low { color: var(--shuiro); }
 
-    /* 官方災害特報收斂為高對比精簡膠囊（不與決策條堆疊） */
     .warn-pill {
       display: inline-flex;
       align-items: center;
@@ -259,12 +267,11 @@
       white-space: nowrap;
     }
 
-    /* 唯一行動決策引導條（日本車站指標風格：左側 3px 語意色條） */
     .guidance-bar {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 10px;
       background: var(--sumi-1);
       border: 1px solid var(--line);
@@ -293,13 +300,12 @@
     }
     .guidance-upwind strong { font-weight: 700; color: var(--t1); }
 
-    /* 4 欄精密物理指標（精準數值 + 一行生活直覺翻譯） */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 11px 0;
+      padding: 10px 0;
     }
     .m-item {
       display: flex;
@@ -319,66 +325,29 @@
       background: var(--line-soft);
     }
     .m-k { font-size: 10.5px; color: var(--t3); font-weight: 600; letter-spacing: 0.04em; }
-    .m-v { font-size: 16px; font-weight: 600; color: var(--t1); font-variant-numeric: tabular-nums; line-height: 1.25; }
+    .m-v { font-size: 15.5px; font-weight: 600; color: var(--t1); font-variant-numeric: tabular-nums; line-height: 1.25; }
     .m-v.wet  { color: var(--ai); }
     .m-v.warn { color: var(--yamabuki); }
     .m-hint { font-size: 10.5px; color: var(--t2); font-weight: 500; white-space: nowrap; }
 
     /* =========================================================
-       3. 4 格精密儀表入口列（點擊開啟 Bottom Sheet，絕不擠壓主軸）
-    ========================================================= */
-    .inst-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--sumi-1);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .inst-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 10px 4px;
-      position: relative;
-      transition: background 0.14s ease;
-    }
-    .inst-btn:active { background: rgba(255,255,255,0.06); }
-    .inst-btn + .inst-btn::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 20%;
-      bottom: 20%;
-      width: 1px;
-      background: var(--line-soft);
-    }
-    .inst-k { font-size: 10.5px; color: var(--t3); font-weight: 600; }
-    .inst-v { font-size: 12.5px; font-weight: 700; color: var(--t1); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .inst-v.ok   { color: var(--tokiwa); }
-    .inst-v.wet  { color: var(--ai); }
-    .inst-v.warn { color: var(--yamabuki); }
-
-    /* =========================================================
-       4. 區段卡片（極簡墨灰表面 + 髮絲線）
+       3. 通用墨黑區塊卡片
     ========================================================= */
     .panel {
       background: var(--sumi-1);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 15px 14px;
+      padding: 14px;
     }
     .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
     .sec-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--t1);
@@ -386,10 +355,12 @@
       align-items: center;
       gap: 6px;
     }
-    .sec-sub { font-size: 12px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sec-sub { font-size: 11.5px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sec-sub.alert { color: var(--ai); font-weight: 600; }
 
-    /* 高密度 24h SVG 時間軸 */
+    /* =========================================================
+       4. 今日 24 小時（高密度 SVG 時間軸 + 直接攤開官方 3h）
+    ========================================================= */
     .chart-outer { position: relative; margin: 0 -4px; }
     .chart-outer::after {
       content: "";
@@ -401,11 +372,7 @@
       pointer-events: none;
       background: linear-gradient(90deg, transparent, var(--sumi-1));
     }
-    .chart-scroll {
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 0 14px 2px 2px;
-    }
+    .chart-scroll { overflow-x: auto; scrollbar-width: none; padding: 0 14px 2px 2px; }
     .chart-scroll::-webkit-scrollbar { display: none; }
     .chart-svg { display: block; }
 
@@ -416,23 +383,12 @@
       gap: 8px;
       font-size: 11.5px;
       color: var(--t3);
-      padding-top: 8px;
+      padding-top: 7px;
     }
     .range-strip strong { color: var(--t2); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    /* 直接攤開的氣象署官方 3 小時（無須點擊切換） */
-    .cwa3-wrap {
-      margin-top: 13px;
-      padding-top: 13px;
-      border-top: 1px solid var(--line);
-    }
-    .cwa3-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 9px;
-    }
+    .cwa3-wrap { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .cwa3-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
     .cwa3-title { font-size: 12px; font-weight: 700; color: var(--t2); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 5px; }
     .cwa3-meta { font-size: 11px; color: var(--t3); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .cwa3-meta strong { color: var(--t2); font-weight: 700; }
@@ -451,10 +407,7 @@
       gap: 2px;
       text-align: center;
     }
-    .cwa3-tile.wet {
-      border-color: rgba(78, 168, 222, 0.34);
-      background: rgba(78, 168, 222, 0.08);
-    }
+    .cwa3-tile.wet { border-color: rgba(78, 168, 222, 0.34); background: rgba(78, 168, 222, 0.08); }
     .cwa3-t { font-size: 10.5px; color: var(--t3); font-variant-numeric: tabular-nums; }
     .cwa3-wx { font-size: 11.5px; color: var(--t1); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cwa3-nums { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -463,16 +416,225 @@
     .cwa3-pop.dry { color: var(--t3); font-weight: 500; }
 
     /* =========================================================
-       5. 未來 7 天（建築級髮絲線排版）
+       5. 一條龍同屏交叉比對區（5km 測站 × 1.25km 雷達 × 6 家模型）
     ========================================================= */
-    .week-summary {
-      font-size: 12.5px;
-      color: var(--t2);
-      margin-bottom: 8px;
+    .sub-block { display: flex; flex-direction: column; gap: 8px; }
+    .sub-block + .sub-block {
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .sub-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sub-label { font-size: 12px; font-weight: 700; color: var(--t2); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 5px; }
+    .sub-meta { font-size: 11px; color: var(--t3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sub-meta strong { color: var(--t2); font-weight: 700; }
+
+    /* 5km 實測站 3 格緊湊橫列 */
+    .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .st-cell {
+      background: var(--sumi-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5px;
+      text-align: center;
+    }
+    .st-cell.wet { border-color: rgba(78, 168, 222, 0.45); background: rgba(78, 168, 222, 0.09); }
+    .st-name { font-size: 11.5px; font-weight: 700; color: var(--t1); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .st-dist { font-size: 10px; color: var(--t3); }
+    .st-10m { font-size: 14px; font-weight: 700; color: var(--tokiwa); margin-top: 1px; font-variant-numeric: tabular-nums; }
+    .st-10m.wet { color: var(--ai); }
+    .st-10m.recent { color: var(--yamabuki); }
+    .st-sub { font-size: 10px; color: var(--t3); }
+
+    /* 1.25km 雷達左右並排常駐精簡卡（無彈窗） */
+    .radar-inline-row {
+      display: flex;
+      align-items: stretch;
+      gap: 11px;
+      background: #0a0c10;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 9px;
+    }
+    .radar-mini-cv {
+      width: 126px;
+      height: 126px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: block;
+      background: #06070a;
+    }
+    .radar-inline-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 6px;
     }
+    .radar-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .rs-item { display: flex; flex-direction: column; gap: 1px; }
+    .rs-k { font-size: 10px; color: var(--t3); }
+    .rs-v { font-size: 14px; font-weight: 700; color: var(--t1); font-variant-numeric: tabular-nums; }
+    .rs-v.wet { color: var(--ai); }
+    .rs-v.warn { color: var(--yamabuki); }
+    .rs-v.ok { color: var(--tokiwa); }
+    .rs-note { font-size: 11px; color: var(--t2); line-height: 1.35; }
+
+    .dbz-mini { display: flex; flex-direction: column; gap: 2px; }
+    .dbz-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(78,168,222,0.45) 0%, #38bdf8 25%, #4eb883 50%, #e5a93c 72%, #e05a6d 88%, #c084fc 100%);
+    }
+    .dbz-labels { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--t3); font-variant-numeric: tabular-nums; }
+
+    .radar-quick-btns { display: flex; gap: 5px; }
+    .rq-btn {
+      flex: 1;
+      padding: 5px 4px;
+      border-radius: 7px;
+      background: var(--sumi-2);
+      border: 1px solid var(--line-soft);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--t2);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .rq-btn.active { border-color: rgba(78, 168, 222, 0.45); color: var(--t1); background: rgba(78, 168, 222, 0.12); }
+
+    /* 原地平滑展開的放大雷達 / Windy / 官方圖（零黑幕彈窗） */
+    .radar-expand-box {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a0c10;
+      border: 1px solid var(--line-soft);
+    }
+    .radar-big-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; }
+    .radar-big-cv { width: 256px; height: 256px; border-radius: 10px; display: block; background: #06070a; }
+    .radar-frame { width: 100%; height: 280px; border: 0; display: block; }
+    .radar-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px;
+      font-size: 11px;
+      color: var(--t2);
+      background: var(--sumi-0);
+    }
+    .radar-bar button, .radar-bar a { color: var(--ai); font-weight: 700; font-size: 11px; }
+    .cwa-img-radar { width: 100%; display: block; background: #06070a; }
+
+    /* 6 家模型緊湊 3×2 同屏對照網格 */
+    .models-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .m-cell {
+      background: var(--sumi-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+    .m-cell.is-rain { border-color: rgba(78, 168, 222, 0.4); background: rgba(78, 168, 222, 0.08); }
+    .m-cell.is-ai   { border-color: rgba(157, 141, 241, 0.25); }
+    .m-head { display: inline-flex; align-items: center; gap: 3px; }
+    .m-name { font-size: 11.5px; font-weight: 700; color: var(--t1); }
+    .m-tag { font-size: 9.5px; font-weight: 600; color: var(--t3); }
+    .m-tag.hi { color: var(--ai); }
+    .m-tag.ai { color: var(--fuji); }
+    .m-val-row { display: inline-flex; align-items: center; gap: 5px; margin-top: 1px; }
+    .m-temp { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .m-mm { font-size: 10.5px; font-weight: 700; color: var(--ai); }
+    .m-mm.trace { color: var(--t2); font-weight: 500; }
+    .m-mm.dry { color: var(--t3); font-weight: 500; }
+
+    /* 退居二線的雲端學習一行入口 + 原地折疊面板 */
+    .learn-line-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 2px 2px;
+      margin-top: 4px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 11.5px;
+      color: var(--t3);
+    }
+    .learn-line-btn strong { color: var(--t2); font-weight: 600; }
+    .learn-inline-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .auto-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(78, 184, 131, 0.08);
+      border: 1px solid rgba(78, 184, 131, 0.22);
+    }
+    .auto-row.off { background: var(--sumi-2); border-color: var(--line-soft); }
+    .auto-t1 { font-size: 12px; font-weight: 700; color: var(--tokiwa); }
+    .auto-row.off .auto-t1 { color: var(--t2); }
+    .auto-t2 { font-size: 10.5px; color: var(--t2); margin-top: 1px; }
+    .pill-switch {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--tokiwa);
+      color: var(--sumi-0);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-switch.off { background: rgba(255,255,255,0.08); color: var(--t2); }
+    .fb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: 9px;
+      background: var(--sumi-2);
+      border: 1px solid var(--line-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--t1);
+    }
+    .fb-btn.selected { border-color: var(--ai); background: rgba(78, 168, 222, 0.14); }
+    .learn-row { display: grid; grid-template-columns: 78px 1fr 40px 44px; align-items: center; gap: 7px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .lbar-bg { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .lbar-fg { height: 100%; border-radius: 99px; background: var(--ai); }
+
+    /* =========================================================
+       6. 未來 7 天（建築級髮絲線列表＋展開官方對照）
+    ========================================================= */
+    .week-summary { font-size: 12.5px; color: var(--t2); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
     .day-list { display: flex; flex-direction: column; }
     .day-item { border-top: 1px solid var(--line-soft); }
     .day-item:first-child { border-top: none; }
@@ -543,7 +705,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 6px;
-      padding: 2px 6px;
+      padding: 2px 6px 6px;
       font-size: 11px;
       color: var(--t3);
       text-align: center;
@@ -555,85 +717,7 @@
     .fdot.idle { background: var(--t3); }
 
     /* =========================================================
-       6. 底部單手拇指操作列 (Thumb-Zone Floating Dock)
-    ========================================================= */
-    .thumb-dock-wrap {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-      pointer-events: none;
-      z-index: 60;
-      display: flex;
-      justify-content: center;
-      background: linear-gradient(180deg, transparent 0%, rgba(8, 9, 12, 0.88) 55%, var(--sumi-0) 100%);
-    }
-    .thumb-dock {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 432px;
-      height: 48px;
-      padding: 5px 6px 5px 8px;
-      border-radius: 999px;
-      background: var(--sumi-glass);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .dock-cities {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex: 1;
-      min-width: 0;
-    }
-    .dock-cities::-webkit-scrollbar { display: none; }
-    .dcity {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--t2);
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .dcity.active {
-      background: var(--t1);
-      color: var(--sumi-0);
-      font-weight: 800;
-    }
-    .dcity .del-x { font-size: 11px; opacity: 0.6; padding: 0 2px; }
-
-    .dock-sep { width: 1px; height: 20px; background: var(--line); flex-shrink: 0; }
-    .dock-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
-    .dock-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--t2);
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-    .dock-btn:active { background: rgba(255,255,255,0.1); color: var(--t1); }
-    .dock-btn.hi { color: var(--t1); }
-
-    /* =========================================================
-       7. 日式 Bottom Sheet（半屏滑出抽屜：詳情、雷達、設定共用）
+       7. 低頻設定用彈窗（僅用於貼授權碼與新增地點）
     ========================================================= */
     .backdrop {
       position: fixed;
@@ -647,30 +731,22 @@
       z-index: 120;
     }
     @media (min-width: 520px) { .backdrop { align-items: center; padding: 16px; } }
-
     .sheet {
       width: 100%;
-      max-width: 444px;
+      max-width: 420px;
       background: #12141a;
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      border-radius: 20px;
+      padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
       max-height: 85vh;
       overflow-y: auto;
     }
-    .sheet-grab {
-      width: 34px;
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.16);
-      margin: 0 auto -2px;
-    }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .sheet-title { font-size: 15.5px; font-weight: 700; letter-spacing: 0.03em; }
+    .sheet-title { font-size: 15.5px; font-weight: 700; }
     .x-btn {
       width: 30px;
       height: 30px;
@@ -682,191 +758,6 @@
       justify-content: center;
       font-size: 13px;
     }
-
-    /* Sheet 內模型卡片 */
-    .models-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .m-cell {
-      background: var(--sumi-2);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 10px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      text-align: center;
-    }
-    .m-cell.is-rain { border-color: rgba(78, 168, 222, 0.4); background: rgba(78, 168, 222, 0.08); }
-    .m-cell.is-ai   { border-color: rgba(157, 141, 241, 0.28); }
-    .m-head { display: inline-flex; align-items: center; gap: 4px; }
-    .m-name { font-size: 12px; font-weight: 700; color: var(--t1); }
-    .m-tag { font-size: 9.5px; font-weight: 600; color: var(--t3); }
-    .m-tag.hi { color: var(--ai); }
-    .m-tag.ai { color: var(--fuji); }
-    .m-temp { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .m-mm { font-size: 11px; font-weight: 700; color: var(--ai); }
-    .m-mm.trace { color: var(--t2); font-weight: 500; }
-    .m-mm.dry { color: var(--t3); font-weight: 500; }
-
-    /* Sheet 內測站 */
-    .upwind-sub-note {
-      font-size: 12px;
-      color: var(--t2);
-      padding: 8px 11px;
-      border-radius: 9px;
-      background: var(--sumi-2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .upwind-sub-note strong { color: var(--t1); }
-    .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .st-cell {
-      background: var(--sumi-2);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 9px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      text-align: center;
-    }
-    .st-cell.wet { border-color: rgba(78, 168, 222, 0.45); background: rgba(78, 168, 222, 0.09); }
-    .st-name { font-size: 12px; font-weight: 700; color: var(--t1); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .st-dist { font-size: 10.5px; color: var(--t3); }
-    .st-10m { font-size: 14.5px; font-weight: 700; color: var(--tokiwa); margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .st-10m.wet { color: var(--ai); }
-    .st-10m.recent { color: var(--yamabuki); }
-    .st-sub { font-size: 10px; color: var(--t3); }
-
-    /* Sheet 內雷達（單層分段，零巢狀頁籤） */
-    .seg-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
-      background: var(--sumi-0);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--line-soft);
-    }
-    .seg-btn {
-      padding: 6px 4px;
-      border-radius: 7px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--t2);
-      text-align: center;
-    }
-    .seg-btn.active { background: var(--sumi-2); color: var(--t1); font-weight: 700; }
-
-    .local-radar-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #0a0c10;
-      border: 1px solid var(--line-soft);
-    }
-    .local-radar-canvas {
-      width: 264px;
-      height: 264px;
-      border-radius: 10px;
-      display: block;
-      background: #06070a;
-    }
-    .dbz-legend {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .dbz-bar {
-      height: 5px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, rgba(78,168,222,0.45) 0%, #38bdf8 25%, #4eb883 50%, #e5a93c 72%, #e05a6d 88%, #c084fc 100%);
-    }
-    .dbz-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--t3);
-      font-variant-numeric: tabular-nums;
-    }
-    .local-radar-meta {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--t2);
-    }
-    .local-radar-meta strong { color: var(--t1); }
-    .cwa-img-radar { width: 100%; border-radius: 10px; display: block; background: #06070a; }
-    .radar-box { border-radius: 12px; overflow: hidden; background: #0a0c10; border: 1px solid var(--line-soft); }
-    .radar-frame { width: 100%; height: 300px; border: 0; display: block; }
-    .radar-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 11px;
-      font-size: 11.5px;
-      color: var(--t2);
-      background: var(--sumi-0);
-    }
-    .radar-btns { display: inline-flex; gap: 12px; align-items: center; }
-    .radar-btns button, .radar-btns a { color: var(--ai); font-weight: 700; font-size: 11.5px; }
-
-    /* Sheet 內自動學習與表單 */
-    .auto-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(78, 184, 131, 0.08);
-      border: 1px solid rgba(78, 184, 131, 0.22);
-    }
-    .auto-row.off { background: var(--sumi-2); border-color: var(--line-soft); }
-    .auto-t1 { font-size: 12.5px; font-weight: 700; color: var(--tokiwa); }
-    .auto-row.off .auto-t1 { color: var(--t2); }
-    .auto-t2 { font-size: 11px; color: var(--t2); margin-top: 2px; }
-    .pill-switch {
-      padding: 4px 11px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--tokiwa);
-      color: var(--sumi-0);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .pill-switch.off { background: rgba(255,255,255,0.08); color: var(--t2); }
-
-    .fb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .fb-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 10px 4px;
-      border-radius: 10px;
-      background: var(--sumi-2);
-      border: 1px solid var(--line-soft);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--t1);
-    }
-    .fb-btn.selected { border-color: var(--ai); background: rgba(78, 168, 222, 0.14); }
-
-    .learn-row { display: grid; grid-template-columns: 78px 1fr 42px 46px; align-items: center; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
-    .lbar-bg { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
-    .lbar-fg { height: 100%; border-radius: 99px; background: var(--ai); }
-
     .row-in { display: flex; gap: 8px; }
     .inp {
       flex: 1;
@@ -892,21 +783,21 @@
     }
     .btn-dan {
       width: 100%;
-      padding: 10px;
+      padding: 9px;
       border-radius: 10px;
       background: rgba(224, 90, 109, 0.12);
       color: #f9a8b4;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
     }
     .note-box {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--t2);
       background: var(--sumi-0);
       border: 1px solid var(--line-soft);
       border-radius: 10px;
-      padding: 10px 12px;
-      line-height: 1.55;
+      padding: 9px 11px;
+      line-height: 1.5;
     }
     .note-box a { color: var(--ai); text-decoration: underline; }
     .diag-msg { font-size: 12px; padding: 8px 11px; border-radius: 9px; background: var(--sumi-2); color: var(--t2); }
@@ -938,7 +829,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      bottom: 22px;
       transform: translateX(-50%) translateY(14px);
       background: #1b1e26;
       border: 1px solid rgba(255,255,255,0.12);
@@ -960,14 +851,9 @@
 </head>
 <body data-atmo="cloudy">
   <main class="app">
-    <!-- 1. 極簡頂部標題與低頻工具 -->
+    <!-- 1. 單行無框頂部導覽（無懸浮遮擋） -->
     <header class="topbar">
-      <div class="loc-head">
-        <div class="loc-title-row">
-          <h1 class="loc-name" id="topCityName">三峽</h1>
-        </div>
-        <span class="loc-sub" id="heroSrc"><span class="live-dot model"></span><span>連線高解析模型與測站中...</span></span>
-      </div>
+      <div class="city-tabs" id="cityTabs"></div>
       <div class="top-tools">
         <button class="t-icon-btn" id="btnLocate" type="button" aria-label="GPS 定位"><span id="icoLoc"></span></button>
         <button class="t-icon-btn" id="btnAddCity" type="button" aria-label="釘選精準點"><span id="icoPin"></span></button>
@@ -975,6 +861,7 @@
           <span id="icoCwa"></span>
           <span class="cwa-pip" id="cwaPip"></span>
         </button>
+        <button class="t-icon-btn" id="btnRefresh" type="button" aria-label="重新整理"><span id="icoRef"></span></button>
       </div>
     </header>
 
@@ -983,19 +870,21 @@
       <button class="gps-save-btn" id="btnQuickPin" type="button">釘選</button>
     </div>
 
-    <!-- 2. 主視覺區（日式精密數字階層 + 單一決策引導 + 生活指標翻譯） -->
+    <!-- 2. 現在與通勤決策（主視覺） -->
     <section class="hero">
+      <div class="src-row">
+        <span class="loc-sub" id="heroSrc"><span class="live-dot model"></span><span>連線高解析模型與測站中...</span></span>
+        <button class="other-whisper" id="btnOtherCity" type="button">
+          <span id="othName">板橋</span>
+          <span id="othIcon"></span>
+          <strong id="othTemp">--°</strong>
+          <span id="othCond">--</span>
+        </button>
+      </div>
+
       <div class="hero-top">
         <div class="temp-display" id="heroTemp"><span class="t-int">--</span><span class="t-deg">°</span></div>
-        <div class="hero-right">
-          <div class="hero-icon" id="heroIcon"></div>
-          <button class="other-whisper" id="btnOtherCity" type="button">
-            <span id="othName">板橋</span>
-            <span id="othIcon"></span>
-            <strong id="othTemp">--°</strong>
-            <span id="othCond">--</span>
-          </button>
-        </div>
+        <div class="hero-icon" id="heroIcon"></div>
       </div>
 
       <div class="cond-line">
@@ -1005,7 +894,7 @@
         <button class="warn-pill hidden" id="warnPill" type="button"></button>
       </div>
 
-      <!-- 唯一行動決策引導（內嵌上風處逼近，零雙橫幅堆疊） -->
+      <!-- 唯一行動決策引導（整合轉雨、降溫、頭頂回波與上風逼近） -->
       <div class="guidance-bar" id="guidanceBar">
         <div class="guidance-main">
           <span id="icoUmb"></span>
@@ -1014,24 +903,16 @@
         <div class="guidance-upwind hidden" id="upwindLine"></div>
       </div>
 
-      <!-- 4 欄物理指標 + 日式生活體感判讀 -->
+      <!-- 4 欄物理數值 + 日式直覺生活翻譯 -->
       <div class="metrics-grid">
         <div class="m-item"><span class="m-k">實測體感</span><span class="m-v" id="mFeels">--°</span><span class="m-hint" id="hFeels">--</span></div>
         <div class="m-item"><span class="m-k">露點溫度</span><span class="m-v" id="mDew">--°</span><span class="m-hint" id="hDew">--</span></div>
         <div class="m-item"><span class="m-k">相對濕度</span><span class="m-v" id="mHum">--%</span><span class="m-hint" id="hHum">--</span></div>
         <div class="m-item"><span class="m-k">陣風等級</span><span class="m-v" id="mWind">--</span><span class="m-hint" id="hWind">--</span></div>
       </div>
-
-      <!-- 4 格精密儀表入口（點了由底部滑出 Bottom Sheet，絕不破壞版面動線） -->
-      <div class="inst-strip" id="instStrip">
-        <button class="inst-btn" data-sheet="models" type="button"><span class="inst-k">5高解析+AI</span><span class="inst-v" id="dvModels">--</span></button>
-        <button class="inst-btn" data-sheet="stations" type="button"><span class="inst-k">5km實測</span><span class="inst-v" id="dvStations">--</span></button>
-        <button class="inst-btn" data-sheet="radar" type="button"><span class="inst-k">1.25km雷達</span><span class="inst-v" id="dvRadar">--</span></button>
-        <button class="inst-btn" data-sheet="learn" type="button"><span class="inst-k">自動學習</span><span class="inst-v" id="dvLearn">0 筆</span></button>
-      </div>
     </section>
 
-    <!-- 3. 今日 24 小時（高密度 SVG 曲線圖＋跨日分隔＋轉雨線＋直接攤開官方 3h） -->
+    <!-- 3. 今日 24 小時（SVG 時間軸＋直接攤開氣象署官方 3 小時） -->
     <section class="panel">
       <div class="sec-head">
         <h2 class="sec-title"><span id="icoClock"></span>今日 24 小時</h2>
@@ -1045,7 +926,7 @@
       </div>
       <div class="range-strip" id="rainRangeLine">
         <span>6h 物理雨量區間：<strong>--</strong></span>
-        <span>5km 優先 · 左右滑動</span>
+        <span>柱頂數值為 mm</span>
       </div>
 
       <div class="cwa3-wrap">
@@ -1057,7 +938,116 @@
       </div>
     </section>
 
-    <!-- 4. 未來 7 天（建築級髮絲線列表＋官方對照） -->
+    <!-- 4. 一條龍即時交叉比對（零彈窗直滑：5km 測站 × 1.25km 雷達 × 6 家模型） -->
+    <section class="panel">
+      <!-- 4A. 方圓 5 km 實體測站與上風處監控 -->
+      <div class="sub-block">
+        <div class="sub-head">
+          <span class="sub-label"><span id="icoStat"></span>方圓 5 km 實測站</span>
+          <span class="sub-meta" id="upwindSummary">監控中...</span>
+        </div>
+        <div class="note-box hidden" id="cwaPromptBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span>設定免費氣象署授權碼，立即解鎖 5 km 實體雨量、上風處預警與官方預報。</span>
+          <button class="btn-pri" id="btnPromptCwa" type="button" style="height:30px;padding:0 11px;font-size:11.5px;">設定</button>
+        </div>
+        <div class="diag-msg err hidden" id="cwaErrBox" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span id="cwaErrTxt">連線異常</span>
+          <button style="color:var(--ai);font-weight:700;font-size:11.5px;" id="btnCwaRetry" type="button">重試</button>
+        </div>
+        <div class="st-grid" id="stGrid"></div>
+      </div>
+
+      <!-- 4B. 1.25 km 雷達格點常駐並排卡（免點彈窗直接看，想切 Windy 可原地展開） -->
+      <div class="sub-block">
+        <div class="sub-head">
+          <span class="sub-label"><span id="icoRadSec"></span>1.25 km 頭頂雷達</span>
+          <span class="sub-meta" id="radarObsMeta">等待切片...</span>
+        </div>
+        <div class="radar-inline-row">
+          <canvas class="radar-mini-cv" id="radarMiniCanvas" width="252" height="252"></canvas>
+          <div class="radar-inline-info">
+            <div class="radar-stat-grid">
+              <div class="rs-item"><span class="rs-k">頭頂回波</span><span class="rs-v" id="rsOverhead">--</span></div>
+              <div class="rs-item"><span class="rs-k">5 km 最高</span><span class="rs-v" id="rsMax5">--</span></div>
+            </div>
+            <div class="rs-note" id="rsNote">黃色箭頭為風向來源，虛線為方圓 5 km。</div>
+            <div class="dbz-mini">
+              <div class="dbz-bar"></div>
+              <div class="dbz-labels"><span>15微</span><span>25小</span><span>35中</span><span>45+大</span></div>
+            </div>
+            <div class="radar-quick-btns" id="radarQuickBtns">
+              <button class="rq-btn" data-rexp="big" type="button">放大</button>
+              <button class="rq-btn" data-rexp="windy" type="button">Windy</button>
+              <button class="rq-btn" data-rexp="cwaimg" type="button">官方圖</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 原地展開區（不跳黑幕彈窗，再點一次即收合） -->
+        <div class="radar-expand-box hidden" id="radarExpandBox">
+          <div class="radar-big-wrap hidden" id="expBigWrap">
+            <canvas class="radar-big-cv" id="radarBigCanvas" width="256" height="256"></canvas>
+            <div class="radar-bar" style="width:100%;border-radius:8px;">
+              <span id="expBigMeta">1.25km 放大雷達（含周邊地標）</span>
+              <button id="btnCloseExpBig" type="button">收合</button>
+            </div>
+          </div>
+          <div class="hidden" id="expWindyWrap">
+            <iframe class="radar-frame" id="radarFrame" loading="lazy" title="Windy 即時動態雷達"></iframe>
+            <div class="radar-bar">
+              <span id="radarLoc">中心：三峽</span>
+              <span style="display:inline-flex;gap:12px;">
+                <button id="btnRadarMode" type="button">雙城視野</button>
+                <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer">官方 ↗</a>
+              </span>
+            </div>
+          </div>
+          <div class="hidden" id="expCwaWrap">
+            <img class="cwa-img-radar hidden" id="cwaImgEl" alt="氣象署官方雷達回波圖" />
+            <div class="radar-bar">
+              <span id="cwaImgMeta">氣象署官方雷達回波圖</span>
+              <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer">官網 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4C. 6 家模型即時比對（與上方 5km 實測、雷達同屏上下對照） -->
+      <div class="sub-block">
+        <div class="sub-head">
+          <span class="sub-label"><span id="icoModSec"></span>6 家模型即時比對</span>
+          <span class="sub-meta" id="modelsSummary">0/5 高解析看雨</span>
+        </div>
+        <div class="models-grid" id="modelsGrid"></div>
+
+        <!-- 雲端自動學習退居極簡一行，點擊原地展開手動修正與紀錄 -->
+        <button class="learn-line-btn" id="btnToggleLearn" type="button">
+          <span id="learnLineTxt">雲端自動學習：0 筆（0–48h 僅採 5 高解析）</span>
+          <span id="learnLineArrow">明細／修正 ▾</span>
+        </button>
+
+        <div class="learn-inline-box hidden" id="learnInlineBox">
+          <div class="auto-row" id="autoRow">
+            <div>
+              <div class="auto-t1" id="autoT1">延遲對帳自動學習：運作中</div>
+              <div class="auto-t2" id="autoT2">每小時自動存考卷，跳過晴天與高濕死角</div>
+            </div>
+            <button class="pill-switch" id="btnAutoToggle" type="button">開啟中</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--t2);font-weight:600;">現在窗外實況手動修正（2 倍權重）</div>
+          <div class="fb-grid" id="fbGrid">
+            <button class="fb-btn" data-c="dry" type="button"></button>
+            <button class="fb-btn" data-c="drizzle" type="button"></button>
+            <button class="fb-btn" data-c="rain" type="button"></button>
+          </div>
+          <div id="learnList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="note-box" id="learnLogs"></div>
+          <button class="btn-dan" id="btnResetLearn" type="button">重置本機學習紀錄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 未來 7 天（建築級髮絲線列表＋點開含官方與 6 模型明細） -->
     <section class="panel">
       <div class="sec-head">
         <h2 class="sec-title"><span id="icoCal"></span>未來 7 天預報</h2>
@@ -1075,107 +1065,9 @@
     <footer class="footer" id="footer">連線高解析模型中...</footer>
   </main>
 
-  <!-- 單手拇指底部浮動操作列 -->
-  <nav class="thumb-dock-wrap" aria-label="單手快速切換">
-    <div class="thumb-dock">
-      <div class="dock-cities" id="dockCities"></div>
-      <div class="dock-sep"></div>
-      <div class="dock-actions">
-        <button class="dock-btn" id="btnDockRadar" type="button" aria-label="開啟雷達"><span id="icoDockRadar"></span></button>
-        <button class="dock-btn hi" id="btnRefresh" type="button" aria-label="重新整理"><span id="icoRef"></span></button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ==================== 統一底部滑出抽屜 (Bottom Sheet：模型 / 實測 / 雷達 / 學習) ==================== -->
-  <div class="backdrop hidden" id="detailSheet">
-    <div class="sheet">
-      <div class="sheet-grab"></div>
-      <div class="sheet-head">
-        <h3 class="sheet-title" id="detailTitle">詳情</h3>
-        <button class="x-btn" id="xDetail" type="button">✕</button>
-      </div>
-
-      <!-- 視圖 1：6 家模型明細 -->
-      <div class="hidden" id="viewModels" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="models-grid" id="modelsGrid"></div>
-        <div class="note-box">0–48 小時降雨共識僅採計 5 家 5–13 km 物理高解析模型（日本 5km、歐洲 9km 主導）；歐洲 AI（28km）專職校準溫度與第 3–7 天中期冷暖走勢。</div>
-      </div>
-
-      <!-- 視圖 2：5km 實測站與上風處監控 -->
-      <div class="hidden" id="viewStations" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="upwind-sub-note hidden" id="upwindNote"></div>
-        <div class="note-box hidden" id="cwaPromptBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <span>貼上免費氣象署授權碼，解鎖 5 km 實測站、上風處預警與官方預報。</span>
-          <button class="btn-pri" id="btnPromptCwa" type="button" style="height:32px;padding:0 12px;font-size:12px;">設定</button>
-        </div>
-        <div class="diag-msg err hidden" id="cwaErrBox" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span id="cwaErrTxt">連線異常</span>
-          <button style="color:var(--ai);font-weight:700;font-size:12px;" id="btnCwaRetry" type="button">重試</button>
-        </div>
-        <div class="st-grid" id="stGrid"></div>
-      </div>
-
-      <!-- 視圖 3：三合一雷達（1.25km 地標畫布 + Windy + 官方圖） -->
-      <div class="hidden" id="viewRadar" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="seg-bar" id="radarSeg">
-          <button class="seg-btn active" data-rm="local" type="button">1.25km 格點</button>
-          <button class="seg-btn" data-rm="windy" type="button">Windy 動態</button>
-          <button class="seg-btn" data-rm="cwaimg" type="button">官方回波圖</button>
-        </div>
-
-        <div class="local-radar-wrap" id="localRadarWrap">
-          <canvas class="local-radar-canvas" id="localRadarCanvas" width="264" height="264"></canvas>
-          <div class="dbz-legend">
-            <div class="dbz-bar"></div>
-            <div class="dbz-labels"><span>15 微雨</span><span>25 小雨</span><span>35 中雨</span><span>45+ 大雨 dBZ</span></div>
-          </div>
-          <div class="local-radar-meta" id="localRadarMeta">等待雲端 1.25km 切片...</div>
-        </div>
-
-        <div class="radar-box hidden" id="windyRadarWrap">
-          <iframe class="radar-frame" id="radarFrame" loading="lazy" title="即時動態雷達"></iframe>
-          <div class="radar-bar">
-            <span id="radarLoc">中心：三峽</span>
-            <span class="radar-btns">
-              <button id="btnRadarMode" type="button">雙城視野</button>
-              <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer">官方雷達 ↗</a>
-            </span>
-          </div>
-        </div>
-
-        <div class="local-radar-wrap hidden" id="cwaImgWrap">
-          <img class="cwa-img-radar hidden" id="cwaImgEl" alt="氣象署官方雷達回波圖" />
-          <div class="local-radar-meta" id="cwaImgMeta">尚未取得官方雷達圖。</div>
-        </div>
-      </div>
-
-      <!-- 視圖 4：雲端 24/7 + 本機自動學習與手動修正 -->
-      <div class="hidden" id="viewLearn" style="display:flex;flex-direction:column;gap:11px;">
-        <div class="auto-row" id="autoRow">
-          <div>
-            <div class="auto-t1" id="autoT1">延遲對帳自動學習：運作中</div>
-            <div class="auto-t2" id="autoT2">自動存 3h/6h 考卷，跳過晴天與高濕死角</div>
-          </div>
-          <button class="pill-switch" id="btnAutoToggle" type="button">開啟中</button>
-        </div>
-        <div style="font-size:12px;color:var(--t2);font-weight:600;">現在窗外實況手動修正（2 倍權重）</div>
-        <div class="fb-grid" id="fbGrid">
-          <button class="fb-btn" data-c="dry" type="button"></button>
-          <button class="fb-btn" data-c="drizzle" type="button"></button>
-          <button class="fb-btn" data-c="rain" type="button"></button>
-        </div>
-        <div id="learnList" style="display:flex;flex-direction:column;gap:7px;padding-top:4px;border-top:1px solid var(--line-soft);"></div>
-        <div class="note-box" id="learnLogs"></div>
-        <button class="btn-dan" id="btnResetLearn" type="button">重置本機學習紀錄</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 氣象署授權碼設定 Sheet -->
+  <!-- 低頻設定彈窗：氣象署授權碼 -->
   <div class="backdrop hidden" id="cwaModal">
     <div class="sheet">
-      <div class="sheet-grab"></div>
       <div class="sheet-head">
         <h3 class="sheet-title">中央氣象署 實測・預警・預報</h3>
         <button class="x-btn" id="xCwa" type="button">✕</button>
@@ -1193,10 +1085,9 @@
     </div>
   </div>
 
-  <!-- 釘選精準點 Sheet -->
+  <!-- 低頻設定彈窗：釘選精準點 -->
   <div class="backdrop hidden" id="addModal">
     <div class="sheet">
-      <div class="sheet-grab"></div>
       <div class="sheet-head">
         <h3 class="sheet-title">釘選精準位置或搜尋地點</h3>
         <button class="x-btn" id="xAdd" type="button">✕</button>
@@ -1227,14 +1118,13 @@
       'use strict';
 
       /* =========================================================
-         1. 核心模型陣容、地標座標與儲存鍵（完整繼承既有設定）
+         1. 核心模型陣容、地標座標與儲存鍵
       ========================================================= */
       const DEFAULT_CITIES = [
         { id: 'sanxia',  name: '三峽', lat: 24.9347, lon: 121.3689, elev: 40, county: '新北市', town: '三峽區', pinned: true },
         { id: 'banqiao', name: '板橋', lat: 25.0143, lon: 121.4672, elev: 10, county: '新北市', town: '板橋區', pinned: true }
       ];
 
-      /* 1.25km 雷達畫布周邊真實地標（提供空間脈絡） */
       const LANDMARKS = [
         { name: '三峽', lat: 24.9347, lon: 121.3689 },
         { name: '板橋', lat: 25.0143, lon: 121.4672 },
@@ -1295,9 +1185,9 @@
       let snaps = getObj(K_SNAPS, []); if (!Array.isArray(snaps)) snaps = [];
       let autoEnabled = getObj(K_AUTO, { enabled: true }).enabled !== false;
 
-      let activeId = 'sanxia', openSheetKind = null;
+      let activeId = 'sanxia', radarExpand = null, learnOpen = false;
       let wxCache = {}, cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' };
-      let fc3Cache = {}, fc7Cache = {}, prefRoute = null, radarCorridor = false, radarTab = 'local', lastGps = null, lastRefreshTs = 0, resetArmed = false;
+      let fc3Cache = {}, fc7Cache = {}, prefRoute = null, radarCorridor = false, lastGps = null, lastRefreshTs = 0, resetArmed = false;
       let cloudRadar = null, cloudWeights = null, liveWarnings = {}, currentActiveWarns = [];
 
       /* =========================================================
@@ -1305,7 +1195,7 @@
       ========================================================= */
       const sw = (sz, b) => '<svg class="svg-i" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">' + b + '</svg>';
       function wxIcon(type, sz) {
-        const s = sz || 20;
+        const s = sz || 19;
         if (type === 'sun') return sw(s, '<circle cx="12" cy="12" r="4.3" stroke="#e5a93c" stroke-width="1.7" fill="rgba(229,169,60,0.14)"/><path d="M12 2.8v2M12 19.2v2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M2.8 12h2M19.2 12h2M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" stroke="#e5a93c" stroke-width="1.7"/>');
         if (type === 'partly') return sw(s, '<circle cx="9.2" cy="8.8" r="3" stroke="#e5a93c" stroke-width="1.6" fill="rgba(229,169,60,0.14)"/><path d="M9.2 3.5v1.2M4.6 8.8H3.4M5.8 5.5l.8.8" stroke="#e5a93c" stroke-width="1.5"/><path d="M8.5 18h9.1a3.7 3.7 0 0 0 .5-7.4A5 5 0 0 0 8.2 12a3.1 3.1 0 0 0 .3 6Z" stroke="#c8cdd6" stroke-width="1.6" fill="rgba(200,205,214,0.1)"/>');
         if (type === 'cloudy') return sw(s, '<path d="M6.8 17.8h10.7a4.1 4.1 0 0 0 .6-8.1A5.6 5.6 0 0 0 6.8 11.2a3.4 3.4 0 0 0 0 6.6Z" stroke="#949aa6" stroke-width="1.7" fill="rgba(148,154,166,0.12)"/>');
@@ -1324,17 +1214,21 @@
         clk: sw(14, '<circle cx="12" cy="12" r="8.6" stroke="var(--t2)" stroke-width="1.7"/><path d="M12 7.2v4.8l3 1.8" stroke="var(--t2)" stroke-width="1.7"/>'),
         shd: sw(13, '<path d="M12 3.2l6.8 2.8v4.8c0 4.3-2.9 7.9-6.8 9.4-3.9-1.5-6.8-5.1-6.8-9.4V6L12 3.2Z" stroke="var(--tokiwa)" stroke-width="1.7"/>'),
         cal: sw(14, '<rect x="3.8" y="5.2" width="16.4" height="15" rx="2.2" stroke="var(--t2)" stroke-width="1.7"/><path d="M8 3.2v3.6M16 3.2v3.6M3.8 10h16.4" stroke="var(--t2)" stroke-width="1.7"/>'),
+        stn: sw(13, '<path d="M12 20v-7M8.5 13a3.5 3.5 0 1 1 7 0M5.5 10a6.5 6.5 0 0 1 13 0" stroke="var(--t2)" stroke-width="1.6"/>'),
+        grd: sw(13, '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="var(--t2)" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="var(--t2)" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="var(--t2)" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="var(--t2)" stroke-width="1.6"/>'),
         chv: sw(12, '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.9"/>')
       };
       document.getElementById('icoLoc').innerHTML = UI.loc;
       document.getElementById('icoPin').innerHTML = UI.pin;
       document.getElementById('icoCwa').innerHTML = UI.cwa;
-      document.getElementById('icoDockRadar').innerHTML = UI.cwa;
       document.getElementById('icoRef').innerHTML = UI.ref;
       document.getElementById('icoUmb').innerHTML = UI.umb;
       document.getElementById('icoClock').innerHTML = UI.clk;
       document.getElementById('icoShield').innerHTML = UI.shd;
       document.getElementById('icoCal').innerHTML = UI.cal;
+      document.getElementById('icoStat').innerHTML = UI.stn;
+      document.getElementById('icoRadSec').innerHTML = sw(13, '<circle cx="12" cy="12" r="8.2" stroke="var(--t2)" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="var(--t2)" stroke-width="1.3" stroke-dasharray="2.4 2.4"/><path d="M12 12l4.8-4.8" stroke="var(--ai)" stroke-width="1.7"/>');
+      document.getElementById('icoModSec').innerHTML = UI.grd;
 
       /* =========================================================
          3. 物理公式與日式直覺體感翻譯
@@ -1356,38 +1250,11 @@
         for (let i = 0; i < th.length; i++) if (ms < th[i]) return i;
         return 12;
       }
-      function feelsHint(t) {
-        if (t === null) return '--';
-        if (t < 13) return '寒冷・厚外套';
-        if (t < 17) return '偏冷・防風衣';
-        if (t < 21) return '涼爽・薄外套';
-        if (t < 26) return '舒適宜人';
-        if (t < 30) return '微熱・透氣';
-        return '炎熱・防曬';
-      }
-      function dewHint(d) {
-        if (d === null) return '--';
-        if (d < 13) return '乾爽舒適';
-        if (d < 17) return '微潮舒適';
-        if (d < 21) return '偏悶有濕感';
-        return '悶熱黏膩';
-      }
-      function humHint(h) {
-        if (h === null) return '--';
-        if (h < 45) return '乾燥';
-        if (h < 70) return '適中';
-        if (h < 85) return '偏濕';
-        return '高濕易起霧';
-      }
-      function windHint(b) {
-        if (b <= 2) return '平穩無風';
-        if (b <= 4) return '微風好撐傘';
-        if (b === 5) return '有風可撐傘';
-        if (b === 6) return '強風易開花';
-        return '改穿雨衣';
-      }
-
-      const degToCompass = d => ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
+      const feelsHint = t => t === null ? '--' : (t < 13 ? '寒冷・厚外套' : (t < 17 ? '偏冷・防風衣' : (t < 21 ? '涼爽・薄外套' : (t < 26 ? '舒適宜人' : (t < 30 ? '微熱・透氣' : '炎熱・防曬')))));
+      const dewHint   = d => d === null ? '--' : (d < 13 ? '乾爽舒適' : (d < 17 ? '微潮舒適' : (d < 21 ? '偏悶有濕感' : '悶熱黏膩')));
+      const humHint   = h => h === null ? '--' : (h < 45 ? '乾燥' : (h < 70 ? '適中' : (h < 85 ? '偏濕' : '高濕易起霧')));
+      const windHint  = b => b <= 2 ? '平穩無風' : (b <= 4 ? '微風好撐傘' : (b === 5 ? '有風可撐傘' : (b === 6 ? '強風易開花' : '改穿雨衣')));
+      const degToCompass   = d => ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
       const degToSectorKey = d => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
 
       function haversineKm(lat1, lon1, lat2, lon2) {
@@ -1418,29 +1285,22 @@
         let windDir = null, windMs = null, windSrc = '';
         if (cwaSum && cwaSum.nearestWx && cwaSum.nearestWx.st) {
           const w = cwaSum.nearestWx.st;
-          if (w.windDir !== null && w.windSpeed !== null && w.windSpeed >= 0.6) {
-            windDir = w.windDir; windMs = w.windSpeed; windSrc = '實測';
-          }
+          if (w.windDir !== null && w.windSpeed !== null && w.windSpeed >= 0.6) { windDir = w.windDir; windMs = w.windSpeed; windSrc = '實測'; }
         }
         if (windDir === null && auxBundle && auxBundle.current) {
           const cur = auxBundle.current;
-          if (typeof cur.wind_direction_10m === 'number' && typeof cur.wind_speed_10m === 'number') {
-            windDir = cur.wind_direction_10m; windMs = cur.wind_speed_10m / 3.6; windSrc = '推估';
-          }
+          if (typeof cur.wind_direction_10m === 'number' && typeof cur.wind_speed_10m === 'number') { windDir = cur.wind_direction_10m; windMs = cur.wind_speed_10m / 3.6; windSrc = '推估'; }
         }
         if (windDir === null) return null;
 
         const compass = degToCompass(windDir), secKey = degToSectorKey(windDir);
         const steerKmh = Math.max(18, Math.min(48, ((windMs || 3) * 3.6) * 1.7));
-
         const inner = [], outer = [];
         if (cwaCache.ok) {
           cwaCache.rain.forEach(st => {
             const dist = haversineKm(city.lat, city.lon, st.lat, st.lon);
             if (dist < 2.0 || dist > 18.0) return;
-            if (angDiff(bearingDeg(city.lat, city.lon, st.lat, st.lon), windDir) <= 45) {
-              (dist <= 8.0 ? inner : outer).push({ st: st, dist: dist });
-            }
+            if (angDiff(bearingDeg(city.lat, city.lon, st.lat, st.lon), windDir) <= 45) (dist <= 8.0 ? inner : outer).push({ st: st, dist: dist });
           });
         }
         const wetIn = inner.filter(x => x.st.p10 >= 0.5 || (x.st.p10 > 0 && x.st.p1h >= 1.5)).sort((a, b) => a.dist - b.dist);
@@ -1451,16 +1311,11 @@
           const etaMin = Math.max(6, Math.min(50, Math.round((lead.dist / steerKmh) * 60)));
           const rate60 = lead.st.p10 * 6;
           let trend = '穩定';
-          if (lead.st.p1h >= 0.5) {
-            if (rate60 >= lead.st.p1h * 1.35) trend = '增強中 ↑';
-            else if (rate60 <= lead.st.p1h * 0.65) trend = '趨緩中 ↓';
-          }
+          if (lead.st.p1h >= 0.5) { if (rate60 >= lead.st.p1h * 1.35) trend = '增強中 ↑'; else if (rate60 <= lead.st.p1h * 0.65) trend = '趨緩中 ↓'; }
           return {
             active: true, source: 'station', ring: lead.dist <= 8.0 ? '內圈逼近' : '外圈預警',
-            compass: compass, windDir: windDir, stationName: lead.st.name, distKm: lead.dist,
-            p10: lead.st.p10, trend: trend,
-            etaLo: Math.max(5, Math.round(etaMin * 0.75)), etaHi: Math.round(etaMin * 1.25),
-            checked: inner.length + outer.length
+            compass: compass, windDir: windDir, stationName: lead.st.name, distKm: lead.dist, p10: lead.st.p10, trend: trend,
+            etaLo: Math.max(5, Math.round(etaMin * 0.75)), etaHi: Math.round(etaMin * 1.25), checked: inner.length + outer.length
           };
         }
 
@@ -1473,8 +1328,7 @@
             return {
               active: true, source: 'radar', ring: isNear ? '1.25km 內圈回波' : '1.25km 外圈回波',
               compass: compass, windDir: windDir, dbz: isNear ? dbz8 : dbz16, distKm: dEst,
-              etaLo: Math.max(5, Math.round(etaMin * 0.75)), etaHi: Math.round(etaMin * 1.25),
-              checked: inner.length + outer.length
+              etaLo: Math.max(5, Math.round(etaMin * 0.75)), etaHi: Math.round(etaMin * 1.25), checked: inner.length + outer.length
             };
           }
         }
@@ -1489,20 +1343,12 @@
 
       function detectPointState(mm, code) {
         const p = typeof mm === 'number' && !isNaN(mm) ? mm : null;
-        if (p !== null) {
-          if (p >= POINT_RAIN_MM) return 'rain';
-          if (p >= POINT_TRACE_MM || (isRainWmo(code) && p >= 0.01)) return 'trace';
-          return 'dry';
-        }
+        if (p !== null) { if (p >= POINT_RAIN_MM) return 'rain'; if (p >= POINT_TRACE_MM || (isRainWmo(code) && p >= 0.01)) return 'trace'; return 'dry'; }
         return isRainWmo(code) ? 'rain' : 'dry';
       }
       function detectDailyState(mmSum, code) {
         const p = typeof mmSum === 'number' && !isNaN(mmSum) ? mmSum : null;
-        if (p !== null) {
-          if (p >= DAILY_RAIN_MM) return 'rain';
-          if (p >= DAILY_TRACE_MM || (isRainWmo(code) && p >= 0.1)) return 'trace';
-          return 'dry';
-        }
+        if (p !== null) { if (p >= DAILY_RAIN_MM) return 'rain'; if (p >= DAILY_TRACE_MM || (isRainWmo(code) && p >= 0.1)) return 'trace'; return 'dry'; }
         return isRainWmo(code) ? 'rain' : 'dry';
       }
       function getPointIcon(mm, code, st) {
@@ -1616,7 +1462,7 @@
         rec.last = { ts: Date.now(), choice: choice, deltas: deltas };
         setObj(K_LEARN, learnData);
         renderAll();
-        toast(cool ? '已更新本次手動修正（30分內不重複洗分）' : '已記錄手動修正（2 倍權重）');
+        toast(cool ? '已更新本次手動修正（30分內覆蓋不洗分）' : '已記錄手動修正（2 倍權重）');
       }
 
       function saveSnapshots(bundle) {
@@ -1990,7 +1836,7 @@
       }
 
       /* =========================================================
-         7. 共識演算法（0-48h 5 高解析物理主導 + 28km AI 溫趨校準）
+         7. 共識演算法
       ========================================================= */
       function findNowIdx(arr) {
         if (!Array.isArray(arr) || !arr.length) return -1;
@@ -2079,13 +1925,9 @@
             else if (dv.partly >= dv.cloudy) hIcon = 'partly';
           } else hIcon = hStm ? 'storm' : ((hMax >= 1.2 || hPop >= 60) ? 'rain' : 'drizzle');
           hourly.push({
-            label: off === 0 ? '現在' : tStr.slice(11, 16),
-            hhmm: tStr.slice(11, 16),
-            temp: off === 0 ? avgT : Math.round(ht / htw),
-            icon: off === 0 ? icon : hIcon,
-            pop: hPop, mmAvg: hSum / hw,
-            isRain: hr > 0 && hPop >= 40,
-            isTrace: hPop < 40 && (hr > 0 || htr > 0)
+            label: off === 0 ? '現在' : tStr.slice(11, 16), hhmm: tStr.slice(11, 16),
+            temp: off === 0 ? avgT : Math.round(ht / htw), icon: off === 0 ? icon : hIcon,
+            pop: hPop, mmAvg: hSum / hw, isRain: hr > 0 && hPop >= 40, isTrace: hPop < 40 && (hr > 0 || htr > 0)
           });
         }
 
@@ -2153,7 +1995,7 @@
       }
 
       /* =========================================================
-         8. 日式高密度 24h SVG 時間軸（無空洞・跨日虛線・轉雨錨點・mm標註）
+         8. 24h 高密度 SVG 時間軸與 1.25km 雷達畫布
       ========================================================= */
       function renderHourlySvg(hourly) {
         const svg = document.getElementById('hourlySvg');
@@ -2164,24 +2006,12 @@
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
 
         const temps = hourly.map(h => h.temp);
-        const tMin = Math.min(...temps), tMax = Math.max(...temps);
-        const tSpan = Math.max(3, tMax - tMin);
-        const yTop = 42, yBot = 72;   /* 緊湊曲線區，消除大片死黑空洞 */
-        const barBase = 136, barMaxH = 34;
+        const tMin = Math.min(...temps), tMax = Math.max(...temps), tSpan = Math.max(3, tMax - tMin);
+        const yTop = 42, yBot = 72, barBase = 136, barMaxH = 34;
 
-        const pts = hourly.map((h, i) => ({
-          x: padL + i * step,
-          y: yBot - ((h.temp - tMin) / tSpan) * (yBot - yTop),
-          h: h
-        }));
-
-        /* 找出第一個轉雨時段索引（當現在未達有感降雨時） */
+        const pts = hourly.map((h, i) => ({ x: padL + i * step, y: yBot - ((h.temp - tMin) / tSpan) * (yBot - yTop), h: h }));
         let onsetIdx = -1;
-        if (!hourly[0].isRain) {
-          for (let i = 1; i < hourly.length; i++) {
-            if (hourly[i].isRain || hourly[i].pop >= 60) { onsetIdx = i; break; }
-          }
-        }
+        if (!hourly[0].isRain) { for (let i = 1; i < hourly.length; i++) if (hourly[i].isRain || hourly[i].pop >= 60) { onsetIdx = i; break; } }
 
         let lineD = 'M ' + pts[0].x + ' ' + pts[0].y.toFixed(1);
         for (let i = 0; i < pts.length - 1; i++) {
@@ -2194,10 +2024,8 @@
           '<defs>' +
             '<linearGradient id="tGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2f3f5" stop-opacity="0.14"/><stop offset="100%" stop-color="#f2f3f5" stop-opacity="0"/></linearGradient>' +
             '<linearGradient id="rGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#56ccf2"/><stop offset="100%" stop-color="#2c7da0" stop-opacity="0.72"/></linearGradient>' +
-          '</defs>';
-
-        /* 基準參考線 + 跨日虛線 + 轉雨引導線 */
-        body += '<line x1="8" y1="' + barBase + '" x2="' + (W - 8) + '" y2="' + barBase + '" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
+          '</defs>' +
+          '<line x1="8" y1="' + barBase + '" x2="' + (W - 8) + '" y2="' + barBase + '" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
 
         pts.forEach((p, i) => {
           if (i > 0 && p.h.hhmm === '00:00') {
@@ -2205,13 +2033,10 @@
             body += '<line x1="' + mx + '" y1="18" x2="' + mx + '" y2="' + (H - 4) + '" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 3"/>';
             body += '<text x="' + (p.x - step / 2 + 4).toFixed(1) + '" y="14" fill="#949aa6" font-size="9.5" font-weight="700">明日</text>';
           }
-          if (i === onsetIdx) {
-            body += '<line x1="' + p.x + '" y1="22" x2="' + p.x + '" y2="' + barBase + '" stroke="rgba(229,169,60,0.34)" stroke-width="1" stroke-dasharray="2 2"/>';
-          }
+          if (i === onsetIdx) body += '<line x1="' + p.x + '" y1="22" x2="' + p.x + '" y2="' + barBase + '" stroke="rgba(229,169,60,0.34)" stroke-width="1" stroke-dasharray="2 2"/>';
         });
 
-        body += '<path d="' + areaD + '" fill="url(#tGrad)"/>';
-        body += '<path d="' + lineD + '" fill="none" stroke="#d4d8e0" stroke-width="1.8" stroke-linecap="round"/>';
+        body += '<path d="' + areaD + '" fill="url(#tGrad)"/><path d="' + lineD + '" fill="none" stroke="#d4d8e0" stroke-width="1.8" stroke-linecap="round"/>';
 
         pts.forEach((p, i) => {
           const h = p.h, isWet = h.pop >= 40;
@@ -2224,20 +2049,13 @@
           body += '<text x="' + p.x + '" y="14" text-anchor="middle" fill="' + lCol + '" font-size="10.5" font-weight="' + (i === 0 || i === onsetIdx ? '700' : '500') + '">' + h.label + '</text>';
           body += '<text x="' + p.x + '" y="' + (p.y - 8).toFixed(1) + '" text-anchor="middle" fill="#f2f3f5" font-size="12" font-weight="600">' + h.temp + '°</text>';
           body += '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="' + (i === 0 ? '3.5' : '2.2') + '" fill="' + (i === 0 ? '#f2f3f5' : '#949aa6') + '" stroke="#101217" stroke-width="1.4"/>';
-
-          /* 有感雨量直接標註在柱頂 */
-          if (h.mmAvg >= 0.2) {
-            body += '<text x="' + p.x + '" y="' + (by - 4) + '" text-anchor="middle" fill="#949aa6" font-size="9.5" font-weight="600">' + h.mmAvg.toFixed(1) + '</text>';
-          }
+          if (h.mmAvg >= 0.2) body += '<text x="' + p.x + '" y="' + (by - 4) + '" text-anchor="middle" fill="#949aa6" font-size="9.5" font-weight="600">' + h.mmAvg.toFixed(1) + '</text>';
           body += '<rect x="' + (p.x - 8) + '" y="' + by + '" width="16" height="' + bh + '" rx="3.5" fill="' + bFill + '"/>';
           body += '<text x="' + p.x + '" y="151" text-anchor="middle" fill="' + pCol + '" font-size="10.5" font-weight="' + (isWet ? '700' : '500') + '">' + h.pop + '%</text>';
         });
         svg.innerHTML = body;
       }
 
-      /* =========================================================
-         9. 1.25km 雷達畫布（含 N/E/S/W 刻度 + 真實周邊地標 + 靶心 + 風向）
-      ========================================================= */
       function dbzColor(v) {
         if (v < 10) return 'rgba(15,23,42,0)';
         if (v < 20) return 'rgba(78,168,222,0.48)';
@@ -2248,9 +2066,8 @@
         return 'rgba(192,132,252,0.98)';
       }
 
-      function drawLocalRadarCanvas(city, radarSl, windDir) {
-        const cv = document.getElementById('localRadarCanvas');
-        const meta = document.getElementById('localRadarMeta');
+      function drawRadarCanvas(cvId, city, radarSl, windDir, isMini) {
+        const cv = document.getElementById(cvId);
         if (!cv || !cv.getContext) return;
         const ctx = cv.getContext('2d');
         const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
@@ -2260,159 +2077,137 @@
 
         if (!radarSl || !Array.isArray(radarSl.mini_grid)) {
           ctx.fillStyle = '#5b616e';
-          ctx.font = '12px sans-serif';
+          ctx.font = isMini ? '600 18px sans-serif' : '12px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('尚未載入 1.25km 雲端雷達切片', cx, cy - 8);
-          ctx.fillText('可先切換右側「Windy 動態」檢視', cx, cy + 12);
-          meta.textContent = '待 GitHub Actions 完成切片';
+          ctx.fillText('等待雲端切片', cx, cy - 6);
+          ctx.font = isMini ? '14px sans-serif' : '11px sans-serif';
+          ctx.fillText('可點右側 Windy', cx, cy + 18);
           return;
         }
 
-        const n = radarSl.mini_grid.length, cellPx = W / n;
-        const cellKm = radarSl.cell_km || 1.39;
-        const pxPerKm = cellPx / cellKm;
-
-        /* 繪製 1.25 km 回波像素 */
+        const n = radarSl.mini_grid.length, cellPx = W / n, cellKm = radarSl.cell_km || 1.39, pxPerKm = cellPx / cellKm;
         for (let r = 0; r < n; r++) {
           for (let c = 0; c < n; c++) {
             const v = radarSl.mini_grid[r][c] || 0;
-            if (v >= 10) {
-              ctx.fillStyle = dbzColor(v);
-              ctx.fillRect(c * cellPx, r * cellPx, cellPx + 0.5, cellPx + 0.5);
-            }
+            if (v >= 10) { ctx.fillStyle = dbzColor(v); ctx.fillRect(c * cellPx, r * cellPx, cellPx + 0.5, cellPx + 0.5); }
           }
         }
 
-        /* 淡色十字座標與 N/E/S/W 方位刻字 */
-        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(cx, 14); ctx.lineTo(cx, H - 14); ctx.moveTo(14, cy); ctx.lineTo(W - 14, cy); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+        ctx.lineWidth = isMini ? 1.5 : 1;
+        ctx.beginPath(); ctx.moveTo(cx, 16); ctx.lineTo(cx, H - 16); ctx.moveTo(16, cy); ctx.lineTo(W - 16, cy); ctx.stroke();
 
-        ctx.fillStyle = 'rgba(148,154,166,0.65)';
-        ctx.font = '600 10px sans-serif';
+        ctx.fillStyle = 'rgba(148,154,166,0.75)';
+        ctx.font = isMini ? '700 16px sans-serif' : '600 10px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('N', cx, 11);
-        ctx.fillText('S', cx, H - 3);
-        ctx.textAlign = 'left'; ctx.fillText('W', 4, cy + 3);
-        ctx.textAlign = 'right'; ctx.fillText('E', W - 4, cy + 3);
+        ctx.fillText('N', cx, isMini ? 16 : 11);
+        ctx.fillText('S', cx, H - (isMini ? 5 : 3));
+        ctx.textAlign = 'left'; ctx.fillText('W', isMini ? 6 : 4, cy + (isMini ? 5 : 3));
+        ctx.textAlign = 'right'; ctx.fillText('E', W - (isMini ? 6 : 4), cy + (isMini ? 5 : 3));
 
-        /* 5 km 虛線圈與 10 km 實線圈 */
         [5, 10].forEach(km => {
           ctx.beginPath();
           ctx.arc(cx, cy, km * pxPerKm, 0, Math.PI * 2);
-          ctx.strokeStyle = km === 5 ? 'rgba(242,243,245,0.34)' : 'rgba(255,255,255,0.14)';
-          ctx.lineWidth = km === 5 ? 1.2 : 1;
-          ctx.setLineDash(km === 5 ? [4, 3] : []);
+          ctx.strokeStyle = km === 5 ? 'rgba(242,243,245,0.38)' : 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = km === 5 ? (isMini ? 2 : 1.2) : (isMini ? 1.4 : 1);
+          ctx.setLineDash(km === 5 ? (isMini ? [6, 5] : [4, 3]) : []);
           ctx.stroke();
           ctx.setLineDash([]);
-          ctx.fillStyle = 'rgba(148,154,166,0.75)';
-          ctx.font = '10px sans-serif';
-          ctx.textAlign = 'left';
-          ctx.fillText(km + 'km', cx + km * pxPerKm - 24, cy - 4);
+          if (!isMini) {
+            ctx.fillStyle = 'rgba(148,154,166,0.75)';
+            ctx.font = '10px sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(km + 'km', cx + km * pxPerKm - 24, cy - 4);
+          }
         });
 
-        /* 周邊真實地標點投影（板橋、土城、鶯歌、樹林、中和等） */
-        const kmPerDegLat = 111.0;
-        const kmPerDegLon = 111.0 * Math.cos(city.lat * Math.PI / 180);
-        LANDMARKS.forEach(lm => {
-          const dist = haversineKm(city.lat, city.lon, lm.lat, lm.lon);
-          if (dist < 1.8 || dist > 14.2) return;
-          const dxPx = (lm.lon - city.lon) * kmPerDegLon * pxPerKm;
-          const dyPx = -(lm.lat - city.lat) * kmPerDegLat * pxPerKm;
-          const lx = cx + dxPx, ly = cy + dyPx;
-          if (lx < 20 || lx > W - 20 || ly < 18 || ly > H - 14) return;
-          ctx.beginPath(); ctx.arc(lx, ly, 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(242,243,245,0.75)'; ctx.fill();
-          ctx.font = '600 10px sans-serif';
+        /* 周邊真實地標（迷你畫布只標最近 4 個避免擁擠，放大畫布標全部） */
+        const kmLat = 111.0, kmLon = 111.0 * Math.cos(city.lat * Math.PI / 180);
+        const nearbyLm = LANDMARKS
+          .map(lm => ({ lm: lm, dist: haversineKm(city.lat, city.lon, lm.lat, lm.lon) }))
+          .filter(x => x.dist >= 1.8 && x.dist <= 13.8)
+          .sort((a, b) => a.dist - b.dist);
+        const showLm = isMini ? nearbyLm.slice(0, 4) : nearbyLm;
+
+        showLm.forEach(({ lm }) => {
+          const lx = cx + (lm.lon - city.lon) * kmLon * pxPerKm;
+          const ly = cy - (lm.lat - city.lat) * kmLat * pxPerKm;
+          if (lx < 24 || lx > W - 24 || ly < 24 || ly > H - 16) return;
+          ctx.beginPath(); ctx.arc(lx, ly, isMini ? 3.5 : 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(242,243,245,0.8)'; ctx.fill();
+          ctx.font = isMini ? '700 16px sans-serif' : '600 10px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillStyle = 'rgba(242,243,245,0.82)';
-          ctx.fillText(lm.name, lx, ly - 5);
+          ctx.fillStyle = 'rgba(242,243,245,0.86)';
+          ctx.fillText(lm.name, lx, ly - (isMini ? 7 : 5));
         });
 
-        /* 風向來源箭頭（山吹黃，箭頭指向你家） */
         if (typeof windDir === 'number' && !isNaN(windDir)) {
           const rad = (windDir - 90) * Math.PI / 180;
-          const rOut = 10.6 * pxPerKm, rIn = 6.4 * pxPerKm;
+          const rOut = 10.6 * pxPerKm, rIn = 6.2 * pxPerKm;
           const x1 = cx + Math.cos(rad) * rOut, y1 = cy + Math.sin(rad) * rOut;
           const x2 = cx + Math.cos(rad) * rIn,  y2 = cy + Math.sin(rad) * rIn;
           ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-          ctx.strokeStyle = '#e5a93c'; ctx.lineWidth = 2; ctx.stroke();
-          const a = Math.atan2(y2 - y1, x2 - x1);
+          ctx.strokeStyle = '#e5a93c'; ctx.lineWidth = isMini ? 3.4 : 2; ctx.stroke();
+          const a = Math.atan2(y2 - y1, x2 - x1), hl = isMini ? 11 : 7;
           ctx.beginPath();
           ctx.moveTo(x2, y2);
-          ctx.lineTo(x2 - 7 * Math.cos(a - 0.48), y2 - 7 * Math.sin(a - 0.48));
-          ctx.lineTo(x2 - 7 * Math.cos(a + 0.48), y2 - 7 * Math.sin(a + 0.48));
+          ctx.lineTo(x2 - hl * Math.cos(a - 0.48), y2 - hl * Math.sin(a - 0.48));
+          ctx.lineTo(x2 - hl * Math.cos(a + 0.48), y2 - hl * Math.sin(a + 0.48));
           ctx.closePath(); ctx.fillStyle = '#e5a93c'; ctx.fill();
         }
 
-        /* 中心生活點靶心 */
-        ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(cx, cy, isMini ? 6.5 : 4, 0, Math.PI * 2);
         ctx.fillStyle = '#f2f3f5'; ctx.fill();
-        ctx.strokeStyle = '#4ea8de'; ctx.lineWidth = 2; ctx.stroke();
-
-        meta.innerHTML = '<span>' + esc(city.name) + ' 頭頂 <strong>' + radarSl.overhead_dbz + ' dBZ</strong> · 5km <strong>' + radarSl.max_5km_dbz + ' dBZ</strong></span><span>' + (radarSl.obs || '') + ' 切片</span>';
+        ctx.strokeStyle = '#4ea8de'; ctx.lineWidth = isMini ? 3 : 2; ctx.stroke();
       }
 
       /* =========================================================
-         10. 全畫面與底部滑出抽屜渲染
+         9. 全畫面直滑渲染
       ========================================================= */
       const fmt24 = ts => new Date(ts).toLocaleTimeString('zh-TW', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hour12: false });
       function relTime(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? '剛剛' : (m < 60 ? (m + '分前') : fmt24(ts)); }
 
-      function renderDock() {
-        document.getElementById('dockCities').innerHTML = cities.map(c =>
-          '<button class="dcity' + (c.id === activeId ? ' active' : '') + '" data-city="' + c.id + '" type="button">' +
+      function renderTabs() {
+        document.getElementById('cityTabs').innerHTML = cities.map(c =>
+          '<button class="ctab' + (c.id === activeId ? ' active' : '') + '" data-city="' + c.id + '" type="button">' +
           '<span>' + esc(c.name) + '</span>' + (c.pinned ? '' : '<span class="del-x" data-del="' + c.id + '">✕</span>') + '</button>'
         ).join('');
         document.getElementById('gpsBanner').classList.toggle('hidden', activeId !== 'loc_current' || !lastGps);
       }
 
-      function renderDetailSheet() {
-        const sheet = document.getElementById('detailSheet');
-        if (!openSheetKind) { sheet.classList.add('hidden'); return; }
-        sheet.classList.remove('hidden');
+      function renderRadarExpand(city, radarSl, windDir) {
+        document.querySelectorAll('#radarQuickBtns .rq-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-rexp') === radarExpand));
+        const box = document.getElementById('radarExpandBox');
+        if (!radarExpand) { box.classList.add('hidden'); return; }
+        box.classList.remove('hidden');
 
-        const titles = { models: '6 家模型即時比對', stations: '方圓 5 km 實體測站與上風監控', radar: '1.25 km 雷達與動態回波', learn: '自動對帳學習與手動修正' };
-        document.getElementById('detailTitle').textContent = titles[openSheetKind] || '詳情';
-        ['models', 'stations', 'radar', 'learn'].forEach(k => {
-          document.getElementById('view' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('hidden', openSheetKind !== k);
-        });
+        document.getElementById('expBigWrap').classList.toggle('hidden', radarExpand !== 'big');
+        document.getElementById('expWindyWrap').classList.toggle('hidden', radarExpand !== 'windy');
+        document.getElementById('expCwaWrap').classList.toggle('hidden', radarExpand !== 'cwaimg');
 
-        if (openSheetKind === 'radar') {
-          const city = cities.find(c => c.id === activeId) || cities[0];
-          const rSl = getFreshCloudRadar(city);
-          const rCwa = getCwaSummary(city);
-          const rAux = wxCache[city.id] && wxCache[city.id].aux && wxCache[city.id].aux.current;
-          const wDir = (rCwa && rCwa.nearestWx && rCwa.nearestWx.st.windDir !== null) ? rCwa.nearestWx.st.windDir : (rAux ? rAux.wind_direction_10m : null);
-
-          document.querySelectorAll('#radarSeg .seg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-rm') === radarTab));
-          document.getElementById('localRadarWrap').classList.toggle('hidden', radarTab !== 'local');
-          document.getElementById('windyRadarWrap').classList.toggle('hidden', radarTab !== 'windy');
-          document.getElementById('cwaImgWrap').classList.toggle('hidden', radarTab !== 'cwaimg');
-
-          if (radarTab === 'local') {
-            drawLocalRadarCanvas(city, rSl, wDir);
-          } else if (radarTab === 'windy') {
-            const f = document.getElementById('radarFrame');
-            const la = radarCorridor ? 24.975 : (city.lat + 0.015), lo = radarCorridor ? 121.418 : city.lon, zm = radarCorridor ? 10 : 11;
-            const k = (radarCorridor ? 'cor' : city.id) + '_' + zm;
-            if (f.getAttribute('data-k') !== k) {
-              f.setAttribute('data-k', k);
-              f.src = 'https://embed.windy.com/embed2.html?lat=' + la.toFixed(4) + '&lon=' + lo.toFixed(4) + '&detailLat=' + city.lat.toFixed(4) + '&detailLon=' + city.lon.toFixed(4) + '&width=440&height=300&zoom=' + zm + '&level=surface&overlay=radar&product=radar&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
-            }
-            document.getElementById('radarLoc').textContent = radarCorridor ? '雙城：三峽–板橋' : ('中心：' + city.name);
-            document.getElementById('btnRadarMode').textContent = radarCorridor ? '近距中心' : '雙城視野';
-          } else if (radarTab === 'cwaimg') {
-            const img = document.getElementById('cwaImgEl'), meta = document.getElementById('cwaImgMeta');
-            const url = cloudRadar && cloudRadar.radar_img_url;
-            if (url) {
-              img.src = url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000);
-              img.classList.remove('hidden');
-              meta.innerHTML = '<span>氣象署官方雷達圖（' + ((cloudRadar.obs_time || '').slice(11, 16) || '最新') + '）</span><a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer" style="color:var(--ai);font-weight:700">官網 ↗</a>';
-            } else {
-              img.classList.add('hidden');
-              meta.innerHTML = '<span>待雲端排程抓圖</span><a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer" style="color:var(--ai);font-weight:700">直開官方雷達 ↗</a>';
-            }
+        if (radarExpand === 'big') {
+          drawRadarCanvas('radarBigCanvas', city, radarSl, windDir, false);
+          document.getElementById('expBigMeta').textContent = radarSl ? (city.name + ' 1.25km 放大切片（' + (radarSl.obs || '最新') + '）') : '待雲端 1.25km 切片';
+        } else if (radarExpand === 'windy') {
+          const f = document.getElementById('radarFrame');
+          const la = radarCorridor ? 24.975 : (city.lat + 0.015), lo = radarCorridor ? 121.418 : city.lon, zm = radarCorridor ? 10 : 11;
+          const k = (radarCorridor ? 'cor' : city.id) + '_' + zm;
+          if (f.getAttribute('data-k') !== k) {
+            f.setAttribute('data-k', k);
+            f.src = 'https://embed.windy.com/embed2.html?lat=' + la.toFixed(4) + '&lon=' + lo.toFixed(4) + '&detailLat=' + city.lat.toFixed(4) + '&detailLon=' + city.lon.toFixed(4) + '&width=440&height=280&zoom=' + zm + '&level=surface&overlay=radar&product=radar&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
+          }
+          document.getElementById('radarLoc').textContent = radarCorridor ? '雙城：三峽–板橋' : ('中心：' + city.name);
+          document.getElementById('btnRadarMode').textContent = radarCorridor ? '近距中心' : '雙城視野';
+        } else if (radarExpand === 'cwaimg') {
+          const img = document.getElementById('cwaImgEl'), meta = document.getElementById('cwaImgMeta');
+          const url = cloudRadar && cloudRadar.radar_img_url;
+          if (url) {
+            img.src = url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000);
+            img.classList.remove('hidden');
+            meta.textContent = '氣象署官方雷達回波圖（' + ((cloudRadar.obs_time || '').slice(11, 16) || '最新') + '）';
+          } else {
+            img.classList.add('hidden');
+            meta.textContent = '待雲端排程抓圖，可點右側直連官網';
           }
         }
       }
@@ -2420,7 +2215,6 @@
       function renderAll() {
         const city = cities.find(c => c.id === activeId) || cities[0];
         const b = wxCache[city.id], hasK = !!getCwaKey();
-        document.getElementById('topCityName').textContent = city.name;
         document.getElementById('cwaPip').className = 'cwa-pip' + (!hasK ? '' : (cwaCache.ok ? ' ok' : (cwaCache.err ? ' err' : '')));
 
         if (!b) return;
@@ -2430,7 +2224,7 @@
         const auxCur = b.aux && b.aux.current ? b.aux.current : null;
         const radarSl = getFreshCloudRadar(city);
 
-        /* 1. 動態微光氛圍 */
+        /* 1. 動態微光 */
         const effTemp = wx ? wx.temp : cons.temp;
         const isDay = auxCur ? auxCur.is_day === 1 : (new Date().getHours() >= 6 && new Date().getHours() < 18);
         let atmo = isDay ? 'clear-day' : 'clear-night';
@@ -2440,7 +2234,7 @@
         else if (cons.icon === 'cloudy' || cons.icon === 'trace') atmo = 'cloudy';
         document.body.setAttribute('data-atmo', atmo);
 
-        /* 2. 物理重算 + 直覺生活判讀 */
+        /* 2. 物理重算 + 生活翻譯 */
         const realTemp = wx ? wx.temp : cons.temp;
         const realHum  = (wx && wx.hum !== null) ? wx.hum : (auxCur && typeof auxCur.relative_humidity_2m === 'number' ? Math.round(auxCur.relative_humidity_2m) : null);
         const realWindMs = (wx && wx.windSpeed !== null) ? wx.windSpeed : (auxCur && typeof auxCur.wind_speed_10m === 'number' ? auxCur.wind_speed_10m / 3.6 : 1.5);
@@ -2448,8 +2242,9 @@
         const feelsCalc = calcApparentTemp(realTemp, realHum, realWindMs);
         const dewCalc   = calcDewPoint(realTemp, realHum);
         const gustBft   = msToBeaufort(Math.max(realWindMs, realGustMs));
+        const windDir   = (wx && wx.windDir !== null) ? wx.windDir : (auxCur ? auxCur.wind_direction_10m : null);
 
-        /* 3. 官方特報收斂成精簡膠囊 */
+        /* 3. 特報膠囊 */
         const cKeyW = inferCounty(city);
         const warnMap = Object.keys(liveWarnings).length ? liveWarnings : ((cloudRadar && cloudRadar.warnings) || {});
         currentActiveWarns = warnMap[cKeyW] || warnMap[cKeyW.replace('臺', '台')] || [];
@@ -2459,7 +2254,7 @@
           wpEl.classList.remove('hidden');
         } else wpEl.classList.add('hidden');
 
-        /* 4. 頂部實測資訊與雙城對照 */
+        /* 4. 實測來源與雙城對照 */
         const isStale = (Date.now() - b.ts) > 20 * 60000;
         const srcEl = document.getElementById('heroSrc');
         if (cwa) {
@@ -2483,7 +2278,7 @@
           document.getElementById('othCond').textContent = (oCwa && oCwa.status === 'wet') ? '實測雨' : oC.shortCond;
         }
 
-        /* 5. 主溫度（日式整數主角＋淡化小數） */
+        /* 5. 主溫度 */
         if (wx) {
           const parts = wx.temp.toFixed(1).split('.');
           document.getElementById('heroTemp').innerHTML = '<span class="t-int">' + parts[0] + '</span><span class="t-dec">.' + parts[1] + '</span><span class="t-deg">°</span>';
@@ -2491,7 +2286,7 @@
           document.getElementById('heroTemp').innerHTML = '<span class="t-int">' + cons.temp + '</span><span class="t-deg">°</span>';
         }
 
-        /* 6. 唯一行動決策引導條（內含未來 6h 轉雨 / 8h 驟降溫 / 頭頂 dBZ / 上風處預警） */
+        /* 6. 唯一行動決策引導 */
         const next6 = cons.hourly.slice(1, 7), next8 = cons.hourly.slice(1, 9);
         const soonRainHr = next6.find(h => h.pop >= 60) || next6.find(h => h.isRain && h.pop >= 50);
         const maxPop6 = next6.length ? Math.max(...next6.map(h => h.pop)) : 0;
@@ -2566,99 +2361,7 @@
         mw.className = 'm-v' + (gustBft >= 6 ? ' warn' : '');
         document.getElementById('hWind').textContent = windHint(gustBft);
 
-        /* 8. 4 格儀表入口摘要 */
-        const dvM = document.getElementById('dvModels');
-        dvM.textContent = cons.rCnt + '/' + cons.tot + ' 看雨';
-        dvM.className = 'inst-v ' + (cons.rCnt >= 3 ? 'wet' : (cons.rCnt > 0 ? 'warn' : 'ok'));
-
-        const dvS = document.getElementById('dvStations');
-        if (!hasK) { dvS.textContent = '未設定'; dvS.className = 'inst-v warn'; }
-        else if (cwaCache.loading) { dvS.textContent = '連線中'; dvS.className = 'inst-v'; }
-        else if (!cwaCache.ok || !cwa) { dvS.textContent = '異常'; dvS.className = 'inst-v warn'; }
-        else { dvS.textContent = cwa.max10.toFixed(1) + ' mm'; dvS.className = 'inst-v ' + (cwa.status === 'wet' ? 'wet' : (cwa.status === 'recent' ? 'warn' : 'ok')); }
-
-        const dvR = document.getElementById('dvRadar');
-        if (radarSl) {
-          const topD = Math.max(radarSl.overhead_dbz, radarSl.max_5km_dbz);
-          dvR.textContent = topD + ' dBZ';
-          dvR.className = 'inst-v ' + (topD >= 30 ? 'wet' : (topD >= 18 ? 'warn' : 'ok'));
-        } else { dvR.textContent = '動態圖'; dvR.className = 'inst-v'; }
-
-        const rec = getLearn(city.id);
-        const cWCity = cloudWeights && cloudWeights.cities && cloudWeights.cities[city.id];
-        const cloudAutoCnt = (cWCity && cWCity.autoCount) || 0;
-        const dvL = document.getElementById('dvLearn');
-        dvL.textContent = (rec.count + cloudAutoCnt) + ' 筆';
-        dvL.className = 'inst-v' + ((autoEnabled && hasK) || cloudAutoCnt > 0 ? ' ok' : '');
-
-        /* 9. 預先填入 Bottom Sheet 四個視圖內容 */
-        document.getElementById('modelsGrid').innerHTML = b.models.map(m => {
-          const mCls = m.cur.state === 'rain' ? '' : (m.cur.state === 'trace' ? ' trace' : ' dry');
-          const tCls = m.ai ? ' ai' : (m.hi ? ' hi' : '');
-          return '<div class="m-cell' + (m.cur.state === 'rain' ? ' is-rain' : '') + (m.ai ? ' is-ai' : '') + '">' +
-            '<div class="m-head"><span class="m-name">' + m.name + '</span><span class="m-tag' + tCls + '">' + m.res + '</span></div>' +
-            wxIcon(m.cur.icon, 20) + '<div class="m-temp">' + Math.round(m.cur.temp) + '°</div>' +
-            '<div class="m-mm' + mCls + '">' + formatMm(m.cur.mm, m.cur.state) + '</div></div>';
-        }).join('');
-
-        const uwNote = document.getElementById('upwindNote');
-        if (upwind || radarSl) {
-          const rBadge = radarSl ? (' · 頭頂 ' + radarSl.overhead_dbz + ' dBZ') : '';
-          if (upwind && upwind.active) {
-            const det = upwind.source === 'station' ? (esc(upwind.stationName) + ' ' + upwind.p10.toFixed(1) + 'mm') : (upwind.dbz + ' dBZ');
-            uwNote.innerHTML = '<span>上風' + upwind.compass + '方' + rBadge + '</span><strong>' + det + '</strong>';
-          } else if (upwind) {
-            uwNote.innerHTML = '<span>上風' + upwind.compass + '方雙圈 (2–18km)' + rBadge + '</span><strong>' + upwind.checked + ' 站無雨</strong>';
-          } else {
-            uwNote.innerHTML = '<span>1.25km 雷達切片</span><strong>頭頂 ' + radarSl.overhead_dbz + ' dBZ</strong>';
-          }
-          uwNote.classList.remove('hidden');
-        } else uwNote.classList.add('hidden');
-
-        document.getElementById('cwaPromptBox').classList.toggle('hidden', hasK);
-        document.getElementById('cwaErrBox').classList.toggle('hidden', !hasK || cwaCache.loading || cwaCache.ok);
-        if (cwaCache.err) document.getElementById('cwaErrTxt').textContent = cwaCache.err;
-        document.getElementById('stGrid').innerHTML = (cwa && cwa.stations) ? cwa.stations.map(x => {
-          const s = x.st, w = s.p10 >= 0.5, r = !w && (s.p10 > 0 || s.p1h >= 0.5);
-          return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub">10分 · 1h ' + s.p1h.toFixed(1) + '</div></div>';
-        }).join('') : '';
-
-        /* 學習視圖 */
-        const pend = snaps.filter(s => s && !s.graded && s.cityId === city.id && Date.now() <= s.targetMs + 110 * 60000);
-        const cldPend = (cWCity && cWCity.pendingCount) || 0;
-        const ar = document.getElementById('autoRow'), atBtn = document.getElementById('btnAutoToggle');
-        if (!hasK) {
-          ar.classList.add('off'); document.getElementById('autoT1').textContent = '自動對帳：需設定氣象署';
-          document.getElementById('autoT2').textContent = '綁定免費授權碼後自動批改 3h/6h 預報';
-          atBtn.textContent = '去設定'; atBtn.className = 'pill-switch off';
-        } else if (autoEnabled) {
-          ar.classList.remove('off'); document.getElementById('autoT1').textContent = '延遲對帳學習：自動運作中';
-          document.getElementById('autoT2').textContent = '雲端 ' + cloudAutoCnt + ' 筆 ＋ 本機 ' + rec.autoCount + ' 筆 · 待批改 ' + (pend.length + cldPend) + ' 張';
-          atBtn.textContent = '開啟中'; atBtn.className = 'pill-switch';
-        } else {
-          ar.classList.add('off'); document.getElementById('autoT1').textContent = '延遲對帳學習：已暫停';
-          document.getElementById('autoT2').textContent = '目前僅採計下方手動 2 倍修正';
-          atBtn.textContent = '已暫停'; atBtn.className = 'pill-switch off';
-        }
-        const aCh = inCooldown(city.id) && rec.last ? rec.last.choice : null;
-        const fbMeta = [['dry', 'sun', '沒下雨/晴'], ['drizzle', 'trace', '陰天微飄'], ['rain', 'drizzle', '正在下雨']];
-        document.querySelectorAll('#fbGrid .fb-btn').forEach((btn, i) => {
-          const sel = aCh === fbMeta[i][0];
-          btn.classList.toggle('selected', sel);
-          btn.innerHTML = wxIcon(fbMeta[i][1], 14) + '<span>' + fbMeta[i][2] + (sel ? ' ✓' : '') + '</span>';
-        });
-        document.getElementById('learnList').innerHTML = MODELS.map(m => {
-          const s = getCombinedScore(city.id, m.id);
-          const pct = s.total > 0.05 ? Math.round((s.hits / s.total) * 100) : 50;
-          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '溫/中期';
-          return '<div class="learn-row"><span>' + m.name + ' ' + m.res + '</span><div class="lbar-bg"><div class="lbar-fg" style="width:' + pct + '%"></div></div><span style="text-align:right;font-weight:700">' + (s.total > 0.05 ? pct + '%' : '預設') + '</span><span style="text-align:right;color:var(--t2);font-weight:700">' + wTxt + '</span></div>';
-        }).join('');
-        const mergedLogs = ((cWCity && cWCity.logs) || []).concat(rec.logs || []).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 6);
-        document.getElementById('learnLogs').innerHTML = mergedLogs.length
-          ? ('<div style="font-weight:700;color:var(--t1);margin-bottom:4px">最近自動對帳紀錄（✓命中 △微偏 ✗誤判）</div>' + mergedLogs.map(x => '<div>' + esc(x.text) + '</div>').join(''))
-          : '雲端與本機會於 3h／6h 後自動比對氣象署 1 小時實測，只考關鍵降雨與誤報局，舊分採 0.95 衰減隨季節適應。';
-
-        /* 10. 今日 24 小時 SVG + 官方 3 小時直接攤開 */
+        /* 8. 今日 24 小時 SVG + 官方 3 小時直接攤開 */
         const rHrs = cons.hourly.filter(h => h.isRain).length;
         const hSub = document.getElementById('hourlySub');
         if (rHrs === 0) { hSub.textContent = '24 小時內無明顯降雨'; hSub.className = 'sec-sub'; }
@@ -2711,7 +2414,98 @@
           }
         }
 
-        /* 11. 未來 7 天 */
+        /* 9. 一條龍同屏交叉比對：5km 實測 × 1.25km 雷達 × 6 家模型 */
+        const uwSum = document.getElementById('upwindSummary');
+        if (upwind) {
+          uwSum.innerHTML = upwind.active
+            ? ('上風' + upwind.compass + '方 <strong>有雨帶</strong>')
+            : ('上風' + upwind.compass + '方 2–18km · <strong>' + upwind.checked + ' 站無雨</strong>');
+        } else uwSum.textContent = hasK ? (cwaCache.ok ? '已連線' : '連線中...') : '未設定';
+
+        document.getElementById('cwaPromptBox').classList.toggle('hidden', hasK);
+        document.getElementById('cwaErrBox').classList.toggle('hidden', !hasK || cwaCache.loading || cwaCache.ok);
+        if (cwaCache.err) document.getElementById('cwaErrTxt').textContent = cwaCache.err;
+        document.getElementById('stGrid').innerHTML = (cwa && cwa.stations) ? cwa.stations.map(x => {
+          const s = x.st, w = s.p10 >= 0.5, r = !w && (s.p10 > 0 || s.p1h >= 0.5);
+          return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub">10分 · 1h ' + s.p1h.toFixed(1) + '</div></div>';
+        }).join('') : '';
+
+        /* 1.25km 常駐並排雷達卡 */
+        drawRadarCanvas('radarMiniCanvas', city, radarSl, windDir, true);
+        const rObs = document.getElementById('radarObsMeta');
+        const rsOv = document.getElementById('rsOverhead'), rsM5 = document.getElementById('rsMax5'), rsN = document.getElementById('rsNote');
+        if (radarSl) {
+          rObs.textContent = (radarSl.obs || '最新') + ' 切片';
+          rsOv.textContent = radarSl.overhead_dbz + ' dBZ';
+          rsOv.className = 'rs-v ' + (radarSl.overhead_dbz >= 30 ? 'wet' : (radarSl.overhead_dbz >= 18 ? 'warn' : 'ok'));
+          rsM5.textContent = radarSl.max_5km_dbz + ' dBZ';
+          rsM5.className = 'rs-v ' + (radarSl.max_5km_dbz >= 30 ? 'wet' : (radarSl.max_5km_dbz >= 18 ? 'warn' : 'ok'));
+          rsN.textContent = radarSl.max_5km_dbz >= 20
+            ? '5 km 內已有降雨回波，留意箭頭方向移入。'
+            : ('目前方圓 5 km 無明顯回波' + (upwind ? ('（' + upwind.compass + '風）') : '') + '。');
+        } else {
+          rObs.textContent = '無雲端切片';
+          rsOv.textContent = '--'; rsOv.className = 'rs-v';
+          rsM5.textContent = '--'; rsM5.className = 'rs-v';
+          rsN.textContent = '尚未讀到 1.25km 切片，可直接點下方 Windy 看動態。';
+        }
+        renderRadarExpand(city, radarSl, windDir);
+
+        /* 6 家模型緊湊比對網格 */
+        document.getElementById('modelsSummary').textContent = cons.rCnt + '/' + cons.tot + ' 高解析看雨（不含 28km AI）';
+        document.getElementById('modelsGrid').innerHTML = b.models.map(m => {
+          const mCls = m.cur.state === 'rain' ? '' : (m.cur.state === 'trace' ? ' trace' : ' dry');
+          const tCls = m.ai ? ' ai' : (m.hi ? ' hi' : '');
+          return '<div class="m-cell' + (m.cur.state === 'rain' ? ' is-rain' : '') + (m.ai ? ' is-ai' : '') + '">' +
+            '<div class="m-head"><span class="m-name">' + m.name + '</span><span class="m-tag' + tCls + '">' + m.res + '</span></div>' +
+            '<div class="m-val-row">' + wxIcon(m.cur.icon, 16) + '<span class="m-temp">' + Math.round(m.cur.temp) + '°</span></div>' +
+            '<div class="m-mm' + mCls + '">' + formatMm(m.cur.mm, m.cur.state) + '</div></div>';
+        }).join('');
+
+        /* 退居二線的雲端學習一行與原地折疊內容 */
+        const rec = getLearn(city.id);
+        const cWCity = cloudWeights && cloudWeights.cities && cloudWeights.cities[city.id];
+        const cloudAutoCnt = (cWCity && cWCity.autoCount) || 0;
+        const totLrn = rec.count + cloudAutoCnt;
+        document.getElementById('learnLineTxt').innerHTML = '雲端自動學習：<strong>' + totLrn + ' 筆</strong>' + (cloudAutoCnt > 0 ? '（24h運作中）' : '（累積中）');
+        document.getElementById('learnLineArrow').textContent = learnOpen ? '收合 ▴' : '明細／修正 ▾';
+        document.getElementById('learnInlineBox').classList.toggle('hidden', !learnOpen);
+
+        const pend = snaps.filter(s => s && !s.graded && s.cityId === city.id && Date.now() <= s.targetMs + 110 * 60000);
+        const cldPend = (cWCity && cWCity.pendingCount) || 0;
+        const ar = document.getElementById('autoRow'), atBtn = document.getElementById('btnAutoToggle');
+        if (!hasK) {
+          ar.classList.add('off'); document.getElementById('autoT1').textContent = '自動對帳：需設定氣象署';
+          document.getElementById('autoT2').textContent = '綁定免費授權碼後自動批改 3h/6h 預報';
+          atBtn.textContent = '去設定'; atBtn.className = 'pill-switch off';
+        } else if (autoEnabled) {
+          ar.classList.remove('off'); document.getElementById('autoT1').textContent = '延遲對帳學習：自動運作中';
+          document.getElementById('autoT2').textContent = '雲端 ' + cloudAutoCnt + ' 筆 ＋ 本機 ' + rec.autoCount + ' 筆 · 待批改 ' + (pend.length + cldPend) + ' 張';
+          atBtn.textContent = '開啟中'; atBtn.className = 'pill-switch';
+        } else {
+          ar.classList.add('off'); document.getElementById('autoT1').textContent = '延遲對帳學習：已暫停';
+          document.getElementById('autoT2').textContent = '目前僅採計下方手動 2 倍修正';
+          atBtn.textContent = '已暫停'; atBtn.className = 'pill-switch off';
+        }
+        const aCh = inCooldown(city.id) && rec.last ? rec.last.choice : null;
+        const fbMeta = [['dry', 'sun', '沒下雨/晴'], ['drizzle', 'trace', '陰天微飄'], ['rain', 'drizzle', '正在下雨']];
+        document.querySelectorAll('#fbGrid .fb-btn').forEach((btn, i) => {
+          const sel = aCh === fbMeta[i][0];
+          btn.classList.toggle('selected', sel);
+          btn.innerHTML = wxIcon(fbMeta[i][1], 14) + '<span>' + fbMeta[i][2] + (sel ? ' ✓' : '') + '</span>';
+        });
+        document.getElementById('learnList').innerHTML = MODELS.map(m => {
+          const s = getCombinedScore(city.id, m.id);
+          const pct = s.total > 0.05 ? Math.round((s.hits / s.total) * 100) : 50;
+          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '溫/中期';
+          return '<div class="learn-row"><span>' + m.name + ' ' + m.res + '</span><div class="lbar-bg"><div class="lbar-fg" style="width:' + pct + '%"></div></div><span style="text-align:right;font-weight:700">' + (s.total > 0.05 ? pct + '%' : '預設') + '</span><span style="text-align:right;color:var(--t2);font-weight:700">' + wTxt + '</span></div>';
+        }).join('');
+        const mergedLogs = ((cWCity && cWCity.logs) || []).concat(rec.logs || []).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 6);
+        document.getElementById('learnLogs').innerHTML = mergedLogs.length
+          ? ('<div style="font-weight:700;color:var(--t1);margin-bottom:4px">最近自動對帳紀錄（✓命中 △微偏 ✗誤判）</div>' + mergedLogs.map(x => '<div>' + esc(x.text) + '</div>').join(''))
+          : '雲端與本機會於 3h／6h 後自動比對氣象署 1 小時實測，只考關鍵降雨與誤報局，舊分採 0.95 衰減隨季節適應。';
+
+        /* 10. 未來 7 天 */
         const wDays = cons.daily.filter(d => d.pop >= 45).length;
         document.getElementById('weekNote').innerHTML = UI.umb + '<span>' + (wDays >= 4 ? '本週偏多雨，建議通勤常備折疊傘。' : (wDays >= 1 ? ('未來一週有 ' + wDays + ' 天降雨機率偏高，出門留意帶傘。') : '本週大致穩定，多數日子免帶傘。')) + '</span>';
 
@@ -2745,19 +2539,17 @@
             '<div class="day-exp">' + c7Html + '<div class="dd-grid">' + cells + '</div></div></div>';
         }).join('');
 
-        /* 12. 頁尾狀態 */
+        /* 11. 頁尾 */
         const okN = b.all.filter(x => x.ok).length, hasAi = b.models.some(m => m.ai);
         const fCwa = !hasK ? 'idle' : (cwaCache.loading ? 'load' : (cwaCache.ok ? 'ok' : 'fail'));
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
           '<span>·</span><span>' + (radarSl ? ('1.25km雷達 ' + radarSl.overhead_dbz + 'dBZ') : (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm')) + '</span>';
-
-        if (openSheetKind) renderDetailSheet();
       }
 
       /* =========================================================
-         11. 載入、背景喚醒更新與事件綁定
+         10. 載入、背景喚醒更新與事件綁定
       ========================================================= */
       async function loadAll(force) {
         const ico = document.querySelector('#icoRef svg');
@@ -2770,7 +2562,7 @@
           const tgts = [ac]; if (sx && !tgts.includes(sx)) tgts.push(sx); if (bq && !tgts.includes(bq)) tgts.push(bq);
           await Promise.all(tgts.map(c => fetchCity(c, force)));
           if (cwaCache.ok) { const g = gradeSnapshots(); if (g > 0) toast('自動批改 ' + g + ' 筆歷史預報'); }
-          renderDock(); renderAll();
+          renderTabs(); renderAll();
         } catch (e) { toast('連線略慢，請稍後再按更新'); }
         finally { if (ico) ico.classList.remove('spin'); }
       }
@@ -2780,15 +2572,14 @@
       });
 
       function switchCity(id) {
-        activeId = id; renderDock();
+        activeId = id; renderTabs();
         const cur = cities.find(c => c.id === activeId) || cities[0];
         if (getCwaKey()) fetchCwaForecasts(cur, false);
         if (wxCache[activeId]) renderAll();
         loadAll(false);
       }
 
-      /* 底部單手拇指操作列事件 */
-      document.getElementById('dockCities').addEventListener('click', e => {
+      document.getElementById('cityTabs').addEventListener('click', e => {
         const del = e.target.closest('[data-del]');
         if (del) {
           e.stopPropagation();
@@ -2796,48 +2587,40 @@
           cities = cities.filter(c => c.id !== id);
           setObj(K_CITIES, cities.filter(c => !c.pinned && c.id !== 'loc_current'));
           if (activeId === id) activeId = 'sanxia';
-          renderDock(); loadAll(false); return;
+          renderTabs(); loadAll(false); return;
         }
         const tab = e.target.closest('[data-city]');
         if (tab) switchCity(tab.getAttribute('data-city'));
       });
-      document.getElementById('btnDockRadar').addEventListener('click', () => {
-        const city = cities.find(c => c.id === activeId) || cities[0];
-        radarTab = getFreshCloudRadar(city) ? 'local' : 'windy';
-        openSheetKind = 'radar'; renderDetailSheet();
-      });
-      document.getElementById('btnRefresh').addEventListener('click', () => loadAll(true));
-
-      /* 4 格精密儀表入口 → Bottom Sheet */
-      document.getElementById('instStrip').addEventListener('click', e => {
-        const b = e.target.closest('[data-sheet]'); if (!b) return;
-        const k = b.getAttribute('data-sheet');
-        if (k === 'radar') {
-          const city = cities.find(c => c.id === activeId) || cities[0];
-          radarTab = getFreshCloudRadar(city) ? 'local' : 'windy';
-        }
-        openSheetKind = k; resetArmed = false;
-        document.getElementById('btnResetLearn').textContent = '重置本機學習紀錄';
-        renderDetailSheet();
-      });
-
-      const dSheet = document.getElementById('detailSheet');
-      document.getElementById('xDetail').addEventListener('click', () => { openSheetKind = null; renderDetailSheet(); });
-      dSheet.addEventListener('click', e => { if (e.target === dSheet) { openSheetKind = null; renderDetailSheet(); } });
-
-      document.getElementById('radarSeg').addEventListener('click', e => {
-        const b = e.target.closest('[data-rm]'); if (!b) return;
-        radarTab = b.getAttribute('data-rm'); renderDetailSheet();
-      });
-      document.getElementById('btnRadarMode').addEventListener('click', () => { radarCorridor = !radarCorridor; renderDetailSheet(); });
-
       document.getElementById('btnOtherCity').addEventListener('click', () => { const to = document.getElementById('btnOtherCity').getAttribute('data-to'); if (to) switchCity(to); });
+      document.getElementById('btnRefresh').addEventListener('click', () => loadAll(true));
       document.getElementById('warnPill').addEventListener('click', () => { if (currentActiveWarns.length) toast('氣象署特報：' + currentActiveWarns.join('、')); });
       document.getElementById('btnCwaRetry').addEventListener('click', () => { prefRoute = null; fetchCwa(true); });
+
+      /* 雷達原地展開/切換（點擊同一鈕收合） */
+      document.getElementById('radarQuickBtns').addEventListener('click', e => {
+        const b = e.target.closest('[data-rexp]'); if (!b) return;
+        const k = b.getAttribute('data-rexp');
+        radarExpand = (radarExpand === k) ? null : k;
+        renderAll();
+      });
+      document.getElementById('radarMiniCanvas').addEventListener('click', () => {
+        radarExpand = (radarExpand === 'big') ? null : 'big';
+        renderAll();
+      });
+      document.getElementById('btnCloseExpBig').addEventListener('click', () => { radarExpand = null; renderAll(); });
+      document.getElementById('btnRadarMode').addEventListener('click', () => { radarCorridor = !radarCorridor; renderAll(); });
+
+      /* 雲端學習原地折疊 */
+      document.getElementById('btnToggleLearn').addEventListener('click', () => {
+        learnOpen = !learnOpen; resetArmed = false;
+        document.getElementById('btnResetLearn').textContent = '重置本機學習紀錄';
+        renderAll();
+      });
       document.getElementById('fbGrid').addEventListener('click', e => { const b = e.target.closest('.fb-btn'); if (b) recordManual(activeId, b.getAttribute('data-c')); });
       document.getElementById('dayList').addEventListener('click', e => { const b = e.target.closest('.day-btn'); if (b) b.closest('.day-item').classList.toggle('open'); });
       document.getElementById('btnAutoToggle').addEventListener('click', () => {
-        if (!getCwaKey()) { openSheetKind = null; renderDetailSheet(); openCwa(); return; }
+        if (!getCwaKey()) { openCwa(); return; }
         autoEnabled = !autoEnabled; setObj(K_AUTO, { enabled: autoEnabled }); renderAll();
         toast(autoEnabled ? '已開啟延遲對帳自動學習' : '已暫停自動學習');
       });
@@ -2880,10 +2663,10 @@
         const idx = cities.findIndex(c => c.id === 'loc_current'); if (idx >= 0) cities[idx] = it; else cities.push(it);
         activeId = 'loc_current'; delete wxCache.loc_current;
         document.getElementById('gpsBannerTxt').textContent = '目前定位「' + lb + '」，要釘選成常用點嗎？';
-        renderDock(); toast('已定位至 ' + lb); loadAll(true);
+        renderTabs(); toast('已定位至 ' + lb); loadAll(true);
       });
 
-      /* 設定與釘選彈窗 */
+      /* 低頻設定彈窗 */
       const cwaM = document.getElementById('cwaModal'), addM = document.getElementById('addModal');
       function openCwa() {
         const k = getCwaKey();
@@ -2897,7 +2680,7 @@
         cwaM.classList.remove('hidden');
       }
       document.getElementById('btnCwa').addEventListener('click', openCwa);
-      document.getElementById('btnPromptCwa').addEventListener('click', () => { openSheetKind = null; renderDetailSheet(); openCwa(); });
+      document.getElementById('btnPromptCwa').addEventListener('click', openCwa);
       document.getElementById('xCwa').addEventListener('click', () => cwaM.classList.add('hidden'));
       cwaM.addEventListener('click', e => { if (e.target === cwaM) cwaM.classList.add('hidden'); });
       document.getElementById('btnSaveCwa').addEventListener('click', async () => {
@@ -2930,7 +2713,7 @@
         cities.push({ id: id, name: fn, lat: Number(p.lat.toFixed(5)), lon: Number(p.lon.toFixed(5)), elev: elev, town: p.town || '', county: p.county || '', pinned: false });
         setObj(K_CITIES, cities.filter(c => !c.pinned && c.id !== 'loc_current'));
         activeId = id; addM.classList.add('hidden'); document.getElementById('gpsName').value = '';
-        renderDock(); toast('已釘選「' + fn + '」'); loadAll(true);
+        renderTabs(); toast('已釘選「' + fn + '」'); loadAll(true);
       });
       async function doSearch() {
         const q = document.getElementById('searchInp').value.trim(), bx = document.getElementById('resList'); if (!q) return;
@@ -2953,7 +2736,7 @@
           cities.push({ id: id, name: p.name, lat: p.latitude, lon: p.longitude, elev: typeof p.elevation === 'number' ? Math.round(p.elevation) : null, county: p.admin1 || '', pinned: false });
           setObj(K_CITIES, cities.filter(c => !c.pinned && c.id !== 'loc_current'));
         }
-        activeId = id; addM.classList.add('hidden'); renderDock(); loadAll(true);
+        activeId = id; addM.classList.add('hidden'); renderTabs(); loadAll(true);
       });
 
       let tmr = null;
@@ -2961,7 +2744,7 @@
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       window.onerror = () => toast('執行發生異常，請重新整理');
 
-      renderDock(); loadAll(false);
+      renderTabs(); loadAll(false);
     })();
   </script>
 </body>

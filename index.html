@@ -1025,12 +1025,12 @@
       ];
 
       const MODELS = [
-        { id: 'jma',   name: '日本',   res: '5km',  hi: true,  ai: false, mult: 1.50, tries: ['jma_seamless', 'jma_msm'] },
-        { id: 'ecmwf', name: '歐洲',   res: '9km',  hi: true,  ai: false, mult: 1.35, tries: ['ecmwf_ifs', 'ecmwf_ifs025'] },
-        { id: 'aifs',  name: '歐洲AI', res: 'AI',   hi: true,  ai: true,  mult: 1.30, tries: ['ecmwf_aifs025', 'ecmwf_aifs025_single'] },
-        { id: 'ukmo',  name: '英國',   res: '10km', hi: false, ai: false, mult: 1.05, tries: ['ukmo_global_deterministic_10km', 'ukmo_seamless', 'gem_seamless'] },
-        { id: 'icon',  name: '德國',   res: '11km', hi: false, ai: false, mult: 1.00, tries: ['icon_seamless', 'icon_global'] },
-        { id: 'gfs',   name: '美國',   res: '13km', hi: false, ai: false, mult: 0.90, tries: ['gfs_seamless', 'gfs_global'] }
+        { id: 'jma',   name: '日本',   res: '5km',  hi: true,  ai: false, mult: 1.55, tempMult: 1.20, midMult: 1.05, tries: ['jma_seamless', 'jma_msm'] },
+        { id: 'ecmwf', name: '歐洲',   res: '9km',  hi: true,  ai: false, mult: 1.35, tempMult: 1.30, midMult: 1.25, tries: ['ecmwf_ifs', 'ecmwf_ifs025'] },
+        { id: 'aifs',  name: '歐洲AI', res: '28km', hi: false, ai: true,  mult: 0.75, tempMult: 1.25, midMult: 1.20, tries: ['ecmwf_aifs025', 'ecmwf_aifs025_single'] },
+        { id: 'ukmo',  name: '英國',   res: '10km', hi: false, ai: false, mult: 1.10, tempMult: 1.05, midMult: 1.05, tries: ['ukmo_global_deterministic_10km', 'ukmo_seamless', 'gem_seamless'] },
+        { id: 'icon',  name: '德國',   res: '11km', hi: false, ai: false, mult: 1.05, tempMult: 1.05, midMult: 1.00, tries: ['icon_seamless', 'icon_global'] },
+        { id: 'gfs',   name: '美國',   res: '13km', hi: false, ai: false, mult: 0.85, tempMult: 0.95, midMult: 0.95, tries: ['gfs_seamless', 'gfs_global'] }
       ];
 
       const CWA_3D = { '新北市': 'F-D0047-069', '臺北市': 'F-D0047-061', '台北市': 'F-D0047-061', '桃園市': 'F-D0047-005', '基隆市': 'F-D0047-049' };
@@ -1313,13 +1313,15 @@
       function decayScores(rec) {
         MODELS.forEach(m => { const s = rec.scores[m.id]; if (s && s.total > 0) { s.hits *= DECAY_FACTOR; s.total *= DECAY_FACTOR; } });
       }
-      function modelWeight(cid, mid, isShort) {
+      function modelWeight(cid, mid, mode) {
         const s = getLearn(cid).scores[mid];
         let lw = 1.0;
         if (s && s.total > 0.05) lw = Math.max(0.55, Math.min(1.65, 0.5 + ((s.hits + 1.5) / (s.total + 3.0)) * 1.15));
-        if (!isShort) return lw;
         const d = MODELS.find(m => m.id === mid);
-        return lw * (d ? d.mult : 1.0);
+        if (!d) return lw;
+        if (mode === 'temp') return d.tempMult || 1.0;
+        if (mode === true || mode === 'rainShort') return lw * (d.mult || 1.0);
+        return lw * (d.midMult || 1.0);
       }
       const inCooldown = cid => { const l = getLearn(cid).last; return !!(l && (Date.now() - l.ts) < COOLDOWN); };
 
@@ -1728,17 +1730,18 @@
       function computeConsensus(b) {
         const cid = b.city.id, ms = b.models || [], aux = b.aux, tot = ms.length;
         if (!tot) return null;
-        let ws = 0, ts = 0, erw = 0, rC = 0, tC = 0, mxM = 0, stm = false;
+        let ws = 0, tws = 0, ts = 0, erw = 0, rC = 0, tC = 0, mxM = 0, stm = false;
         const nv = { sun: 0, partly: 0, cloudy: 0 };
         ms.forEach(m => {
-          const w = m.id === 'aux' ? 1 : modelWeight(cid, m.id, true);
-          ws += w; ts += m.cur.temp * w;
+          const w = m.id === 'aux' ? 1 : modelWeight(cid, m.id, 'rainShort');
+          const tw = m.id === 'aux' ? 1 : modelWeight(cid, m.id, 'temp');
+          ws += w; tws += tw; ts += m.cur.temp * tw;
           if (m.cur.state === 'rain') { rC++; erw += w; if ((m.cur.mm || 0) > mxM) mxM = m.cur.mm; if (isStormWmo(m.cur.code)) stm = true; }
           else if (m.cur.state === 'trace') { tC++; erw += w * 0.25; nv.cloudy += w; }
           else nv[m.cur.icon] = (nv[m.cur.icon] || 0) + w;
         });
 
-        const avgT = Math.round(ts / ws);
+        const avgT = Math.round(ts / tws);
         const nowI = findNowIdx(aux && aux.hourly ? aux.hourly.time : null);
         const auxPop = (aux && aux.hourly && aux.hourly.precipitation_probability && nowI >= 0) ? aux.hourly.precipitation_probability[nowI] : null;
         const pop = calcPop(rC, tC, tot, erw / ws, auxPop, false);
@@ -1769,7 +1772,7 @@
         for (let off = 0; off < 24; off++) {
           const idx = sIdx + off; if (idx >= baseT.length) break;
           const tStr = baseT[idx];
-          let hw = 0, ht = 0, her = 0, hr = 0, htr = 0, av = 0, hMax = 0, hMin = Infinity, hSum = 0, hStm = false;
+          let hw = 0, htw = 0, ht = 0, her = 0, hr = 0, htr = 0, av = 0, hMax = 0, hMin = Infinity, hSum = 0, hStm = false;
           const dv = { sun: 0, partly: 0, cloudy: 0 };
           ms.forEach(m => {
             if (!m.hourly || !m.hourly.time) return;
@@ -1777,9 +1780,10 @@
             const tp = m.hourly.temperature_2m[mi]; if (typeof tp !== 'number') return;
             const mm = m.hourly.precipitation ? (m.hourly.precipitation[mi] || 0) : 0;
             const cd = m.hourly.weather_code ? m.hourly.weather_code[mi] : 3;
-            const w = m.id === 'aux' ? 1 : modelWeight(cid, m.id, true);
+            const w = m.id === 'aux' ? 1 : modelWeight(cid, m.id, 'rainShort');
+            const tw = m.id === 'aux' ? 1 : modelWeight(cid, m.id, 'temp');
             const st = detectPointState(mm, cd);
-            av++; hw += w; ht += tp * w; hSum += mm * w;
+            av++; hw += w; htw += tw; ht += tp * tw; hSum += mm * w;
             if (mm > hMax) hMax = mm; if (mm < hMin) hMin = mm;
             if (st === 'rain') { hr++; her += w; if (isStormWmo(cd)) hStm = true; }
             else if (st === 'trace') { htr++; her += w * 0.25; dv.cloudy += w; }
@@ -1799,7 +1803,7 @@
           }
           hourly.push({
             label: off === 0 ? '現在' : tStr.slice(11, 16),
-            temp: off === 0 ? avgT : Math.round(ht / hw),
+            temp: off === 0 ? avgT : Math.round(ht / htw),
             icon: off === 0 ? icon : hIcon,
             pop: hPop,
             mmAvg: hSum / hw,
@@ -1828,7 +1832,7 @@
         const daily = [];
         for (let i = 0; i < Math.min(7, baseD.length); i++) {
           const ds = baseD[i], dt = new Date(ds + 'T12:00:00+08:00');
-          let dw = 0, mnS = 0, mxS = 0, der = 0, dr = 0, dtr = 0, av = 0, dMax = 0, dStm = false;
+          let dw = 0, dtw = 0, mnS = 0, mxS = 0, der = 0, dr = 0, dtr = 0, av = 0, dMax = 0, dStm = false;
           const dv = { sun: 0, partly: 0, cloudy: 0 }, pm = [];
           ms.forEach(m => {
             if (!m.daily || !m.daily.time) return;
@@ -1837,8 +1841,10 @@
             if (typeof lo !== 'number' || typeof hi !== 'number') return;
             const mms = m.daily.precipitation_sum ? (m.daily.precipitation_sum[di] || 0) : 0;
             const cd = m.daily.weather_code ? m.daily.weather_code[di] : 3;
-            const st = detectDailyState(mms, cd), w = m.id === 'aux' ? 1 : modelWeight(cid, m.id, i <= 1);
-            av++; dw += w; mnS += lo * w; mxS += hi * w;
+            const st = detectDailyState(mms, cd);
+            const w = m.id === 'aux' ? 1 : modelWeight(cid, m.id, i <= 1 ? 'rainShort' : 'rainMid');
+            const tw = m.id === 'aux' ? 1 : modelWeight(cid, m.id, 'temp');
+            av++; dw += w; dtw += tw; mnS += lo * tw; mxS += hi * tw;
             if (st === 'rain') { dr++; der += w; if (mms > dMax) dMax = mms; if (isStormWmo(cd)) dStm = true; }
             else if (st === 'trace') { dtr++; der += w * 0.25; dv.cloudy += w; }
             else { const ic = getPointIcon(0, cd, 'dry'); dv[ic] = (dv[ic] || 0) + w; }
@@ -1857,7 +1863,7 @@
           } else dIc = dStm ? 'storm' : ((dr / av >= 0.6 || dMax >= 4) ? 'rain' : 'drizzle');
           daily.push({
             date: ds, name: i === 0 ? '今天' : (i === 1 ? '明天' : wk[dt.getDay()]), md: ds.slice(5).replace('-', '/'),
-            low: Math.round(mnS / dw), high: Math.round(mxS / dw), pop: dPop, rCnt: dr, tot: av,
+            low: Math.round(mnS / dtw), high: Math.round(mxS / dtw), pop: dPop, rCnt: dr, tot: av,
             icon: dIc, cons: getConsLevel(dr, av).k, pm: pm
           });
         }
@@ -2046,6 +2052,14 @@
           document.getElementById('othCond').textContent = (oCwa && oCwa.status === 'wet') ? '實測雨' : oC.shortCond;
         }
 
+        /* 掃描未來 6 小時轉雨與未來 8 小時驟降溫（避免現在無雨卻害久留淋濕受寒） */
+        const next6 = cons.hourly.slice(1, 7);
+        const next8 = cons.hourly.slice(1, 9);
+        const soonRainHr = next6.find(h => h.pop >= 60) || next6.find(h => h.isRain && h.pop >= 50);
+        const maxPop6 = next6.length ? Math.max(...next6.map(h => h.pop)) : 0;
+        const minTemp8 = next8.length ? Math.min(...next8.map(h => h.temp)) : Math.round(realTemp);
+        const tempDrop8 = Math.round(realTemp) - minTemp8;
+
         let hIcon = cons.icon, hCond = (wx && wx.weather) ? wx.weather : cons.cond;
         let dType = cons.uType, dTxt = cons.uTxt;
         if (cwa) {
@@ -2056,14 +2070,30 @@
           } else if (cwa.status === 'recent') {
             if (!cons.isRain) hIcon = 'drizzle';
             dType = 'warn'; dTxt = '周邊剛飄過雨（1h ' + cwa.max1h.toFixed(1) + ' mm），建議備傘';
+          } else if (soonRainHr && maxPop6 >= 60) {
+            dType = 'warn';
+            dTxt = '目前實測無雨 · 但 ' + soonRainHr.label + ' 起轉雨（' + maxPop6 + '%），在外久留記得帶傘';
+          } else if (cons.rCnt >= 3) {
+            dType = 'warn'; dTxt = '方圓 5 km 實測無雨 (0.0 mm) · 但 ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，建議備傘';
+          } else if (soonRainHr && maxPop6 >= 45) {
+            dType = 'mist';
+            dTxt = '目前實測無雨 · ' + soonRainHr.label + ' 後局部機率升至 ' + maxPop6 + '%，久留可備傘';
+          } else if (cons.rCnt >= 1) {
+            dType = 'mist'; dTxt = '方圓 5 km 實測無雨 (0.0 mm) · 僅 ' + cons.rCnt + '/' + cons.tot + ' 模型估局部雨';
           } else {
-            if (cons.rCnt >= 3) { dType = 'warn'; dTxt = '方圓 5 km 實測無雨 (0.0 mm) · 但 ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，建議備傘'; }
-            else if (cons.rCnt >= 1) { dType = 'mist'; dTxt = '方圓 5 km 實測無雨 (0.0 mm) · 僅 ' + cons.rCnt + '/' + cons.tot + ' 模型估局部雨'; }
-            else { dType = 'clear'; dTxt = '方圓 5 km 實測無雨 (0.0 mm) · ' + (cons.tCnt / cons.tot >= 0.5 ? '僅微量水氣 (<0.2 mm)，暫免帶傘' : '0/' + cons.tot + ' 模型看雨，免帶傘'); }
+            dType = 'clear'; dTxt = '方圓 5 km 實測無雨 (0.0 mm) · 未來 6 小時無明顯降雨，免帶傘';
+          }
+        } else if (dType === 'clear' || dType === 'mist') {
+          if (soonRainHr && maxPop6 >= 60) {
+            dType = 'warn';
+            dTxt = '目前無雨 · 但 ' + soonRainHr.label + ' 起轉雨（' + maxPop6 + '%），在外久留記得帶傘';
           }
         }
+        if (tempDrop8 >= 4) {
+          dTxt += ' · 稍後驟降至 ' + minTemp8 + '°，記得加外套';
+        }
         if (gustBft >= 6 && (dType === 'rain' || dType === 'danger' || dType === 'warn')) {
-          dTxt += '（陣風 ' + gustBft + ' 級易開花，改穿雨衣更佳）';
+          dTxt += '（陣風 ' + gustBft + ' 級易開花，雨衣更佳）';
         }
 
         document.getElementById('heroTemp').textContent = wx ? (wx.temp.toFixed(1) + '°') : (cons.temp + '°');
@@ -2437,7 +2467,7 @@
         document.getElementById('learnList').innerHTML = MODELS.map(m => {
           const s = rec.scores[m.id] || { hits: 0, total: 0 };
           const pct = s.total > 0.05 ? Math.round((s.hits / s.total) * 100) : 50;
-          return '<div class="learn-row"><span>' + m.name + ' ' + m.res + '</span><div class="lbar-bg"><div class="lbar-fg" style="width:' + pct + '%"></div></div><span style="text-align:right;font-weight:700">' + (s.total > 0.05 ? pct + '%' : '預設') + '</span><span style="text-align:right;color:var(--cyan);font-weight:700">' + modelWeight(city.id, m.id, true).toFixed(2) + 'x</span></div>';
+          return '<div class="learn-row"><span>' + m.name + ' ' + m.res + '</span><div class="lbar-bg"><div class="lbar-fg" style="width:' + pct + '%"></div></div><span style="text-align:right;font-weight:700">' + (s.total > 0.05 ? pct + '%' : '預設') + '</span><span style="text-align:right;color:var(--cyan);font-weight:700">' + modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x</span></div>';
         }).join('');
         document.getElementById('learnNote').textContent = '自動延遲對帳 ' + rec.autoCount + ' 筆 ＋ 手動修正 ' + rec.manualCount + ' 筆（2x），待批改考卷 ' + pend + ' 張；舊分採 0.95 衰減隨季節適應。';
         const lg = document.getElementById('learnLogs');

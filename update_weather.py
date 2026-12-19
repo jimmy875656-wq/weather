@@ -13,6 +13,7 @@ import re
 import json
 import math
 import ssl
+import time
 import urllib.request
 import urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -42,6 +43,12 @@ POINT_TRACE_MM = 0.05
 AUTO_RAIN_CONFIRM_MM = 1.0
 DECAY_FACTOR = 0.95
 MINI_GRID_HALF = 10  # 21x21 cells around center (~25km x 25km at 1.25km/cell)
+
+# 雷達切片抓檔與防呆護欄
+RADAR_FETCH_TIMEOUT = 30   # 單次抓取逾時秒數（避免大檔卡死拖慢排程）
+RADAR_PRIMARY_RETRIES = 2  # 主端點最多嘗試次數（溫和重試，不觸發限流）
+RADAR_RETRY_DELAY = 4      # 重試間隔秒數
+RADAR_MAX_KEEP_MIN = 60    # 抓檔失敗時，舊雷達切片最多保留分鐘數（且不竄改原始時間）
 
 
 def now_tw():
@@ -305,9 +312,9 @@ def fetch_cwa_warnings(api_key):
                     items.append(f"{phen}{sig}")
             if cname and items:
                 out[cname] = items
+        return out, True
     except Exception:
-        pass
-    return out
+        return out, False
 
 
 def parse_cwa_rain_val(v):
@@ -602,6 +609,100 @@ def run_cloud_auto_training(rain_stations, wx_stations):
     save_json_file(SNAPS_OUT, snaps)
 
 
+def parse_iso_dt(ts_str):
+    if not ts_str or not isinstance(ts_str, str):
+        return None
+    s = ts_str.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=TW_TZ)
+        return dt.astimezone(TW_TZ)
+    except ValueError:
+        return None
+
+
+def fetch_radar_grid_with_retry(enc):
+    primary_url = f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0059-001?Authorization={enc}&downloadType=WEB&format=JSON"
+    fallback_url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0059-001?Authorization={enc}&format=JSON"
+
+    # 主端點溫和重試最多 2 次，單次逾時 30 秒，間隔 4 秒；失敗再嘗試備援端點 1 次
+    attempts = [(primary_url, f"fileapi #{i + 1}") for i in range(RADAR_PRIMARY_RETRIES)]
+    attempts.append((fallback_url, "datastore fallback"))
+
+    for idx, (url, label) in enumerate(attempts):
+        try:
+            raw_r = http_get_json(url, timeout=RADAR_FETCH_TIMEOUT)
+            radar_grid = extract_radar_meta_and_content(raw_r)
+            if radar_grid:
+                print(
+                    f"Loaded O-A0059-001 ({label}): {radar_grid['nx']}x{radar_grid['ny']} "
+                    f"res={radar_grid['res']} obs={radar_grid['obs_time']}"
+                )
+                return radar_grid
+            print(f"O-A0059-001 ({label}) returned empty/invalid grid.")
+        except Exception as e:
+            print(f"O-A0059-001 ({label}) failed: {e}")
+
+        if idx < len(attempts) - 1:
+            time.sleep(RADAR_RETRY_DELAY)
+
+    return None
+
+
+def build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, prev_radar):
+    prev_ok = isinstance(prev_radar, dict) and bool(prev_radar.get("radar_ok")) and bool(prev_radar.get("cities"))
+    eff_img = radar_img_url or (prev_radar.get("radar_img_url", "") if isinstance(prev_radar, dict) else "")
+    eff_warns = warnings if warnings_ok else (prev_radar.get("warnings", {}) if isinstance(prev_radar, dict) else {})
+
+    if radar_grid:
+        cities_out = {}
+        for city in CITIES:
+            sl = slice_radar_for_city(radar_grid, city)
+            if sl:
+                cities_out[city["id"]] = sl
+        if cities_out:
+            return {
+                "updated_at": now.isoformat(timespec="seconds"),
+                "obs_time": radar_grid["obs_time"],
+                "radar_ok": True,
+                "radar_img_url": eff_img,
+                "warnings": eff_warns,
+                "cities": cities_out,
+            }
+
+    # 抓檔失敗防呆：若上一份切片有效且距今 <= 60 分鐘，原樣保留舊切片與原始時間（絕不竄改時間戳）
+    if prev_ok:
+        ref_dt = parse_iso_dt(prev_radar.get("obs_time")) or parse_iso_dt(prev_radar.get("updated_at"))
+        if ref_dt is not None:
+            age_min = (now - ref_dt).total_seconds() / 60.0
+            if -5.0 <= age_min <= RADAR_MAX_KEEP_MIN:
+                print(
+                    f"Preserving previous valid radar slice (age={age_min:.1f}m <= {RADAR_MAX_KEEP_MIN}m, "
+                    f"obs={prev_radar.get('obs_time', '')})"
+                )
+                return {
+                    "updated_at": prev_radar.get("updated_at", ""),
+                    "obs_time": prev_radar.get("obs_time", ""),
+                    "radar_ok": True,
+                    "radar_img_url": eff_img,
+                    "warnings": eff_warns,
+                    "cities": prev_radar.get("cities", {}),
+                }
+            print(f"Previous radar slice expired (age={age_min:.1f}m > {RADAR_MAX_KEEP_MIN}m); clearing stale radar.")
+
+    return {
+        "updated_at": now.isoformat(timespec="seconds"),
+        "obs_time": "",
+        "radar_ok": False,
+        "radar_img_url": eff_img,
+        "warnings": eff_warns,
+        "cities": {},
+    }
+
+
 def main():
     api_key = (os.environ.get("CWA_API_KEY") or "").strip()
     if not api_key:
@@ -610,43 +711,19 @@ def main():
 
     now = now_tw()
     enc = urllib.parse.quote(api_key, safe="")
+    prev_radar = load_json_file(RADAR_OUT, None)
 
-    # 1. 抓 1.25 km QPESUMS 雷達回波格點 (O-A0059-001)
-    radar_grid = None
-    for url in (
-        f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0059-001?Authorization={enc}&downloadType=WEB&format=JSON",
-        f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0059-001?Authorization={enc}&format=JSON",
-    ):
-        try:
-            raw_r = http_get_json(url, timeout=45)
-            radar_grid = extract_radar_meta_and_content(raw_r)
-            if radar_grid:
-                print(f"Loaded O-A0059-001: {radar_grid['nx']}x{radar_grid['ny']} res={radar_grid['res']} obs={radar_grid['obs_time']}")
-                break
-        except Exception as e:
-            print(f"O-A0059-001 attempt failed: {e}")
+    # 1. 抓 1.25 km QPESUMS 雷達回波格點 (O-A0059-001)，含溫和重試
+    radar_grid = fetch_radar_grid_with_retry(enc)
 
     # 2. 抓官方雷達圖 URL 與警特報
     radar_img_url = fetch_cwa_radar_image_url(api_key)
-    warnings = fetch_cwa_warnings(api_key)
+    warnings, warnings_ok = fetch_cwa_warnings(api_key)
 
-    # 3. 輸出 data/radar_local.json（精簡至 ~4 KB，手機秒讀）
-    radar_payload = {
-        "updated_at": now.isoformat(timespec="seconds"),
-        "obs_time": radar_grid["obs_time"] if radar_grid else "",
-        "radar_ok": bool(radar_grid),
-        "radar_img_url": radar_img_url,
-        "warnings": warnings,
-        "cities": {},
-    }
-    if radar_grid:
-        for city in CITIES:
-            sl = slice_radar_for_city(radar_grid, city)
-            if sl:
-                radar_payload["cities"][city["id"]] = sl
-
+    # 3. 輸出 data/radar_local.json（失敗時最多保留 60 分鐘內有效舊切片，不竄改原始時間）
+    radar_payload = build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, prev_radar)
     save_json_file(RADAR_OUT, radar_payload)
-    print(f"Saved {RADAR_OUT} ({os.path.getsize(RADAR_OUT)} bytes)")
+    print(f"Saved {RADAR_OUT} ({os.path.getsize(RADAR_OUT)} bytes, radar_ok={radar_payload['radar_ok']})")
 
     # 4. 抓實測站並執行 24/7 雲端自動延遲對帳學習
     rain_st, wx_st = fetch_cwa_ground_truth(api_key)

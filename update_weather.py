@@ -38,17 +38,28 @@ RAIN_MODELS = [
     {"id": "gfs",   "name": "美國", "tries": ["gfs_seamless", "gfs_global"]},
 ]
 
+# 氣溫對帳涵蓋全部 6 家模型（含歐洲 AI）
+ALL_MODELS = RAIN_MODELS + [
+    {"id": "aifs",  "name": "歐洲AI", "tries": ["ecmwf_aifs025", "ecmwf_aifs025_single"]},
+]
+RAIN_MODEL_IDS = {m["id"] for m in RAIN_MODELS}
+
 POINT_RAIN_MM = 0.2
 POINT_TRACE_MM = 0.05
 AUTO_RAIN_CONFIRM_MM = 1.0
 DECAY_FACTOR = 0.95
+TEMP_DECAY_FACTOR = 0.94
+TEMP_OUTLIER_MAX_DIFF = 8.0   # 氣溫對帳極端值保護（避開測站異常飆溫）
+WX_TEMP_MAX_AGE_MIN = 95      # 氣象站每小時更新，允許 95 分鐘內實測
 MINI_GRID_HALF = 10  # 21x21 cells around center (~25km x 25km at 1.25km/cell)
 
-# 雷達切片抓檔與防呆護欄
-RADAR_FETCH_TIMEOUT = 30   # 單次抓取逾時秒數（避免大檔卡死拖慢排程）
-RADAR_PRIMARY_RETRIES = 2  # 主端點最多嘗試次數（溫和重試，不觸發限流）
-RADAR_RETRY_DELAY = 4      # 重試間隔秒數
-RADAR_MAX_KEEP_MIN = 60    # 抓檔失敗時，舊雷達切片最多保留分鐘數（且不竄改原始時間）
+# 雷達切片抓檔、歷史回放與防呆護欄
+RADAR_FETCH_TIMEOUT = 30      # 單次抓取逾時秒數（避免大檔卡死拖慢排程）
+RADAR_PRIMARY_RETRIES = 2     # 主端點最多嘗試次數（溫和重試，不觸發限流）
+RADAR_RETRY_DELAY = 4         # 重試間隔秒數
+RADAR_MAX_KEEP_MIN = 60       # 抓檔失敗時，舊雷達切片最多保留分鐘數（且不竄改原始時間）
+RADAR_HISTORY_MAX = 6         # 保留最近 6 幀 1.25km 切片供網頁 1 小時動圖回放
+RADAR_HISTORY_MAX_AGE_MIN = 120
 
 
 def now_tw():
@@ -386,7 +397,7 @@ def fetch_cwa_ground_truth(api_key):
                 wx_txt = str(we.get("Weather") or "").strip()
                 if wx_txt == "-99":
                     wx_txt = ""
-                wx_stations.append({"name": st.get("StationName") or "", "lat": la, "lon": lo, "temp": temp, "hum": hum, "weather": wx_txt})
+                wx_stations.append({"name": st.get("StationName") or "", "obs": (st.get("ObsTime") or {}).get("DateTime") or "", "lat": la, "lon": lo, "temp": temp, "hum": hum, "weather": wx_txt})
             except Exception:
                 continue
     except Exception:
@@ -396,20 +407,22 @@ def fetch_cwa_ground_truth(api_key):
 
 
 def nearest_ground_summary(city, rain_stations, wx_stations):
-    if not rain_stations:
-        return None
-    ranked = sorted(
-        [(haversine_km(city["lat"], city["lon"], s["lat"], s["lon"]), s) for s in rain_stations],
-        key=lambda x: x[0],
-    )
-    picked = [x for x in ranked if x[0] <= 8.0][:3] or ranked[:3]
-    max10 = max(x[1]["p10"] for x in picked)
-    max1h = max(x[1]["p1h"] for x in picked)
+    max10, max1h = 0.0, 0.0
+    if rain_stations:
+        ranked = sorted(
+            [(haversine_km(city["lat"], city["lon"], s["lat"], s["lon"]), s) for s in rain_stations],
+            key=lambda x: x[0],
+        )
+        picked = [x for x in ranked if x[0] <= 8.0][:3] or ranked[:3]
+        max10 = max(x[1]["p10"] for x in picked)
+        max1h = max(x[1]["p1h"] for x in picked)
     n_wx = None
     if wx_stations:
         bw = min(wx_stations, key=lambda s: haversine_km(city["lat"], city["lon"], s["lat"], s["lon"]))
         if haversine_km(city["lat"], city["lon"], bw["lat"], bw["lon"]) <= 12.0:
             n_wx = bw
+    if not rain_stations and not n_wx:
+        return None
     return {"max10": max10, "max1h": max1h, "wx": n_wx}
 
 
@@ -431,27 +444,30 @@ def detect_state(mm, code):
 
 
 def fetch_openmeteo_hourly_preds(city):
-    preds_by_hour = {}  # hour_iso -> {model_id: {state, mm}}
-    for m in RAIN_MODELS:
+    preds_by_hour = {}  # hour_iso -> {model_id: {state, mm, temp}}
+    for m in ALL_MODELS:
         for slug in m["tries"]:
             url = (
                 f"https://api.open-meteo.com/v1/forecast?latitude={city['lat']}&longitude={city['lon']}"
-                f"&elevation={city['elev']}&hourly=precipitation,weather_code"
+                f"&elevation={city['elev']}&hourly=temperature_2m,precipitation,weather_code"
                 f"&timezone=Asia%2FTaipei&forecast_days=2&models={urllib.parse.quote(slug)}"
             )
             try:
                 d = http_get_json(url, timeout=15)
                 hr = d.get("hourly") or {}
                 times = hr.get("time") or []
+                tps = hr.get("temperature_2m") or []
                 mms = hr.get("precipitation") or []
                 cds = hr.get("weather_code") or []
                 if times and len(times) == len(mms):
                     for idx, tstr in enumerate(times):
                         mm = mms[idx] if idx < len(mms) else 0.0
                         cd = cds[idx] if idx < len(cds) else 3
+                        tp = tps[idx] if idx < len(tps) else None
                         preds_by_hour.setdefault(tstr, {})[m["id"]] = {
                             "state": detect_state(mm, cd),
                             "mm": round(float(mm or 0.0), 2),
+                            "temp": round(float(tp), 1) if tp is not None else None,
                         }
                     break
             except Exception:
@@ -464,14 +480,22 @@ def ensure_city_weight_rec(wdata, cid):
     if cid not in cities_map:
         cities_map[cid] = {
             "scores": {m["id"]: {"hits": 0.0, "total": 0.0} for m in RAIN_MODELS},
+            "tempScores": {m["id"]: {"biasSum": 0.0, "absErrSum": 0.0, "total": 0.0} for m in ALL_MODELS},
             "autoCount": 0,
+            "tempCount": 0,
             "gradedTargets": {},
+            "tempGradedTargets": {},
             "logs": [],
         }
     rec = cities_map[cid]
     for m in RAIN_MODELS:
-        rec["scores"].setdefault(m["id"], {"hits": 0.0, "total": 0.0})
+        rec.setdefault("scores", {}).setdefault(m["id"], {"hits": 0.0, "total": 0.0})
+    for m in ALL_MODELS:
+        rec.setdefault("tempScores", {}).setdefault(m["id"], {"biasSum": 0.0, "absErrSum": 0.0, "total": 0.0})
+    rec.setdefault("autoCount", 0)
+    rec.setdefault("tempCount", 0)
     rec.setdefault("gradedTargets", {})
+    rec.setdefault("tempGradedTargets", {})
     rec.setdefault("logs", [])
     return rec
 
@@ -512,8 +536,8 @@ def run_cloud_auto_training(rain_stations, wx_stations):
             snaps = snaps[-120:]
         wdata["last_snapshot_hour"] = hour_key
 
-    # B. 用最新氣象署實測自動批改到期考卷（關鍵局防洗分 + 高濕死角保護 + 0.95 指數衰減）
-    if rain_stations:
+    # B. 用最新氣象署實測自動批改到期考卷（雙軌：全天候氣溫誤差對帳 ＋ 關鍵局降雨命中對帳）
+    if rain_stations or wx_stations:
         for s in sorted(snaps, key=lambda x: x.get("lead", 0), reverse=True):
             if s.get("graded"):
                 continue
@@ -531,18 +555,57 @@ def run_cloud_auto_training(rain_stations, wx_stations):
                 continue
             rec = ensure_city_weight_rec(wdata, city["id"])
             t_iso = s.get("targetIso", "")
-            if t_iso in rec["gradedTargets"]:
-                s["graded"] = True
-                continue
-
             preds = s.get("preds") or {}
             if len(preds) < 3:
                 s["graded"] = True
                 continue
 
-            c1h = gt_sum["max1h"]
             wx = gt_sum["wx"]
-            r_pred = sum(1 for v in preds.values() if v.get("state") == "rain")
+
+            # B1. 氣溫誤差對帳（晴雨皆可對帳，累積各模型偏冷/偏暖趨勢與 MAE）
+            if wx and isinstance(wx.get("temp"), (int, float)) and t_iso not in rec["tempGradedTargets"]:
+                wx_dt = parse_iso_dt(wx.get("obs"))
+                wx_fresh = (wx_dt is None) or (-10.0 <= (now - wx_dt).total_seconds() / 60.0 <= WX_TEMP_MAX_AGE_MIN)
+                if wx_fresh:
+                    obs_t = float(wx["temp"])
+                    valid_t_items = [
+                        (mid, float(pval["temp"]) - obs_t)
+                        for mid, pval in preds.items()
+                        if mid in rec["tempScores"]
+                        and isinstance(pval.get("temp"), (int, float))
+                        and abs(float(pval["temp"]) - obs_t) <= TEMP_OUTLIER_MAX_DIFF
+                    ]
+                    if len(valid_t_items) >= 3:
+                        for m in ALL_MODELS:
+                            ts_rec = rec["tempScores"][m["id"]]
+                            if ts_rec["total"] > 0:
+                                ts_rec["biasSum"] = round(ts_rec["biasSum"] * TEMP_DECAY_FACTOR, 4)
+                                ts_rec["absErrSum"] = round(ts_rec["absErrSum"] * TEMP_DECAY_FACTOR, 4)
+                                ts_rec["total"] = round(ts_rec["total"] * TEMP_DECAY_FACTOR, 4)
+                        for mid, err in valid_t_items:
+                            ts_rec = rec["tempScores"][mid]
+                            ts_rec["biasSum"] = round(ts_rec["biasSum"] + err, 4)
+                            ts_rec["absErrSum"] = round(ts_rec["absErrSum"] + abs(err), 4)
+                            ts_rec["total"] = round(ts_rec["total"] + 1.0, 4)
+                        rec["tempCount"] += 1
+                        rec["tempGradedTargets"][t_iso] = now_ms
+                        if len(rec["tempGradedTargets"]) > 48:
+                            oldest_t = sorted(rec["tempGradedTargets"].items(), key=lambda x: x[1])[: len(rec["tempGradedTargets"]) - 48]
+                            for k, _ in oldest_t:
+                                rec["tempGradedTargets"].pop(k, None)
+
+            # B2. 降雨命中對帳（僅採 5 家高解析物理模型，關鍵局防洗分 + 高濕死角保護）
+            if not rain_stations or t_iso in rec["gradedTargets"]:
+                s["graded"] = True
+                continue
+
+            rain_preds = {mid: pv for mid, pv in preds.items() if mid in RAIN_MODEL_IDS}
+            if len(rain_preds) < 3:
+                s["graded"] = True
+                continue
+
+            c1h = gt_sum["max1h"]
+            r_pred = sum(1 for v in rain_preds.values() if v.get("state") == "rain")
             is_humid_gray = (c1h == 0.0) and wx and (
                 (wx.get("hum") is not None and wx["hum"] >= 85)
                 or bool(re.search(r"雨|陰|霧", wx.get("weather") or ""))
@@ -557,7 +620,7 @@ def run_cloud_auto_training(rain_stations, wx_stations):
                     continue
                 gt_label = "dry"
             else:
-                if r_pred == 0 or r_pred == len(preds):
+                if r_pred == 0 or r_pred == len(rain_preds):
                     s["graded"] = True
                     continue
                 gt_label, gw = "light", 0.5
@@ -570,7 +633,7 @@ def run_cloud_auto_training(rain_stations, wx_stations):
                     sc["total"] = round(sc["total"] * DECAY_FACTOR, 4)
 
             marks = []
-            for mid, pval in preds.items():
+            for mid, pval in rain_preds.items():
                 if mid not in rec["scores"]:
                     continue
                 st = pval.get("state", "dry")
@@ -652,6 +715,55 @@ def fetch_radar_grid_with_retry(enc):
     return None
 
 
+def make_history_frame(obs_time, cities_map):
+    compact_cities = {}
+    for cid, sl in (cities_map or {}).items():
+        if isinstance(sl, dict) and isinstance(sl.get("mini_grid"), list):
+            compact_cities[cid] = {
+                "overhead_dbz": sl.get("overhead_dbz", 0.0),
+                "max_5km_dbz": sl.get("max_5km_dbz", 0.0),
+                "cell_km": sl.get("cell_km", 1.39),
+                "mini_grid": sl["mini_grid"],
+            }
+    if not compact_cities or not obs_time:
+        return None
+    return {
+        "obs_time": obs_time,
+        "obs": str(obs_time)[11:16],
+        "cities": compact_cities,
+    }
+
+
+def merge_radar_history(now, prev_radar, new_frame=None):
+    raw_hist = []
+    if isinstance(prev_radar, dict):
+        if isinstance(prev_radar.get("history"), list):
+            raw_hist.extend(prev_radar["history"])
+        elif prev_radar.get("radar_ok") and prev_radar.get("cities"):
+            seed = make_history_frame(prev_radar.get("obs_time") or prev_radar.get("updated_at"), prev_radar.get("cities"))
+            if seed:
+                raw_hist.append(seed)
+    if new_frame:
+        raw_hist.append(new_frame)
+
+    dedup = {}
+    for fr in raw_hist:
+        if not isinstance(fr, dict):
+            continue
+        ot = fr.get("obs_time") or ""
+        if not ot or not isinstance(fr.get("cities"), dict):
+            continue
+        dt = parse_iso_dt(ot)
+        if dt is not None:
+            age_min = (now - dt).total_seconds() / 60.0
+            if age_min > RADAR_HISTORY_MAX_AGE_MIN or age_min < -10.0:
+                continue
+        dedup[ot] = fr
+
+    ordered = [dedup[k] for k in sorted(dedup.keys())]
+    return ordered[-RADAR_HISTORY_MAX:]
+
+
 def build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, prev_radar):
     prev_ok = isinstance(prev_radar, dict) and bool(prev_radar.get("radar_ok")) and bool(prev_radar.get("cities"))
     eff_img = radar_img_url or (prev_radar.get("radar_img_url", "") if isinstance(prev_radar, dict) else "")
@@ -664,13 +776,17 @@ def build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, p
             if sl:
                 cities_out[city["id"]] = sl
         if cities_out:
+            obs_t = radar_grid["obs_time"] or now.isoformat(timespec="seconds")
+            new_fr = make_history_frame(obs_t, cities_out)
+            hist = merge_radar_history(now, prev_radar, new_fr)
             return {
                 "updated_at": now.isoformat(timespec="seconds"),
-                "obs_time": radar_grid["obs_time"],
+                "obs_time": obs_t,
                 "radar_ok": True,
                 "radar_img_url": eff_img,
                 "warnings": eff_warns,
                 "cities": cities_out,
+                "history": hist,
             }
 
     # 抓檔失敗防呆：若上一份切片有效且距今 <= 60 分鐘，原樣保留舊切片與原始時間（絕不竄改時間戳）
@@ -690,6 +806,7 @@ def build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, p
                     "radar_img_url": eff_img,
                     "warnings": eff_warns,
                     "cities": prev_radar.get("cities", {}),
+                    "history": merge_radar_history(now, prev_radar, None),
                 }
             print(f"Previous radar slice expired (age={age_min:.1f}m > {RADAR_MAX_KEEP_MIN}m); clearing stale radar.")
 
@@ -700,6 +817,7 @@ def build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, p
         "radar_img_url": eff_img,
         "warnings": eff_warns,
         "cities": {},
+        "history": [],
     }
 
 

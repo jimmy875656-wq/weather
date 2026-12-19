@@ -1,0 +1,44 @@
+name: Update 1.25km Radar & Cloud Weights
+
+on:
+  schedule:
+    # 每 15 分鐘自動切片 1.25km 雷達格點，並於每小時執行自動對帳學習
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather-data-updater
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Slice 1.25km QPESUMS Radar & Run Auto-Training
+        env:
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
+        run: python update_weather.py
+
+      - name: Commit updated data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update 1.25km radar & cloud weights [skip ci]"
+          git pull --rebase origin main || git pull --rebase origin master || true
+          git push

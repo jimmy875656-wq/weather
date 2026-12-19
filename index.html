@@ -1281,7 +1281,7 @@
         if (t < 30) return isWet ? '悶熱潮濕' : '微熱・透氣';
         return '酷熱・防曬補水';
       }
-      const dewHint   = d => d === null ? '--' : (d < 13 ? '乾爽舒適' : (d < 17 ? '微潮舒適' : (d < 21 ? '偏悶有濕感' : '悶熱黏膩')));
+      const dewHint   = (d, T) => d === null ? '--' : (d < 13 ? '乾爽舒適' : (d < 17 ? '微潮舒適' : (d < 21 ? ((typeof T === 'number' && T <= 21) ? '潮濕飽和' : '偏悶有濕感') : '悶熱黏膩')));
       const humHint   = h => h === null ? '--' : (h < 45 ? '乾燥' : (h < 70 ? '適中' : (h < 85 ? '偏濕' : '高濕易起霧')));
       const windHint  = b => b <= 2 ? '平穩無風' : (b <= 4 ? '微風好撐傘' : (b === 5 ? '有風可撐傘' : (b === 6 ? '強風易開花' : '改穿雨衣')));
       /* 雷達回波 dBZ 翻譯（Marshall-Palmer Z=200·R^1.6 換算雨率＋直覺中文雨勢） */
@@ -2384,11 +2384,11 @@
         const gustBft   = msToBeaufort(Math.max(realWindMs, realGustMs));
         const windDir   = (wx && wx.windDir !== null) ? wx.windDir : (auxCur ? auxCur.wind_direction_10m : null);
 
-        /* 2B. 前 6 小時實測溫度平滑錨定（6h 線性遞減吸收溫差，設 ±4°C 與 40 分觀測保鮮護欄） */
+        /* 2B. 前 6 小時實測溫度平滑錨定（6h 線性遞減吸收溫差，氣象站每小時更新故設 95 分保鮮與 ±4°C 上限） */
         let tempBias = 0;
         if (wx && typeof wx.temp === 'number' && cons.hourly.length) {
           const wxObsMs = Date.parse(wx.obs || '');
-          const wxFresh = isNaN(wxObsMs) || (Date.now() - wxObsMs) <= 40 * 60000;
+          const wxFresh = isNaN(wxObsMs) || (Date.now() - wxObsMs) <= 95 * 60000;
           if (wxFresh) {
             const rawDiff = wx.temp - (typeof cons.hourly[0].rawTemp === 'number' ? cons.hourly[0].rawTemp : cons.hourly[0].temp);
             tempBias = Math.max(-4.0, Math.min(4.0, rawDiff));
@@ -2553,7 +2553,7 @@
         document.getElementById('mFeels').textContent = fInt !== null ? (fInt + '°') : '--°';
         document.getElementById('hFeels').textContent = feelsHint(fInt, isWetNow, gustBft);
         document.getElementById('mDew').textContent   = dInt !== null ? (dInt + '°') : '--°';
-        document.getElementById('hDew').textContent   = dewHint(dInt);
+        document.getElementById('hDew').textContent   = dewHint(dInt, realTemp);
         const mh = document.getElementById('mHum');
         mh.textContent = realHum !== null ? (realHum + '%') : '--%';
         mh.className = 'm-v' + (realHum !== null && realHum >= 85 ? ' wet' : '');

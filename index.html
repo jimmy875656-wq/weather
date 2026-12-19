@@ -494,11 +494,13 @@
       gap: 6px;
     }
     .rs-item { display: flex; flex-direction: column; gap: 1px; }
-    .rs-k { font-size: 10px; color: var(--t3); }
-    .rs-v { font-size: 14px; font-weight: 700; color: var(--t1); font-variant-numeric: tabular-nums; }
+    .rs-k { font-size: 10px; color: var(--t3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rs-v { font-size: 13.5px; font-weight: 700; color: var(--t1); line-height: 1.25; white-space: nowrap; }
     .rs-v.wet { color: var(--ai); }
     .rs-v.warn { color: var(--yamabuki); }
+    .rs-v.danger { color: var(--shuiro); }
     .rs-v.ok { color: var(--tokiwa); }
+    .rs-sub { font-size: 10px; color: var(--t2); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .rs-note { font-size: 11px; color: var(--t2); line-height: 1.35; }
 
     .dbz-mini { display: flex; flex-direction: column; gap: 2px; }
@@ -975,13 +977,13 @@
           <canvas class="radar-mini-cv" id="radarMiniCanvas" width="252" height="252"></canvas>
           <div class="radar-inline-info">
             <div class="radar-stat-grid">
-              <div class="rs-item"><span class="rs-k">頭頂回波</span><span class="rs-v" id="rsOverhead">--</span></div>
-              <div class="rs-item"><span class="rs-k">5 km 最高</span><span class="rs-v" id="rsMax5">--</span></div>
+              <div class="rs-item"><span class="rs-k" id="rsOverheadK">頭頂雨勢</span><span class="rs-v" id="rsOverhead">--</span><span class="rs-sub" id="rsOverheadSub">--</span></div>
+              <div class="rs-item"><span class="rs-k" id="rsMax5K">5km 最強</span><span class="rs-v" id="rsMax5">--</span><span class="rs-sub" id="rsMax5Sub">--</span></div>
             </div>
             <div class="rs-note" id="rsNote">黃色箭頭為風向來源，虛線為方圓 5 km。</div>
             <div class="dbz-mini">
               <div class="dbz-bar"></div>
-              <div class="dbz-labels"><span>15微</span><span>25小</span><span>35中</span><span>45+大</span></div>
+              <div class="dbz-labels"><span>微雨</span><span>陣雨</span><span>大雨</span><span>豪雨</span></div>
             </div>
             <div class="radar-quick-btns" id="radarQuickBtns">
               <button class="rq-btn" data-rexp="big" type="button">放大</button>
@@ -1262,6 +1264,21 @@
       const dewHint   = d => d === null ? '--' : (d < 13 ? '乾爽舒適' : (d < 17 ? '微潮舒適' : (d < 21 ? '偏悶有濕感' : '悶熱黏膩')));
       const humHint   = h => h === null ? '--' : (h < 45 ? '乾燥' : (h < 70 ? '適中' : (h < 85 ? '偏濕' : '高濕易起霧')));
       const windHint  = b => b <= 2 ? '平穩無風' : (b <= 4 ? '微風好撐傘' : (b === 5 ? '有風可撐傘' : (b === 6 ? '強風易開花' : '改穿雨衣')));
+      /* 雷達回波 dBZ 翻譯（Marshall-Palmer Z=200·R^1.6 換算雨率＋直覺中文雨勢） */
+      function describeDbz(dbz) {
+        const v = typeof dbz === 'number' && !isNaN(dbz) ? Math.max(0, dbz) : 0;
+        const vInt = Math.round(v);
+        if (v < 15) return { label: '無降雨', cls: 'ok', rate: 0, rateTxt: '無明顯回波', dbzTxt: v > 0 ? (vInt + ' dBZ') : '0 dBZ' };
+        const z = Math.pow(10, v / 10);
+        const r = Math.pow(z / 200, 1 / 1.6);
+        const rateTxt = r >= 10 ? ('約 ' + Math.round(r) + ' mm/h') : ('約 ' + r.toFixed(1) + ' mm/h');
+        if (v < 25) return { label: '毛毛微雨', cls: 'wet', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
+        if (v < 35) return { label: '穩定陣雨', cls: 'wet', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
+        if (v < 45) return { label: '較大雨勢', cls: 'warn', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
+        if (v < 55) return { label: '強對流雨', cls: 'danger', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
+        return { label: '劇烈豪雨', cls: 'danger', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
+      }
+
       const degToCompass   = d => ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
       const degToSectorKey = d => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
 
@@ -2421,8 +2438,9 @@
             dType = 'warn'; dTxt = '周邊剛飄過雨（1h ' + cwa.max1h.toFixed(1) + ' mm），建議備傘';
           } else if (radarSl && !radarSl.stale && (radarSl.overhead_dbz >= 20 || radarSl.max_3km_dbz >= 24)) {
             const topDbz = Math.max(radarSl.overhead_dbz, radarSl.max_3km_dbz);
+            const rdInfo = describeDbz(topDbz);
             if (!cons.isRain) hIcon = 'drizzle';
-            dType = 'warn'; dTxt = '1.25km 雷達偵測頭頂有回波（' + topDbz + ' dBZ），恐開始飄細雨・建議備傘';
+            dType = 'warn'; dTxt = '1.25km 雷達偵測頭頂「' + rdInfo.label + '」（' + rdInfo.rateTxt + '），恐開始落雨・建議備傘';
           } else if (nowHr && nowHr.pop >= 60 && nowHr.mmAvg >= 0.25) {
             dType = 'warn';
             dTxt = '測站未跳格 · 本小時降雨機率 ' + nowHr.pop + '%（' + nowHr.mmAvg.toFixed(1) + 'mm）' + (heavyRainHr ? ('，' + heavyRainHr.label + ' 後轉大・請帶傘') : '，出門請帶傘');
@@ -2464,7 +2482,8 @@
           if (upwind.source === 'station') {
             uwLine.innerHTML = '↗ <strong>' + upwind.ring + '（' + upwind.trend + '）</strong>：上風' + upwind.compass + '方 ' + upwind.distKm.toFixed(1) + ' km（' + esc(upwind.stationName) + '）已測 ' + upwind.p10.toFixed(1) + 'mm，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
           } else {
-            uwLine.innerHTML = '↗ <strong>' + upwind.ring + '</strong>：上風' + upwind.compass + '方偵測 <strong>' + upwind.dbz + ' dBZ</strong> 雨帶，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
+            const uwD = describeDbz(upwind.dbz);
+            uwLine.innerHTML = '↗ <strong>' + upwind.ring + '</strong>：上風' + upwind.compass + '方偵測 <strong>' + uwD.label + '（' + uwD.rateTxt + '）</strong>，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
           }
           uwLine.classList.remove('hidden');
         } else uwLine.classList.add('hidden');
@@ -2554,28 +2573,35 @@
           return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub">10分 · 1h ' + s.p1h.toFixed(1) + '</div></div>';
         }).join('') : '';
 
-        /* 1.25km 常駐並排雷達卡 */
+        /* 1.25km 常駐並排雷達卡（直覺中文雨勢＋估算雨率＋小字 dBZ） */
         drawRadarCanvas('radarMiniCanvas', city, radarSl, windDir, true);
         const rObs = document.getElementById('radarObsMeta');
-        const rsOv = document.getElementById('rsOverhead'), rsM5 = document.getElementById('rsMax5'), rsN = document.getElementById('rsNote');
+        const rsOvK = document.getElementById('rsOverheadK'), rsOv = document.getElementById('rsOverhead'), rsOvS = document.getElementById('rsOverheadSub');
+        const rsM5K = document.getElementById('rsMax5K'), rsM5 = document.getElementById('rsMax5'), rsM5S = document.getElementById('rsMax5Sub');
+        const rsN = document.getElementById('rsNote');
         if (radarSl) {
+          const ovD = describeDbz(radarSl.overhead_dbz), m5D = describeDbz(radarSl.max_5km_dbz);
           rObs.textContent = (radarSl.obs || '最新') + (radarSl.stale ? (' 切片（延遲' + radarSl.ageMin + '分）') : ' 切片');
           rObs.style.color = radarSl.stale ? 'var(--yamabuki)' : '';
-          rsOv.textContent = radarSl.overhead_dbz + ' dBZ';
-          rsOv.className = 'rs-v ' + (radarSl.overhead_dbz >= 30 ? 'wet' : (radarSl.overhead_dbz >= 18 ? 'warn' : 'ok'));
-          rsM5.textContent = radarSl.max_5km_dbz + ' dBZ';
-          rsM5.className = 'rs-v ' + (radarSl.max_5km_dbz >= 30 ? 'wet' : (radarSl.max_5km_dbz >= 18 ? 'warn' : 'ok'));
+          rsOvK.textContent = '頭頂 · ' + ovD.dbzTxt;
+          rsOv.textContent = ovD.label;
+          rsOv.className = 'rs-v ' + ovD.cls;
+          rsOvS.textContent = ovD.rateTxt;
+          rsM5K.textContent = '5km · ' + m5D.dbzTxt;
+          rsM5.textContent = m5D.label;
+          rsM5.className = 'rs-v ' + m5D.cls;
+          rsM5S.textContent = m5D.rateTxt;
           if (radarSl.stale) {
             rsN.textContent = '雲端排程略有延遲 · 即時動態可點下方 Windy';
           } else {
             rsN.textContent = radarSl.max_5km_dbz >= 20
-              ? '5 km 內有降雨回波 · 留意箭頭來向'
-              : ('方圓 5 km 無回波' + (upwind ? (' · ' + upwind.compass + '風') : ''));
+              ? '5 km 內偵測到' + m5D.label + ' · 留意箭頭來向'
+              : ('方圓 5 km 無明顯降雨' + (upwind ? (' · ' + upwind.compass + '風') : ''));
           }
         } else {
           rObs.textContent = '無雲端切片'; rObs.style.color = '';
-          rsOv.textContent = '--'; rsOv.className = 'rs-v';
-          rsM5.textContent = '--'; rsM5.className = 'rs-v';
+          rsOvK.textContent = '頭頂雨勢'; rsOv.textContent = '--'; rsOv.className = 'rs-v'; rsOvS.textContent = '--';
+          rsM5K.textContent = '5km 最強'; rsM5.textContent = '--'; rsM5.className = 'rs-v'; rsM5S.textContent = '--';
           rsN.textContent = '尚未讀到 1.25km 切片，可直接點下方 Windy 看動態。';
         }
         renderRadarExpand(city, radarSl, windDir);
@@ -2674,7 +2700,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (radarSl ? ('1.25km雷達 ' + radarSl.overhead_dbz + 'dBZ') : (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm')) + '</span>';
+          '<span>·</span><span>' + (radarSl ? ('1.25km雷達 ' + describeDbz(radarSl.overhead_dbz).label + (radarSl.overhead_dbz >= 15 ? (' ' + Math.round(radarSl.overhead_dbz) + 'dBZ') : '')) : (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm')) + '</span>';
       }
 
       /* =========================================================

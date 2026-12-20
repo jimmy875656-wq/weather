@@ -103,6 +103,7 @@
       --sky-top: #102630;
       --sky-mid: #0c171f;
       --sky-bot: #090e13;
+      --edge-rgb: 14, 24, 32;
       --sp: 0;
     }
 
@@ -110,6 +111,7 @@
     body[data-atmo="clear-day"] {
       --bg-base: #0c223c;
       --sky-top: #185a9a;
+      --edge-rgb: 20, 76, 132;
       --sky-mid: #103a68;
       --sky-bot: #0b1f3a;
       --bk-1: rgba(255, 214, 118, 0.52);
@@ -124,6 +126,7 @@
     body[data-atmo="partly-day"] {
       --bg-base: #0e1c2a;
       --sky-top: #204c6e;
+      --edge-rgb: 26, 68, 98;
       --sky-mid: #16344c;
       --sky-bot: #0e1c2a;
       --bk-1: rgba(255, 214, 136, 0.34);
@@ -138,6 +141,7 @@
     body[data-atmo="dusk"] {
       --bg-base: #120e1c;
       --sky-top: #4e325c;
+      --edge-rgb: 64, 40, 78;
       --sky-mid: #281b38;
       --sky-bot: #110d1b;
       --bk-1: rgba(255, 146, 86, 0.56);
@@ -152,6 +156,7 @@
     body[data-atmo="cloudy-day"] {
       --bg-base: #171d22;
       --sky-top: #3d4b55;
+      --edge-rgb: 50, 62, 72;
       --sky-mid: #29333c;
       --sky-bot: #171d22;
       --bk-1: rgba(190, 200, 208, 0.38);
@@ -166,6 +171,7 @@
     body[data-atmo="clear-night"] {
       --bg-base: #060914;
       --sky-top: #141f4a;
+      --edge-rgb: 14, 24, 58;
       --sky-mid: #0c1330;
       --sky-bot: #060914;
       --bk-1: rgba(132, 168, 255, 0.44);
@@ -178,6 +184,7 @@
     body[data-atmo="cloudy-night"] {
       --bg-base: #0a1014;
       --sky-top: #192b30;
+      --edge-rgb: 18, 32, 38;
       --sky-mid: #111d22;
       --sky-bot: #090f13;
       --bk-1: rgba(54, 118, 112, 0.48);
@@ -190,6 +197,7 @@
     body[data-atmo="drizzle-day"] {
       --bg-base: #0f1f29;
       --sky-top: #235066;
+      --edge-rgb: 28, 66, 86;
       --sky-mid: #183a4c;
       --sky-bot: #0f1f29;
       --bk-1: rgba(132, 206, 232, 0.48);
@@ -204,6 +212,7 @@
     body[data-atmo="rain-day"] {
       --bg-base: #0c1d2c;
       --sky-top: #1a547a;
+      --edge-rgb: 22, 70, 102;
       --sky-mid: #133c58;
       --sky-bot: #0c1d2c;
       --bk-1: rgba(96, 198, 246, 0.54);
@@ -218,6 +227,7 @@
     body[data-atmo="rain-night"] {
       --bg-base: #060b14;
       --sky-top: #0d2540;
+      --edge-rgb: 9, 26, 48;
       --sky-mid: #08172a;
       --sky-bot: #060b14;
       --bk-1: rgba(34, 132, 184, 0.54);
@@ -230,6 +240,7 @@
     body[data-atmo="storm"] {
       --bg-base: #080714;
       --sky-top: #23194a;
+      --edge-rgb: 28, 20, 60;
       --sky-mid: #130e2c;
       --sky-bot: #080714;
       --bk-1: rgba(136, 86, 214, 0.56);
@@ -289,21 +300,21 @@
       transition: opacity 0.8s ease;
     }
 
-    /* 1. 視差天體錨點（黃金分割右 38.2% 純淨天空景窗：零按鈕遮擋，滑動時柔和上浮停駐上方） */
+    /* 1. 視差天體錨點（精準置中於主溫右側純淨天空景窗，遠離特報膠囊；下滑時溫和上浮停駐） */
     .sky-celestial {
       position: absolute;
-      top: 96px;
-      left: calc(50% + 92px);
+      top: 78px;
+      left: calc(50% + 102px);
       width: 156px;
       height: 156px;
       margin-left: -78px;
       pointer-events: none;
-      transform: translate3d(calc(var(--sp) * -22px), calc(var(--sp) * -58px), 0) scale(calc(1 - var(--sp) * 0.12));
-      opacity: calc(1 - var(--sp) * 0.14);
+      transform: translate3d(calc(var(--sp) * -20px), calc(var(--sp) * -40px), 0) scale(calc(1 - var(--sp) * 0.10));
+      opacity: calc(1 - var(--sp) * 0.10);
       transition: top 0.8s var(--spring);
     }
     body[data-atmo="dusk"] .sky-celestial {
-      top: 112px;
+      top: 94px;
     }
     .sky-rise {
       width: 100%;
@@ -350,13 +361,22 @@
       border-radius: 50%;
       background: radial-gradient(ellipse 50% 42% at 50% 50%, rgba(255, 242, 198, 0.24) 0%, rgba(255, 206, 112, 0.08) 54%, transparent 76%);
       transform: rotate(calc(-32deg + var(--sp) * 20deg));
+      opacity: calc(1 - var(--sp) * 0.38);
     }
     .sun-beam.b2 {
       width: 260px;
       height: 64px;
       margin: -32px 0 0 -130px;
       transform: rotate(calc(24deg - var(--sp) * 16deg));
-      opacity: 0.72;
+      opacity: calc(0.72 - var(--sp) * 0.30);
+    }
+    /* 下滑時自動柔收純白太陽核心，保留外圈暖金日暈：卡片滑過仍染金光，右側細字 100% 清晰不吃字 */
+    .sun-core-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: calc(1 - var(--sp) * 0.72);
+      transform: scale(calc(1 - var(--sp) * 0.16));
     }
     body[data-atmo="dusk"] .sun-beam {
       background: radial-gradient(ellipse 50% 42% at 50% 50%, rgba(255, 178, 122, 0.30) 0%, rgba(244, 108, 134, 0.10) 56%, transparent 76%);
@@ -469,7 +489,7 @@
     /* 晴時多雲：亮白主雲直接橫過太陽下半部，與無雲晴晝一眼拉開層次 */
     body[data-atmo="partly-day"] .cloud-svg.cl-2 {
       width: 340px;
-      top: 106px;
+      top: 88px;
       right: max(-26px, calc(50% - 266px));
     }
     .cloud-svg.cl-3 {
@@ -713,7 +733,7 @@
       height: calc(88px + env(safe-area-inset-top, 0px));
       z-index: 45;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(6, 11, 18, 0.72) 0%, rgba(6, 11, 18, 0.34) 56%, rgba(6, 11, 18, 0) 100%);
+      background: linear-gradient(180deg, rgba(var(--edge-rgb), 0.76) 0%, rgba(var(--edge-rgb), 0.36) 54%, rgba(var(--edge-rgb), 0) 100%);
       opacity: calc(var(--sp) * 1.6);
       transition: opacity 0.2s ease;
     }
@@ -792,8 +812,8 @@
     }
     .topbar.is-scrolled {
       transform: translate3d(-50%, -2px, 0) scale(0.975);
-      background: linear-gradient(var(--spec-ang), rgba(28, 38, 52, 0.58) 0%, rgba(16, 24, 36, 0.52) 55%, rgba(255, 255, 255, 0.14) 100%);
-      box-shadow: 0 18px 42px -6px rgba(0, 0, 0, 0.64), inset 0 1.2px 0 rgba(255, 255, 255, 0.56), inset 0 -1px 0 rgba(255, 255, 255, 0.18), inset 0 0 18px rgba(255, 255, 255, 0.08);
+      background: linear-gradient(var(--spec-ang), rgba(var(--edge-rgb), 0.54) 0%, rgba(var(--edge-rgb), 0.44) 55%, rgba(255, 255, 255, 0.16) 100%);
+      box-shadow: 0 18px 42px -6px rgba(0, 0, 0, 0.54), inset 0 1.2px 0 rgba(255, 255, 255, 0.58), inset 0 -1px 0 rgba(255, 255, 255, 0.20), inset 0 0 18px rgba(255, 255, 255, 0.09);
     }
     .city-tabs {
       position: relative;
@@ -1875,7 +1895,7 @@
           <div class="sun-halo-lg"></div>
           <div class="sun-beam"></div>
           <div class="sun-beam b2"></div>
-          <div class="sun-core"></div>
+          <div class="sun-core-wrap"><div class="sun-core"></div></div>
         </div>
         <div class="cel-moon">
           <div class="moon-halo"></div>
@@ -3801,7 +3821,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v33</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v34</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 

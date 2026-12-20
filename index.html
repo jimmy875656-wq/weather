@@ -709,53 +709,6 @@
     .cwa3-pop { font-size: var(--fs-xs); font-weight: 700; color: var(--ai-hi); }
     .cwa3-pop.dry { color: var(--t3); font-weight: 500; }
 
-    /* 三峽 ⇄ 板橋 12h 雙城時段對照 */
-    .dual-wrap {
-      padding-top: var(--sp-3);
-      border-top: 1px solid var(--glass-border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-2);
-    }
-    .dual-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-    .dual-col {
-      min-width: 0;
-      overflow: hidden;
-      background: var(--glass-sub);
-      border: 1px solid var(--glass-border-soft);
-      border-radius: var(--r-md);
-      padding: 6px 4px;
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-1);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    }
-    .dual-col.diff {
-      border-color: rgba(251, 191, 36, 0.42);
-      background: rgba(245, 158, 11, 0.10);
-    }
-    .dual-t { font-size: var(--fs-xs); color: var(--t3); text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .dual-row {
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2px;
-      padding: 4px 5px;
-      border-radius: var(--r-sm);
-      font-size: var(--fs-xs);
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.14s ease;
-    }
-    .dual-row.act { background: rgba(255, 255, 255, 0.10); }
-    .dual-c { font-size: var(--fs-xs); color: var(--t3); font-weight: 700; }
-    .dual-row.act .dual-c { color: var(--t1); }
-    .dual-tp { font-weight: 700; color: var(--t1); font-size: var(--fs-xs); }
-    .dual-pp { font-size: var(--fs-xs); font-weight: 700; color: var(--ai-hi); }
-    .dual-pp.dry { color: var(--t3); font-weight: 500; }
-
     /* =========================================================
        5. 獨立模組便當盒：5km 測站 / 1.25km 雷達 / 6 家模型
     ========================================================= */
@@ -821,7 +774,7 @@
       background: rgba(6, 10, 20, 0.72);
       border: 1px solid var(--glass-border);
     }
-    .radar-frame { width: 100%; height: 296px; border: 0; display: block; }
+    .radar-frame { width: 100%; height: 272px; border: 0; display: block; }
     .radar-bar {
       display: flex;
       align-items: center;
@@ -1316,13 +1269,6 @@
         <div class="cwa3-scroll" id="cwa3Scroll"></div>
       </div>
 
-      <div class="dual-wrap" id="dualWrap">
-        <div class="cwa3-head">
-          <span class="cwa3-title"><span id="icoDual"></span>三峽 ⇄ 板橋 12h 對照</span>
-          <span class="cwa3-meta" id="dualMeta">比對中...</span>
-        </div>
-        <div class="dual-grid" id="dualGrid"></div>
-      </div>
     </section>
 
     <!-- 4A. 獨立便當模組：方圓 5 km 實體測站 -->
@@ -1342,20 +1288,20 @@
       <div class="st-grid" id="stGrid"></div>
     </section>
 
-    <!-- 4B. 獨立便當模組：即時動態雷達（Windy 主舞台 ＋ 一鍵切氣象署官方全圖） -->
+    <!-- 4B. 獨立便當模組：即時動態雷達（預設收合不擋滑動，點擊展開 Windy 或氣象署官圖） -->
     <section class="panel">
       <div class="sec-head">
         <h2 class="sec-title"><span id="icoRadSec"></span>即時動態雷達</h2>
-        <span class="sec-sub" id="radarObsMeta">Windy 即時動態</span>
+        <span class="sec-sub" id="radarObsMeta">點擊展開 · 不擋滑動</span>
       </div>
 
       <div class="radar-seg" id="radarSeg">
-        <button class="rseg-btn active" data-rtab="windy" type="button">Windy 即時動態</button>
+        <button class="rseg-btn" data-rtab="windy" type="button">Windy 即時動態</button>
         <button class="rseg-btn" data-rtab="cwaimg" type="button">氣象署官方全圖</button>
       </div>
 
-      <div class="radar-stage-box">
-        <div id="expWindyWrap">
+      <div class="radar-stage-box hidden" id="radarStageBox">
+        <div class="hidden" id="expWindyWrap">
           <iframe class="radar-frame" id="radarFrame" loading="lazy" title="Windy 即時動態雷達"></iframe>
           <div class="windy-legend">
             <span style="color:var(--t3);font-weight:600;">按左下 ▶ 看飄向</span>
@@ -1370,7 +1316,8 @@
             <span id="radarLoc">中心：三峽</span>
             <span style="display:inline-flex;gap:12px;">
               <button id="btnRadarMode" type="button">雙城視野</button>
-              <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer">官方 ↗</a>
+              <button id="btnRadarReset" type="button">重置</button>
+              <button id="btnRadarClose" type="button">收合</button>
             </span>
           </div>
         </div>
@@ -1378,7 +1325,10 @@
           <img class="cwa-img-radar hidden" id="cwaImgEl" alt="氣象署官方雷達回波圖" />
           <div class="radar-bar">
             <span id="cwaImgMeta">氣象署官方雷達回波圖</span>
-            <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer">官網 ↗</a>
+            <span style="display:inline-flex;gap:12px;">
+              <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener noreferrer">官網 ↗</a>
+              <button id="btnCwaClose" type="button">收合</button>
+            </span>
           </div>
         </div>
       </div>
@@ -1542,7 +1492,7 @@
       let snaps = getObj(K_SNAPS, []); if (!Array.isArray(snaps)) snaps = [];
       let autoEnabled = getObj(K_AUTO, { enabled: true }).enabled !== false;
 
-      let activeId = 'sanxia', radarTab = 'windy', learnOpen = false;
+      let activeId = 'sanxia', radarTab = null, radarResetSeq = 0, learnOpen = false;
       let wxCache = {}, cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' };
       let fc3Cache = {}, fc7Cache = {}, prefRoute = null, radarCorridor = false, lastGps = null, lastRefreshTs = 0, resetArmed = false;
       let cloudRadar = null, cloudWeights = null, liveWarnings = {}, currentActiveWarns = [], aqiCache = {}, currentAqi = null;
@@ -1586,7 +1536,6 @@
       document.getElementById('icoStat').innerHTML = UI.stn;
       document.getElementById('icoRadSec').innerHTML = sw(13, '<circle cx="12" cy="12" r="8.2" stroke="var(--t2)" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="var(--t2)" stroke-width="1.3" stroke-dasharray="2.4 2.4"/><path d="M12 12l4.8-4.8" stroke="var(--ai)" stroke-width="1.7"/>');
       document.getElementById('icoModSec').innerHTML = UI.grd;
-      document.getElementById('icoDual').innerHTML = sw(13, '<path d="M4 8h13l-3-3M20 16H7l3 3" stroke="var(--ai)" stroke-width="1.7"/>');
 
       /* =========================================================
          3. 物理公式與日式直覺體感翻譯
@@ -2550,72 +2499,28 @@
         return { hourly: hourly, bias: tempBias };
       }
 
-      function renderDualCompare(activeCityId) {
-        const wrap = document.getElementById('dualWrap'), grid = document.getElementById('dualGrid'), meta = document.getElementById('dualMeta');
-        const sxB = wxCache.sanxia, bqB = wxCache.banqiao;
-        if (!sxB || !bqB) { wrap.classList.add('hidden'); return; }
-        const sxC = computeConsensus(sxB), bqC = computeConsensus(bqB);
-        if (!sxC || !bqC || !sxC.hourly.length || !bqC.hourly.length) { wrap.classList.add('hidden'); return; }
-        wrap.classList.remove('hidden');
-
-        const sxCity = cities.find(c => c.id === 'sanxia'), bqCity = cities.find(c => c.id === 'banqiao');
-        const sxH = buildAnchoredHourly(sxC, getCwaSummary(sxCity)).hourly;
-        const bqH = buildAnchoredHourly(bqC, getCwaSummary(bqCity)).hourly;
-        const bqMap = {};
-        bqH.forEach(h => { bqMap[(h.dateStr || '') + '_' + h.hhmm] = h; });
-
-        const offsets = [0, 3, 6, 9];
-        const slots = [];
-        offsets.forEach(off => {
-          const a = sxH[off]; if (!a) return;
-          const b = bqMap[(a.dateStr || '') + '_' + a.hhmm] || bqH[off];
-          if (!b) return;
-          slots.push({ off: off, a: a, b: b });
-        });
-
-        let diffNote = '未來 12h 兩地趨勢同步';
-        for (let i = 0; i < slots.length; i++) {
-          const s = slots[i], lbl = s.off === 0 ? '目前' : (s.a.isNextDay ? ('明日' + s.a.hhmm) : s.a.hhmm);
-          if (s.a.pop >= 55 && s.b.pop < 35) { diffNote = lbl + ' 三峽偏雨・板橋乾'; break; }
-          if (s.b.pop >= 55 && s.a.pop < 35) { diffNote = lbl + ' 板橋偏雨・三峽乾'; break; }
-          if (Math.abs(s.a.temp - s.b.temp) >= 2) {
-            diffNote = lbl + (s.a.temp < s.b.temp ? (' 三峽涼 ' + (s.b.temp - s.a.temp) + '°') : (' 板橋涼 ' + (s.a.temp - s.b.temp) + '°'));
-            break;
-          }
-        }
-        meta.textContent = diffNote;
-
-        grid.innerHTML = slots.map(s => {
-          const isDiff = (s.a.pop >= 55 && s.b.pop < 35) || (s.b.pop >= 55 && s.a.pop < 35) || Math.abs(s.a.temp - s.b.temp) >= 2;
-          const tLbl = s.off === 0 ? '現在' : (s.a.isNextDay && s.a.hhmm === '00:00' ? '明日00' : s.a.hhmm);
-          const rowHtml = (cid, name, hr) =>
-            '<div class="dual-row' + (activeCityId === cid ? ' act' : '') + '" data-dswitch="' + cid + '">' +
-              '<span class="dual-c">' + name + '</span>' +
-              '<span class="dual-tp">' + hr.temp + '°</span>' +
-              '<span class="dual-pp' + (hr.pop < 35 ? ' dry' : '') + '">' + hr.pop + '%</span>' +
-            '</div>';
-          return '<div class="dual-col' + (isDiff ? ' diff' : '') + '">' +
-            '<div class="dual-t">' + tLbl + '</div>' +
-            rowHtml('sanxia', '峽', s.a) +
-            rowHtml('banqiao', '板', s.b) +
-          '</div>';
-        }).join('');
-      }
-
       function renderRadarStage(city) {
         document.querySelectorAll('#radarSeg .rseg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-rtab') === radarTab));
+        const box = document.getElementById('radarStageBox');
+        const rObs = document.getElementById('radarObsMeta');
+        if (!radarTab) {
+          box.classList.add('hidden');
+          rObs.textContent = '點擊展開 · 不擋滑動';
+          return;
+        }
+        box.classList.remove('hidden');
         document.getElementById('expWindyWrap').classList.toggle('hidden', radarTab !== 'windy');
         document.getElementById('expCwaWrap').classList.toggle('hidden', radarTab !== 'cwaimg');
 
-        const rObs = document.getElementById('radarObsMeta');
         if (radarTab === 'windy') {
-          rObs.textContent = '即時動態 · 0 分鐘延遲';
+          rObs.textContent = '即時動態 · 再次點擊收合';
           const f = document.getElementById('radarFrame');
-          const la = radarCorridor ? 24.975 : (city.lat + 0.015), lo = radarCorridor ? 121.418 : city.lon, zm = radarCorridor ? 10 : 11;
-          const k = (radarCorridor ? 'cor' : city.id) + '_' + zm;
+          const la = radarCorridor ? 24.975 : city.lat, lo = radarCorridor ? 121.418 : city.lon, zm = radarCorridor ? 10 : 11;
+          const k = (radarCorridor ? 'cor' : city.id) + '_' + zm + '_' + radarResetSeq;
           if (f.getAttribute('data-k') !== k) {
             f.setAttribute('data-k', k);
-            f.src = 'https://embed.windy.com/embed2.html?lat=' + la.toFixed(4) + '&lon=' + lo.toFixed(4) + '&detailLat=' + city.lat.toFixed(4) + '&detailLon=' + city.lon.toFixed(4) + '&width=440&height=296&zoom=' + zm + '&level=surface&overlay=radar&product=radar&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
+            /* 停用 Windy 預報抽屜參數，避免誤觸跳出關不掉的白色預報表 */
+            f.src = 'https://embed.windy.com/embed2.html?lat=' + la.toFixed(4) + '&lon=' + lo.toFixed(4) + '&width=440&height=272&zoom=' + zm + '&level=surface&overlay=radar&product=radar&menu=&message=&marker=true&calendar=now&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
           }
           document.getElementById('radarLoc').textContent = radarCorridor ? '雙城：三峽–板橋' : ('中心：' + city.name);
           document.getElementById('btnRadarMode').textContent = radarCorridor ? '近距中心' : '雙城視野';
@@ -2890,8 +2795,6 @@
           }
         }
 
-        renderDualCompare(city.id);
-
         /* 9. 一條龍同屏交叉比對：5km 實測 × 1.25km 雷達 × 6 家模型 */
         const uwSum = document.getElementById('upwindSummary');
         if (upwind) {
@@ -3095,19 +2998,19 @@
         const pm = currentAqi.pm25 !== null ? ('（PM2.5 ' + currentAqi.pm25 + ' µg/m³）') : '';
         toast('空品警示：AQI ' + currentAqi.aqi + pm + '，外出建議戴口罩');
       });
-      document.getElementById('dualGrid').addEventListener('click', e => {
-        const row = e.target.closest('[data-dswitch]');
-        if (row) { const to = row.getAttribute('data-dswitch'); if (to && to !== activeId) switchCity(to); }
-      });
       document.getElementById('btnCwaRetry').addEventListener('click', () => { prefRoute = null; fetchCwa(true); });
 
-      /* 即時動態雷達分頁切換（Windy / 氣象署官方全圖）與雙城視野切換 */
+      /* 即時動態雷達（預設收合、點擊切換／再次點擊收合＋一鍵重置畫面） */
       document.getElementById('radarSeg').addEventListener('click', e => {
         const b = e.target.closest('[data-rtab]'); if (!b) return;
         const k = b.getAttribute('data-rtab');
-        if (k && k !== radarTab) { radarTab = k; renderAll(); }
+        radarTab = (radarTab === k) ? null : k;
+        renderAll();
       });
       document.getElementById('btnRadarMode').addEventListener('click', () => { radarCorridor = !radarCorridor; renderAll(); });
+      document.getElementById('btnRadarReset').addEventListener('click', () => { radarResetSeq++; renderAll(); toast('已重置雷達畫面'); });
+      document.getElementById('btnRadarClose').addEventListener('click', () => { radarTab = null; renderAll(); });
+      document.getElementById('btnCwaClose').addEventListener('click', () => { radarTab = null; renderAll(); });
 
       /* 雲端學習原地折疊 */
       document.getElementById('btnToggleLearn').addEventListener('click', () => {

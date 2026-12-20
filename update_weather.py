@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-三峽・板橋 1.25km 雷達格點切片 & 24/7 自動延遲對帳學習腳本
-- 僅使用 Python 標準函式庫，免安裝任何套件，在公開 GitHub Repo 執行完全免費無額度消耗。
+三峽・板橋 輕量雲端排程：官方雷達圖、災害特報 & 24/7 雙軌自動延遲對帳學習
+- 僅使用 Python 標準函式庫，免安裝套件，在公開 GitHub Repo 執行免費快速（不再抓取 15MB 雷達格點大檔）。
 - 產出：
-  1. data/radar_local.json : 氣象署 O-A0059-001 (1.25km QPESUMS 雷達回波切片) + O-A0058-003 官方雷達圖連結 + W-C0033-001 警特報 + 最近實測摘要
-  2. data/weights.json     : 24/7 雲端延遲對帳訓練後的 5 家高解析模型命中率、權重與最近對帳日誌
+  1. data/radar_local.json : 氣象署 O-A0058-003 官方合成雷達圖連結 + W-C0033-001 縣市警特報
+  2. data/weights.json     : 24/7 雲端延遲對帳訓練後的 5 家高解析降雨命中率 ＋ 6 家氣溫誤差統計與對帳日誌
   3. data/snapshots.json   : 雲端待批改的 +3h / +6h 預測考卷（內部暫存）
 """
 
@@ -13,7 +13,6 @@ import re
 import json
 import math
 import ssl
-import time
 import urllib.request
 import urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -51,26 +50,17 @@ DECAY_FACTOR = 0.95
 TEMP_DECAY_FACTOR = 0.94
 TEMP_OUTLIER_MAX_DIFF = 8.0   # 氣溫對帳極端值保護（避開測站異常飆溫）
 WX_TEMP_MAX_AGE_MIN = 95      # 氣象站每小時更新，允許 95 分鐘內實測
-MINI_GRID_HALF = 10  # 21x21 cells around center (~25km x 25km at 1.25km/cell)
-
-# 雷達切片抓檔、歷史回放與防呆護欄
-RADAR_FETCH_TIMEOUT = 30      # 單次抓取逾時秒數（避免大檔卡死拖慢排程）
-RADAR_PRIMARY_RETRIES = 2     # 主端點最多嘗試次數（溫和重試，不觸發限流）
-RADAR_RETRY_DELAY = 4         # 重試間隔秒數
-RADAR_MAX_KEEP_MIN = 60       # 抓檔失敗時，舊雷達切片最多保留分鐘數（且不竄改原始時間）
-RADAR_HISTORY_MAX = 6         # 保留最近 6 幀 1.25km 切片供網頁 1 小時動圖回放
-RADAR_HISTORY_MAX_AGE_MIN = 120
 
 
 def now_tw():
     return datetime.now(TW_TZ)
 
 
-def http_get_json(url, timeout=35):
+def http_get_json(url, timeout=25):
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "SanxiaBanqiaoWeatherBot/2.2 (GitHubActions)",
+            "User-Agent": "SanxiaBanqiaoWeatherBot/3.0 (GitHubActions)",
             "Accept": "application/json",
         },
     )
@@ -93,14 +83,6 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return R * 2.0 * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
 
 
-def bearing_deg(lat1, lon1, lat2, lon2):
-    r1, r2 = math.radians(lat1), math.radians(lat2)
-    dlon = math.radians(lon2 - lon1)
-    y = math.sin(dlon) * math.cos(r2)
-    x = math.cos(r1) * math.sin(r2) - math.sin(r1) * math.cos(r2) * math.cos(dlon)
-    return (math.degrees(math.atan2(y, x)) + 360.0) % 360.0
-
-
 def load_json_file(path, default):
     if not os.path.exists(path):
         return default
@@ -117,9 +99,21 @@ def save_json_file(path, obj):
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
 
 
-# =========================================================
-# 1. 解析氣象署 O-A0059-001 (1.25 km QPESUMS 雷達回波格點)
-# =========================================================
+def parse_iso_dt(ts_str):
+    if not ts_str or not isinstance(ts_str, str):
+        return None
+    s = ts_str.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=TW_TZ)
+        return dt.astimezone(TW_TZ)
+    except ValueError:
+        return None
+
+
 def find_nested_key(obj, target_keys):
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -137,157 +131,10 @@ def find_nested_key(obj, target_keys):
     return None
 
 
-def extract_radar_meta_and_content(raw_json):
-    root = raw_json.get("cwaopendata") or raw_json.get("cwbopendata") or raw_json
-    dataset = root.get("dataset") if isinstance(root, dict) else None
-    if not isinstance(dataset, dict):
-        dataset = root
-
-    # 預設為氣象署標準臺灣鄰近區域 1.25 km QPESUMS 格點規格
-    lon0, lat0, res = 115.0, 18.0, 0.0125
-    nx, ny = 921, 881
-    obs_time = ""
-
-    params = find_nested_key(dataset, {"parameter", "Parameter"})
-    if isinstance(params, list):
-        for p in params:
-            if not isinstance(p, dict):
-                continue
-            pname = str(p.get("parameterName") or p.get("ParameterName") or "").strip()
-            pval = str(p.get("parameterValue") or p.get("ParameterValue") or "").strip()
-            if not pval:
-                continue
-            low = pname.lower()
-            try:
-                if "longitude" in low or "經度" in pname:
-                    lon0 = float(pval)
-                elif "latitude" in low or "緯度" in pname:
-                    lat0 = float(pval)
-                elif "resolution" in low or "解析度" in pname:
-                    res = float(pval)
-                elif "dimensionx" in low or "x維度" in low or "網格點數x" in low:
-                    nx = int(float(pval))
-                elif "dimensiony" in low or "y維度" in low or "網格點數y" in low:
-                    ny = int(float(pval))
-                elif "時間" in pname or "datetime" in low or "obstime" in low:
-                    obs_time = pval
-            except ValueError:
-                pass
-
-    if not obs_time:
-        t_val = find_nested_key(dataset, {"DateTime", "obsTime", "ObsTime", "DataTime"})
-        if isinstance(t_val, str):
-            obs_time = t_val
-        elif isinstance(t_val, dict):
-            obs_time = str(t_val.get("DateTime") or t_val.get("obsTime") or "")
-
-    content = find_nested_key(dataset, {"content", "Content"})
-    if not isinstance(content, str) or len(content) < 1000:
-        return None
-
-    # 拆解所有浮點數（支援逗號或空白分隔、科學記號如 -9.990E+02）
-    tokens = re.split(r"[,\s]+", content.strip())
-    vals = []
-    for tk in tokens:
-        if not tk:
-            continue
-        try:
-            vals.append(float(tk))
-        except ValueError:
-            vals.append(-999.0)
-
-    if len(vals) < nx * ny:
-        return None
-
-    return {
-        "lon0": lon0,
-        "lat0": lat0,
-        "res": res,
-        "nx": nx,
-        "ny": ny,
-        "obs_time": obs_time,
-        "vals": vals,
-    }
-
-
-def sanitize_dbz(v):
-    if v is None or v < -50.0 or v > 90.0:
-        return 0.0
-    return max(0.0, v)
-
-
-def slice_radar_for_city(grid, city):
-    lon0, lat0, res = grid["lon0"], grid["lat0"], grid["res"]
-    nx, ny, vals = grid["nx"], grid["ny"], grid["vals"]
-
-    cx = int(round((city["lon"] - lon0) / res))
-    cy = int(round((city["lat"] - lat0) / res))
-    if not (0 <= cx < nx and 0 <= cy < ny):
-        return None
-
-    def get_dbz(ix, iy):
-        if 0 <= ix < nx and 0 <= iy < ny:
-            return sanitize_dbz(vals[iy * nx + ix])
-        return 0.0
-
-    overhead_dbz = round(get_dbz(cx, cy), 1)
-    max_3km = 0.0
-    max_5km = 0.0
-    # 8 方位扇區 (N=0, NE=1, E=2, SE=3, S=4, SW=5, W=6, NW=7) 在 2.5~16 km 內最大 dBZ
-    sector_names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
-    sector_max = {s: 0.0 for s in sector_names}
-    sector_inner = {s: 0.0 for s in sector_names}  # 2.5~8 km
-
-    # 掃描半徑 14 格 (~17.5 km)
-    scan_r = 14
-    for dy in range(-scan_r, scan_r + 1):
-        iy = cy + dy
-        if iy < 0 or iy >= ny:
-            continue
-        glat = lat0 + iy * res
-        for dx in range(-scan_r, scan_r + 1):
-            ix = cx + dx
-            if ix < 0 or ix >= nx:
-                continue
-            d = get_dbz(ix, iy)
-            if d <= 0.0:
-                continue
-            glon = lon0 + ix * res
-            dist = haversine_km(city["lat"], city["lon"], glat, glon)
-            if dist <= 3.0 and d > max_3km:
-                max_3km = d
-            if dist <= 5.0 and d > max_5km:
-                max_5km = d
-            if 2.5 <= dist <= 16.0:
-                brg = bearing_deg(city["lat"], city["lon"], glat, glon)
-                s_idx = int((brg + 22.5) // 45) % 8
-                sname = sector_names[s_idx]
-                if d > sector_max[sname]:
-                    sector_max[sname] = d
-                if dist <= 8.0 and d > sector_inner[sname]:
-                    sector_inner[sname] = d
-
-    # 輸出 21x21 精簡整數回波矩陣（row 0 = 北邊，由北到南方便 Canvas 直接繪製）
-    mini_rows = []
-    for dy in range(MINI_GRID_HALF, -MINI_GRID_HALF - 1, -1):
-        row = []
-        for dx in range(-MINI_GRID_HALF, MINI_GRID_HALF + 1):
-            row.append(int(round(get_dbz(cx + dx, cy + dy))))
-        mini_rows.append(row)
-
-    return {
-        "overhead_dbz": overhead_dbz,
-        "max_3km_dbz": round(max_3km, 1),
-        "max_5km_dbz": round(max_5km, 1),
-        "sectors_16km": {k: round(v, 1) for k, v in sector_max.items()},
-        "sectors_8km": {k: round(v, 1) for k, v in sector_inner.items()},
-        "mini_size": MINI_GRID_HALF * 2 + 1,
-        "cell_km": round(res * 111.0, 2),
-        "mini_grid": mini_rows,
-    }
-
-
-def fetch_cwa_radar_image_url(api_key):
+# =========================================================
+# 1. 氣象署官方合成雷達圖 (O-A0058-003) 與警特報 (W-C0033-001)
+# =========================================================
+def fetch_cwa_radar_image_info(api_key):
     enc = urllib.parse.quote(api_key, safe="")
     for ds in ("O-A0058-003", "O-A0058-001"):
         url = f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/{ds}?Authorization={enc}&downloadType=WEB&format=JSON"
@@ -295,15 +142,18 @@ def fetch_cwa_radar_image_url(api_key):
             j = http_get_json(url, timeout=20)
             purl = find_nested_key(j, {"ProductURL", "productURL", "uri", "URI"})
             if isinstance(purl, str) and purl.startswith("http"):
-                return purl
+                t_val = find_nested_key(j, {"DateTime", "obsTime", "ObsTime", "DataTime"})
+                obs_t = ""
+                if isinstance(t_val, str):
+                    obs_t = t_val
+                elif isinstance(t_val, dict):
+                    obs_t = str(t_val.get("DateTime") or t_val.get("obsTime") or "")
+                return purl, obs_t
         except Exception:
             continue
-    return ""
+    return "", ""
 
 
-# =========================================================
-# 2. 氣象署警特報 (W-C0033-001) 與實測站 (O-A0002/001)
-# =========================================================
 def fetch_cwa_warnings(api_key):
     enc = urllib.parse.quote(api_key, safe="")
     url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0033-001?Authorization={enc}&format=JSON"
@@ -328,6 +178,22 @@ def fetch_cwa_warnings(api_key):
         return out, False
 
 
+def build_radar_payload(now, radar_img_url, radar_obs_time, warnings, warnings_ok, prev_radar):
+    prev = prev_radar if isinstance(prev_radar, dict) else {}
+    eff_img = radar_img_url or prev.get("radar_img_url", "")
+    eff_obs = radar_obs_time or (prev.get("obs_time", "") if not radar_img_url else now.isoformat(timespec="seconds"))
+    eff_warns = warnings if warnings_ok else prev.get("warnings", {})
+    return {
+        "updated_at": now.isoformat(timespec="seconds"),
+        "obs_time": eff_obs,
+        "radar_img_url": eff_img,
+        "warnings": eff_warns,
+    }
+
+
+# =========================================================
+# 2. 氣象署實測站 (O-A0002-001 雨量 / O-A0001-001 氣溫)
+# =========================================================
 def parse_cwa_rain_val(v):
     if v is None:
         return None
@@ -397,7 +263,15 @@ def fetch_cwa_ground_truth(api_key):
                 wx_txt = str(we.get("Weather") or "").strip()
                 if wx_txt == "-99":
                     wx_txt = ""
-                wx_stations.append({"name": st.get("StationName") or "", "obs": (st.get("ObsTime") or {}).get("DateTime") or "", "lat": la, "lon": lo, "temp": temp, "hum": hum, "weather": wx_txt})
+                wx_stations.append({
+                    "name": st.get("StationName") or "",
+                    "obs": (st.get("ObsTime") or {}).get("DateTime") or "",
+                    "lat": la,
+                    "lon": lo,
+                    "temp": temp,
+                    "hum": hum,
+                    "weather": wx_txt,
+                })
             except Exception:
                 continue
     except Exception:
@@ -427,7 +301,7 @@ def nearest_ground_summary(city, rain_stations, wx_stations):
 
 
 # =========================================================
-# 3. 24/7 雲端自動延遲對帳學習 (data/weights.json + snapshots.json)
+# 3. 24/7 雲端雙軌自動延遲對帳學習 (data/weights.json + snapshots.json)
 # =========================================================
 def is_rain_wmo(code):
     return code is not None and ((51 <= code <= 67) or (80 <= code <= 82) or (95 <= code <= 99))
@@ -672,155 +546,6 @@ def run_cloud_auto_training(rain_stations, wx_stations):
     save_json_file(SNAPS_OUT, snaps)
 
 
-def parse_iso_dt(ts_str):
-    if not ts_str or not isinstance(ts_str, str):
-        return None
-    s = ts_str.strip()
-    if s.endswith("Z"):
-        s = s[:-1] + "+00:00"
-    try:
-        dt = datetime.fromisoformat(s)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=TW_TZ)
-        return dt.astimezone(TW_TZ)
-    except ValueError:
-        return None
-
-
-def fetch_radar_grid_with_retry(enc):
-    primary_url = f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0059-001?Authorization={enc}&downloadType=WEB&format=JSON"
-    fallback_url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0059-001?Authorization={enc}&format=JSON"
-
-    # 主端點溫和重試最多 2 次，單次逾時 30 秒，間隔 4 秒；失敗再嘗試備援端點 1 次
-    attempts = [(primary_url, f"fileapi #{i + 1}") for i in range(RADAR_PRIMARY_RETRIES)]
-    attempts.append((fallback_url, "datastore fallback"))
-
-    for idx, (url, label) in enumerate(attempts):
-        try:
-            raw_r = http_get_json(url, timeout=RADAR_FETCH_TIMEOUT)
-            radar_grid = extract_radar_meta_and_content(raw_r)
-            if radar_grid:
-                print(
-                    f"Loaded O-A0059-001 ({label}): {radar_grid['nx']}x{radar_grid['ny']} "
-                    f"res={radar_grid['res']} obs={radar_grid['obs_time']}"
-                )
-                return radar_grid
-            print(f"O-A0059-001 ({label}) returned empty/invalid grid.")
-        except Exception as e:
-            print(f"O-A0059-001 ({label}) failed: {e}")
-
-        if idx < len(attempts) - 1:
-            time.sleep(RADAR_RETRY_DELAY)
-
-    return None
-
-
-def make_history_frame(obs_time, cities_map):
-    compact_cities = {}
-    for cid, sl in (cities_map or {}).items():
-        if isinstance(sl, dict) and isinstance(sl.get("mini_grid"), list):
-            compact_cities[cid] = {
-                "overhead_dbz": sl.get("overhead_dbz", 0.0),
-                "max_5km_dbz": sl.get("max_5km_dbz", 0.0),
-                "cell_km": sl.get("cell_km", 1.39),
-                "mini_grid": sl["mini_grid"],
-            }
-    if not compact_cities or not obs_time:
-        return None
-    return {
-        "obs_time": obs_time,
-        "obs": str(obs_time)[11:16],
-        "cities": compact_cities,
-    }
-
-
-def merge_radar_history(now, prev_radar, new_frame=None):
-    raw_hist = []
-    if isinstance(prev_radar, dict):
-        if isinstance(prev_radar.get("history"), list):
-            raw_hist.extend(prev_radar["history"])
-        elif prev_radar.get("radar_ok") and prev_radar.get("cities"):
-            seed = make_history_frame(prev_radar.get("obs_time") or prev_radar.get("updated_at"), prev_radar.get("cities"))
-            if seed:
-                raw_hist.append(seed)
-    if new_frame:
-        raw_hist.append(new_frame)
-
-    dedup = {}
-    for fr in raw_hist:
-        if not isinstance(fr, dict):
-            continue
-        ot = fr.get("obs_time") or ""
-        if not ot or not isinstance(fr.get("cities"), dict):
-            continue
-        dt = parse_iso_dt(ot)
-        if dt is not None:
-            age_min = (now - dt).total_seconds() / 60.0
-            if age_min > RADAR_HISTORY_MAX_AGE_MIN or age_min < -10.0:
-                continue
-        dedup[ot] = fr
-
-    ordered = [dedup[k] for k in sorted(dedup.keys())]
-    return ordered[-RADAR_HISTORY_MAX:]
-
-
-def build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, prev_radar):
-    prev_ok = isinstance(prev_radar, dict) and bool(prev_radar.get("radar_ok")) and bool(prev_radar.get("cities"))
-    eff_img = radar_img_url or (prev_radar.get("radar_img_url", "") if isinstance(prev_radar, dict) else "")
-    eff_warns = warnings if warnings_ok else (prev_radar.get("warnings", {}) if isinstance(prev_radar, dict) else {})
-
-    if radar_grid:
-        cities_out = {}
-        for city in CITIES:
-            sl = slice_radar_for_city(radar_grid, city)
-            if sl:
-                cities_out[city["id"]] = sl
-        if cities_out:
-            obs_t = radar_grid["obs_time"] or now.isoformat(timespec="seconds")
-            new_fr = make_history_frame(obs_t, cities_out)
-            hist = merge_radar_history(now, prev_radar, new_fr)
-            return {
-                "updated_at": now.isoformat(timespec="seconds"),
-                "obs_time": obs_t,
-                "radar_ok": True,
-                "radar_img_url": eff_img,
-                "warnings": eff_warns,
-                "cities": cities_out,
-                "history": hist,
-            }
-
-    # 抓檔失敗防呆：若上一份切片有效且距今 <= 60 分鐘，原樣保留舊切片與原始時間（絕不竄改時間戳）
-    if prev_ok:
-        ref_dt = parse_iso_dt(prev_radar.get("obs_time")) or parse_iso_dt(prev_radar.get("updated_at"))
-        if ref_dt is not None:
-            age_min = (now - ref_dt).total_seconds() / 60.0
-            if -5.0 <= age_min <= RADAR_MAX_KEEP_MIN:
-                print(
-                    f"Preserving previous valid radar slice (age={age_min:.1f}m <= {RADAR_MAX_KEEP_MIN}m, "
-                    f"obs={prev_radar.get('obs_time', '')})"
-                )
-                return {
-                    "updated_at": prev_radar.get("updated_at", ""),
-                    "obs_time": prev_radar.get("obs_time", ""),
-                    "radar_ok": True,
-                    "radar_img_url": eff_img,
-                    "warnings": eff_warns,
-                    "cities": prev_radar.get("cities", {}),
-                    "history": merge_radar_history(now, prev_radar, None),
-                }
-            print(f"Previous radar slice expired (age={age_min:.1f}m > {RADAR_MAX_KEEP_MIN}m); clearing stale radar.")
-
-    return {
-        "updated_at": now.isoformat(timespec="seconds"),
-        "obs_time": "",
-        "radar_ok": False,
-        "radar_img_url": eff_img,
-        "warnings": eff_warns,
-        "cities": {},
-        "history": [],
-    }
-
-
 def main():
     api_key = (os.environ.get("CWA_API_KEY") or "").strip()
     if not api_key:
@@ -828,22 +553,16 @@ def main():
         return
 
     now = now_tw()
-    enc = urllib.parse.quote(api_key, safe="")
     prev_radar = load_json_file(RADAR_OUT, None)
 
-    # 1. 抓 1.25 km QPESUMS 雷達回波格點 (O-A0059-001)，含溫和重試
-    radar_grid = fetch_radar_grid_with_retry(enc)
-
-    # 2. 抓官方雷達圖 URL 與警特報
-    radar_img_url = fetch_cwa_radar_image_url(api_key)
+    # 1. 抓氣象署官方合成雷達圖 URL 與縣市警特報（極速輕量，不再抓 15MB 格點大檔）
+    radar_img_url, radar_obs_time = fetch_cwa_radar_image_info(api_key)
     warnings, warnings_ok = fetch_cwa_warnings(api_key)
-
-    # 3. 輸出 data/radar_local.json（失敗時最多保留 60 分鐘內有效舊切片，不竄改原始時間）
-    radar_payload = build_radar_payload(now, radar_grid, radar_img_url, warnings, warnings_ok, prev_radar)
+    radar_payload = build_radar_payload(now, radar_img_url, radar_obs_time, warnings, warnings_ok, prev_radar)
     save_json_file(RADAR_OUT, radar_payload)
-    print(f"Saved {RADAR_OUT} ({os.path.getsize(RADAR_OUT)} bytes, radar_ok={radar_payload['radar_ok']})")
+    print(f"Saved {RADAR_OUT} ({os.path.getsize(RADAR_OUT)} bytes, img_ok={bool(radar_payload['radar_img_url'])})")
 
-    # 4. 抓實測站並執行 24/7 雲端自動延遲對帳學習
+    # 2. 抓實測站並執行 24/7 雲端雙軌自動延遲對帳學習
     rain_st, wx_st = fetch_cwa_ground_truth(api_key)
     print(f"Fetched CWA stations: rain={len(rain_st)}, wx={len(wx_st)}")
     run_cloud_auto_training(rain_st, wx_st)

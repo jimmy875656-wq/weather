@@ -471,37 +471,59 @@
       color: #fecdd3;
     }
 
-    /* 馮·雷斯托夫效應：唯一視覺重心決策膠囊卡 */
+    /* 馮·雷斯托夫效應：唯一視覺重心決策膠囊卡（內縮垂直發光條，徹底避開大圓角彎曲） */
     .guidance-bar {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: var(--sp-2);
-      padding: var(--sp-4);
+      padding: var(--sp-4) var(--sp-4) var(--sp-4) 22px;
       border-radius: var(--r-xl);
       background: var(--glass-bg-strong);
       backdrop-filter: blur(26px) saturate(165%);
       -webkit-backdrop-filter: blur(26px) saturate(165%);
       border: 1px solid rgba(74, 222, 128, 0.34);
-      box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 4px 0 0 var(--tokiwa);
+      box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --accent-bar: var(--tokiwa);
+      --accent-glow: rgba(74, 222, 128, 0.55);
+    }
+    .guidance-bar::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      border-radius: var(--r-pill);
+      background: var(--accent-bar);
+      box-shadow: 0 0 10px var(--accent-glow);
     }
     .guidance-bar.mist {
       border-color: var(--glass-border);
-      box-shadow: var(--glass-shadow), inset 4px 0 0 var(--t2);
+      box-shadow: var(--glass-shadow);
+      --accent-bar: var(--t2);
+      --accent-glow: rgba(194, 205, 224, 0.35);
     }
     .guidance-bar.warn {
       border-color: rgba(251, 191, 36, 0.42);
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.14) 0%, rgba(16, 24, 42, 0.68) 65%);
-      box-shadow: 0 18px 38px -14px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 4px 0 0 var(--yamabuki);
+      box-shadow: 0 18px 38px -14px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      --accent-bar: var(--yamabuki);
+      --accent-glow: rgba(251, 191, 36, 0.55);
     }
     .guidance-bar.rain {
       border-color: rgba(86, 204, 242, 0.45);
       background: linear-gradient(145deg, rgba(56, 189, 248, 0.18) 0%, rgba(14, 24, 44, 0.70) 65%);
-      box-shadow: 0 18px 38px -14px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 4px 0 0 var(--ai);
+      box-shadow: 0 18px 38px -14px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --accent-bar: var(--ai);
+      --accent-glow: rgba(86, 204, 242, 0.60);
     }
     .guidance-bar.danger {
       border-color: rgba(251, 113, 133, 0.48);
       background: linear-gradient(145deg, rgba(244, 63, 94, 0.18) 0%, rgba(22, 16, 32, 0.72) 65%);
-      box-shadow: 0 18px 38px -14px rgba(244, 63, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 4px 0 0 var(--shuiro);
+      box-shadow: 0 18px 38px -14px rgba(244, 63, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      --accent-bar: var(--shuiro);
+      --accent-glow: rgba(251, 113, 133, 0.60);
     }
 
     .guidance-main {
@@ -695,12 +717,14 @@
       flex-direction: column;
       gap: var(--sp-2);
     }
-    .dual-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-2); }
+    .dual-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .dual-col {
+      min-width: 0;
+      overflow: hidden;
       background: var(--glass-sub);
       border: 1px solid var(--glass-border-soft);
       border-radius: var(--r-md);
-      padding: var(--sp-2) var(--sp-1);
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       gap: var(--sp-1);
@@ -712,15 +736,17 @@
     }
     .dual-t { font-size: var(--fs-xs); color: var(--t3); text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
     .dual-row {
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 2px;
-      padding: 4px;
+      padding: 4px 5px;
       border-radius: var(--r-sm);
       font-size: var(--fs-xs);
       font-variant-numeric: tabular-nums;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.14s ease;
     }
     .dual-row.act { background: rgba(255, 255, 255, 0.10); }
@@ -758,70 +784,20 @@
     .st-10m.recent { color: var(--yamabuki); }
     .st-sub { font-size: var(--fs-xs); color: var(--t3); font-variant-numeric: tabular-nums; }
 
-    /* 1.25km 雷達專用毛玻璃模組（底部全寬 40px 觸控按鈕列，零誤觸） */
-    .radar-inline-row {
-      display: flex;
-      align-items: stretch;
-      gap: var(--sp-3);
-      background: rgba(6, 10, 20, 0.55);
-      border: 1px solid var(--glass-border-soft);
-      border-radius: var(--r-lg);
-      padding: var(--sp-3);
-    }
-    .radar-mini-cv {
-      width: 128px;
-      height: 128px;
+    /* 即時動態雷達主舞台（減法設計：Windy 即時動態為主，一鍵切氣象署官方全圖） */
+    .radar-seg {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-1);
+      padding: var(--sp-1);
       border-radius: var(--r-md);
-      flex-shrink: 0;
-      display: block;
-      background: #060913;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      cursor: pointer;
+      background: rgba(6, 10, 20, 0.52);
+      border: 1px solid var(--glass-border-soft);
     }
-    .radar-inline-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--sp-2);
-    }
-    .radar-stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--sp-2);
-    }
-    .rs-item { display: flex; flex-direction: column; gap: 2px; }
-    .rs-k { font-size: var(--fs-xs); color: var(--t3); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .rs-v { font-size: var(--fs-md); font-weight: 700; color: var(--t1); line-height: 1.25; white-space: nowrap; }
-    .rs-v.wet { color: var(--ai-hi); }
-    .rs-v.warn { color: var(--yamabuki); }
-    .rs-v.danger { color: var(--shuiro); }
-    .rs-v.ok { color: var(--tokiwa); }
-    .rs-sub { font-size: var(--fs-xs); color: var(--t2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .rs-note { font-size: var(--fs-xs); color: var(--t2); line-height: 1.4; }
-
-    .dbz-mini { display: flex; flex-direction: column; gap: var(--sp-1); }
-    .dbz-bar {
-      height: 4px;
-      border-radius: var(--r-pill);
-      background: linear-gradient(90deg, rgba(86, 204, 242, 0.55) 0%, #38bdf8 25%, #4ade80 50%, #fbbf24 72%, #fb7185 88%, #c084fc 100%);
-    }
-    .dbz-labels { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--t3); }
-
-    /* 全寬獨立雷達控制列（符合大拇指熱區與費茲定律） */
-    .radar-quick-btns {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--sp-2);
-    }
-    .rq-btn {
+    .rseg-btn {
       min-height: 40px;
-      padding: 0 var(--sp-2);
-      border-radius: var(--r-md);
-      background: var(--glass-sub);
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 0 var(--sp-3);
+      border-radius: var(--r-sm);
       font-size: var(--fs-xs);
       font-weight: 700;
       color: var(--t2);
@@ -829,48 +805,23 @@
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
     }
-    .rq-btn:active { transform: scale(0.96); }
-    .rq-btn.active {
-      border-color: rgba(86, 204, 242, 0.50);
+    .rseg-btn:active { transform: scale(0.97); }
+    .rseg-btn.active {
       color: var(--t1);
-      background: rgba(56, 189, 248, 0.18);
-    }
-    .rq-btn.playing {
-      border-color: rgba(125, 211, 252, 0.60);
-      color: var(--ai-hi);
       background: rgba(56, 189, 248, 0.22);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.24);
+      border: 1px solid rgba(86, 204, 242, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .radar-play-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--sp-2);
-      padding: var(--sp-2) var(--sp-3);
-      border-radius: var(--r-md);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(86, 204, 242, 0.30);
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      color: var(--ai-hi);
-      font-variant-numeric: tabular-nums;
-    }
-    .rp-dots { display: inline-flex; align-items: center; gap: 6px; }
-    .rp-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); transition: transform 0.15s ease, background 0.15s ease; }
-    .rp-dot.on { background: var(--ai-hi); transform: scale(1.3); box-shadow: 0 0 8px rgba(125, 211, 252, 0.8); }
-
-    .radar-expand-box {
+    .radar-stage-box {
       border-radius: var(--r-lg);
       overflow: hidden;
       background: rgba(6, 10, 20, 0.72);
       border: 1px solid var(--glass-border);
     }
-    .radar-big-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); padding: var(--sp-3); }
-    .radar-big-cv { width: 264px; height: 264px; border-radius: var(--r-md); display: block; background: #060913; border: 1px solid rgba(255, 255, 255, 0.10); }
-    .radar-frame { width: 100%; height: 288px; border: 0; display: block; }
+    .radar-frame { width: 100%; height: 296px; border: 0; display: block; }
     .radar-bar {
       display: flex;
       align-items: center;
@@ -1391,54 +1342,20 @@
       <div class="st-grid" id="stGrid"></div>
     </section>
 
-    <!-- 4B. 獨立便當模組：1.25 km 頭頂雷達（全寬獨立控制列，徹底改善誤觸） -->
+    <!-- 4B. 獨立便當模組：即時動態雷達（Windy 主舞台 ＋ 一鍵切氣象署官方全圖） -->
     <section class="panel">
       <div class="sec-head">
-        <h2 class="sec-title"><span id="icoRadSec"></span>1.25 km 頭頂雷達</h2>
-        <span class="sec-sub" id="radarObsMeta">等待切片...</span>
+        <h2 class="sec-title"><span id="icoRadSec"></span>即時動態雷達</h2>
+        <span class="sec-sub" id="radarObsMeta">Windy 即時動態</span>
       </div>
 
-      <div class="radar-inline-row">
-        <canvas class="radar-mini-cv" id="radarMiniCanvas" width="252" height="252"></canvas>
-        <div class="radar-inline-info">
-          <div class="radar-stat-grid">
-            <div class="rs-item"><span class="rs-k" id="rsOverheadK">頭頂雨勢</span><span class="rs-v" id="rsOverhead">--</span><span class="rs-sub" id="rsOverheadSub">--</span></div>
-            <div class="rs-item"><span class="rs-k" id="rsMax5K">5km 最強</span><span class="rs-v" id="rsMax5">--</span><span class="rs-sub" id="rsMax5Sub">--</span></div>
-          </div>
-          <div class="rs-note" id="rsNote">黃色箭頭為風向來源，虛線為方圓 5 km。</div>
-          <div class="dbz-mini">
-            <div class="dbz-bar"></div>
-            <div class="dbz-labels"><span>微雨</span><span>陣雨</span><span>大雨</span><span>豪雨</span></div>
-          </div>
-        </div>
+      <div class="radar-seg" id="radarSeg">
+        <button class="rseg-btn active" data-rtab="windy" type="button">Windy 即時動態</button>
+        <button class="rseg-btn" data-rtab="cwaimg" type="button">氣象署官方全圖</button>
       </div>
 
-      <!-- 獨立全寬 40px 觸控控制列 -->
-      <div class="radar-quick-btns" id="radarQuickBtns">
-        <button class="rq-btn" id="btnRadarPlay" type="button">▶ 回放</button>
-        <button class="rq-btn" data-rexp="big" type="button">放大</button>
-        <button class="rq-btn" data-rexp="windy" type="button">Windy</button>
-        <button class="rq-btn" data-rexp="cwaimg" type="button">官方圖</button>
-      </div>
-
-      <div class="radar-play-bar hidden" id="radarPlayBar">
-        <span id="radarPlayTxt">▶ 過去 1 小時回放</span>
-        <span class="rp-dots" id="radarPlayDots"></span>
-      </div>
-
-      <!-- 原地展開區（放大 / Windy / 官方圖） -->
-      <div class="radar-expand-box hidden" id="radarExpandBox">
-        <div class="radar-big-wrap hidden" id="expBigWrap">
-          <canvas class="radar-big-cv" id="radarBigCanvas" width="256" height="256"></canvas>
-          <div class="radar-bar" style="width:100%;border-radius:10px;">
-            <span id="expBigMeta">1.25km 放大雷達（含周邊地標）</span>
-            <span style="display:inline-flex;gap:12px;">
-              <button id="btnBigPlay" type="button">▶ 回放</button>
-              <button id="btnCloseExpBig" type="button">收合</button>
-            </span>
-          </div>
-        </div>
-        <div class="hidden" id="expWindyWrap">
+      <div class="radar-stage-box">
+        <div id="expWindyWrap">
           <iframe class="radar-frame" id="radarFrame" loading="lazy" title="Windy 即時動態雷達"></iframe>
           <div class="windy-legend">
             <span style="color:var(--t3);font-weight:600;">按左下 ▶ 看飄向</span>
@@ -1578,19 +1495,6 @@
         { id: 'banqiao', name: '板橋', lat: 25.0143, lon: 121.4672, elev: 10, county: '新北市', town: '板橋區', pinned: true }
       ];
 
-      const LANDMARKS = [
-        { name: '三峽', lat: 24.9347, lon: 121.3689 },
-        { name: '板橋', lat: 25.0143, lon: 121.4672 },
-        { name: '鶯歌', lat: 24.9554, lon: 121.3543 },
-        { name: '樹林', lat: 24.9912, lon: 121.4244 },
-        { name: '土城', lat: 24.9722, lon: 121.4435 },
-        { name: '中和', lat: 24.9994, lon: 121.4980 },
-        { name: '新莊', lat: 25.0359, lon: 121.4505 },
-        { name: '新店', lat: 24.9675, lon: 121.5418 },
-        { name: '大溪', lat: 24.8807, lon: 121.2870 },
-        { name: '桃園', lat: 24.9936, lon: 121.3010 }
-      ];
-
       const MODELS = [
         { id: 'jma',   name: '日本',   res: '5km',     hi: true,  ai: false, rainShort: true,  mult: 1.55, tempMult: 1.20, midMult: 1.05, tries: ['jma_seamless', 'jma_msm'] },
         { id: 'ecmwf', name: '歐洲',   res: '9km',     hi: true,  ai: false, rainShort: true,  mult: 1.35, tempMult: 1.30, midMult: 1.25, tries: ['ecmwf_ifs', 'ecmwf_ifs025'] },
@@ -1638,11 +1542,10 @@
       let snaps = getObj(K_SNAPS, []); if (!Array.isArray(snaps)) snaps = [];
       let autoEnabled = getObj(K_AUTO, { enabled: true }).enabled !== false;
 
-      let activeId = 'sanxia', radarExpand = null, learnOpen = false;
+      let activeId = 'sanxia', radarTab = 'windy', learnOpen = false;
       let wxCache = {}, cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' };
       let fc3Cache = {}, fc7Cache = {}, prefRoute = null, radarCorridor = false, lastGps = null, lastRefreshTs = 0, resetArmed = false;
       let cloudRadar = null, cloudWeights = null, liveWarnings = {}, currentActiveWarns = [], aqiCache = {}, currentAqi = null;
-      let radarPlaying = false, radarPlayIdx = 0, radarPlayTimer = null, radarPlayHold = 0;
 
       /* =========================================================
          2. 精細日式單線 SVG 圖示
@@ -1737,23 +1640,7 @@
       }
       const humHint   = h => h === null ? '--' : (h < 45 ? '乾燥' : (h < 70 ? '適中' : (h < 85 ? '偏濕' : '高濕易起霧')));
       const windHint  = b => b <= 2 ? '平穩無風' : (b <= 4 ? '微風好撐傘' : (b === 5 ? '有風可撐傘' : (b === 6 ? '強風易開花' : '改穿雨衣')));
-      /* 雷達回波 dBZ 翻譯（Marshall-Palmer Z=200·R^1.6 換算雨率＋直覺中文雨勢） */
-      function describeDbz(dbz) {
-        const v = typeof dbz === 'number' && !isNaN(dbz) ? Math.max(0, dbz) : 0;
-        const vInt = Math.round(v);
-        if (v < 15) return { label: '無降雨', cls: 'ok', rate: 0, rateTxt: '無明顯回波', dbzTxt: v > 0 ? (vInt + ' dBZ') : '0 dBZ' };
-        const z = Math.pow(10, v / 10);
-        const r = Math.pow(z / 200, 1 / 1.6);
-        const rateTxt = r >= 10 ? ('約 ' + Math.round(r) + ' mm/h') : ('約 ' + r.toFixed(1) + ' mm/h');
-        if (v < 25) return { label: '毛毛微雨', cls: 'wet', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
-        if (v < 35) return { label: '穩定陣雨', cls: 'wet', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
-        if (v < 45) return { label: '較大雨勢', cls: 'warn', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
-        if (v < 55) return { label: '強對流雨', cls: 'danger', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
-        return { label: '劇烈豪雨', cls: 'danger', rate: r, rateTxt: rateTxt, dbzTxt: vInt + ' dBZ' };
-      }
-
-      const degToCompass   = d => ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
-      const degToSectorKey = d => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
+      const degToCompass = d => ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
 
       function haversineKm(lat1, lon1, lat2, lon2) {
         const R = 6371, rad = d => d * Math.PI / 180;
@@ -1769,43 +1656,7 @@
       }
       function angDiff(a, b) { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
 
-      function getFreshCloudRadar(city) {
-        if (!cloudRadar || !cloudRadar.radar_ok || !cloudRadar.cities || !city) return null;
-        const obsMs = Date.parse(cloudRadar.obs_time || '');
-        const updMs = Date.parse(cloudRadar.updated_at || '');
-        const refMs = !isNaN(obsMs) ? obsMs : updMs;
-        const ageMin = !isNaN(refMs) ? Math.max(0, Math.round((Date.now() - refMs) / 60000)) : 0;
-        if (!isNaN(updMs) && (Date.now() - updMs) > 75 * 60000) return null;
-        const sl = cloudRadar.cities[city.id];
-        if (!sl) return null;
-        return Object.assign({
-          obs: (cloudRadar.obs_time || cloudRadar.updated_at || '').slice(11, 16),
-          obs_time: cloudRadar.obs_time || cloudRadar.updated_at || '',
-          updated_at: cloudRadar.updated_at,
-          ageMin: ageMin,
-          stale: ageMin >= 28
-        }, sl);
-      }
-
-      function getRadarFrames(city, latestSl) {
-        const out = [], seen = new Set();
-        if (cloudRadar && Array.isArray(cloudRadar.history) && city) {
-          cloudRadar.history.forEach(fr => {
-            if (!fr || !fr.cities || !fr.cities[city.id] || !Array.isArray(fr.cities[city.id].mini_grid)) return;
-            const k = fr.obs_time || fr.obs || '';
-            if (!k || seen.has(k)) return;
-            seen.add(k);
-            out.push(Object.assign({ obs: fr.obs || String(k).slice(11, 16), obs_time: k }, fr.cities[city.id]));
-          });
-        }
-        if (latestSl && Array.isArray(latestSl.mini_grid)) {
-          const lk = latestSl.obs_time || latestSl.obs || 'latest';
-          if (!seen.has(lk)) out.push(latestSl);
-        }
-        return out;
-      }
-
-      function computeUpwindAlert(city, cwaSum, auxBundle, radarSl) {
+      function computeUpwindAlert(city, cwaSum, auxBundle) {
         if (!city) return null;
         let windDir = null, windMs = null, windSrc = '';
         if (cwaSum && cwaSum.nearestWx && cwaSum.nearestWx.st) {
@@ -1818,7 +1669,7 @@
         }
         if (windDir === null) return null;
 
-        const compass = degToCompass(windDir), secKey = degToSectorKey(windDir);
+        const compass = degToCompass(windDir);
         const steerKmh = Math.max(18, Math.min(48, ((windMs || 3) * 3.6) * 1.7));
         const inner = [], outer = [];
         if (cwaCache.ok) {
@@ -1842,20 +1693,6 @@
             compass: compass, windDir: windDir, stationName: lead.st.name, distKm: lead.dist, p10: lead.st.p10, trend: trend,
             etaLo: Math.max(5, Math.round(etaMin * 0.75)), etaHi: Math.round(etaMin * 1.25), checked: inner.length + outer.length
           };
-        }
-
-        if (radarSl && !radarSl.stale) {
-          const dbz8 = (radarSl.sectors_8km && radarSl.sectors_8km[secKey]) || 0;
-          const dbz16 = (radarSl.sectors_16km && radarSl.sectors_16km[secKey]) || 0;
-          if (dbz8 >= 24 || dbz16 >= 28) {
-            const isNear = dbz8 >= 24, dEst = isNear ? 5.5 : 12.0;
-            const etaMin = Math.max(6, Math.min(45, Math.round((dEst / steerKmh) * 60)));
-            return {
-              active: true, source: 'radar', ring: isNear ? '1.25km 內圈回波' : '1.25km 外圈回波',
-              compass: compass, windDir: windDir, dbz: isNear ? dbz8 : dbz16, distKm: dEst,
-              etaLo: Math.max(5, Math.round(etaMin * 0.75)), etaHi: Math.round(etaMin * 1.25), checked: inner.length + outer.length
-            };
-          }
         }
         return { active: false, compass: compass, windDir: windDir, checked: inner.length + outer.length, windSrc: windSrc };
       }
@@ -2678,138 +2515,6 @@
         svg.innerHTML = body;
       }
 
-      function dbzColor(v) {
-        if (v < 10) return 'rgba(15,23,42,0)';
-        if (v < 20) return 'rgba(78,168,222,0.48)';
-        if (v < 30) return 'rgba(86,204,242,0.82)';
-        if (v < 40) return 'rgba(78,184,131,0.88)';
-        if (v < 48) return 'rgba(229,169,60,0.92)';
-        if (v < 55) return 'rgba(224,90,109,0.95)';
-        return 'rgba(192,132,252,0.98)';
-      }
-
-      function drawRadarCanvas(cvId, city, radarSl, windDir, isMini) {
-        const cv = document.getElementById(cvId);
-        if (!cv || !cv.getContext) return;
-        const ctx = cv.getContext('2d');
-        const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
-        ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = '#060913';
-        ctx.fillRect(0, 0, W, H);
-
-        if (!radarSl || !Array.isArray(radarSl.mini_grid)) {
-          ctx.fillStyle = '#90a0ba';
-          ctx.font = isMini ? '600 18px sans-serif' : '12px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('等待雲端切片', cx, cy - 6);
-          ctx.font = isMini ? '14px sans-serif' : '11px sans-serif';
-          ctx.fillText('可點右側 Windy', cx, cy + 18);
-          return;
-        }
-
-        const n = radarSl.mini_grid.length, cellPx = W / n, cellKm = radarSl.cell_km || 1.39, pxPerKm = cellPx / cellKm;
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            const v = radarSl.mini_grid[r][c] || 0;
-            if (v >= 10) { ctx.fillStyle = dbzColor(v); ctx.fillRect(c * cellPx, r * cellPx, cellPx + 0.5, cellPx + 0.5); }
-          }
-        }
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
-        ctx.lineWidth = isMini ? 1.5 : 1;
-        ctx.beginPath(); ctx.moveTo(cx, 16); ctx.lineTo(cx, H - 16); ctx.moveTo(16, cy); ctx.lineTo(W - 16, cy); ctx.stroke();
-
-        ctx.fillStyle = 'rgba(194,205,224,0.85)';
-        ctx.font = isMini ? '700 16px sans-serif' : '600 10px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('N', cx, isMini ? 16 : 11);
-        ctx.fillText('S', cx, H - (isMini ? 5 : 3));
-        ctx.textAlign = 'left'; ctx.fillText('W', isMini ? 6 : 4, cy + (isMini ? 5 : 3));
-        ctx.textAlign = 'right'; ctx.fillText('E', W - (isMini ? 6 : 4), cy + (isMini ? 5 : 3));
-
-        [5, 10].forEach(km => {
-          ctx.beginPath();
-          ctx.arc(cx, cy, km * pxPerKm, 0, Math.PI * 2);
-          ctx.strokeStyle = km === 5 ? 'rgba(242,243,245,0.38)' : 'rgba(255,255,255,0.16)';
-          ctx.lineWidth = km === 5 ? (isMini ? 2 : 1.2) : (isMini ? 1.4 : 1);
-          ctx.setLineDash(km === 5 ? (isMini ? [6, 5] : [4, 3]) : []);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          if (!isMini) {
-            ctx.fillStyle = 'rgba(194,205,224,0.85)';
-            ctx.font = '10px sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillText(km + 'km', cx + km * pxPerKm - 24, cy - 4);
-          }
-        });
-
-        /* 預留保護框（避免地標撞到中心點、N/E/S/W 與風向箭頭） */
-        const placed = [
-          { x1: cx - 18, y1: cy - 18, x2: cx + 18, y2: cy + 18 },
-          { x1: cx - 14, y1: 0, x2: cx + 14, y2: 22 },
-          { x1: cx - 14, y1: H - 22, x2: cx + 14, y2: H },
-          { x1: 0, y1: cy - 14, x2: 22, y2: cy + 14 },
-          { x1: W - 22, y1: cy - 14, x2: W, y2: cy + 14 }
-        ];
-
-        /* 風向來源箭頭避開 N/E/S/W 邊緣字樣，從 11.4km 指向 8.6km 清晰跨過 10km 圈 */
-        if (typeof windDir === 'number' && !isNaN(windDir)) {
-          const rad = (windDir - 90) * Math.PI / 180;
-          const rOut = Math.min(W * 0.39, 11.4 * pxPerKm), rIn = 8.6 * pxPerKm;
-          const x1 = cx + Math.cos(rad) * rOut, y1 = cy + Math.sin(rad) * rOut;
-          const x2 = cx + Math.cos(rad) * rIn,  y2 = cy + Math.sin(rad) * rIn;
-          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-          ctx.strokeStyle = '#e5a93c'; ctx.lineWidth = isMini ? 3.2 : 2.2; ctx.stroke();
-          const a = Math.atan2(y2 - y1, x2 - x1), hl = isMini ? 10 : 7;
-          ctx.beginPath();
-          ctx.moveTo(x2, y2);
-          ctx.lineTo(x2 - hl * Math.cos(a - 0.48), y2 - hl * Math.sin(a - 0.48));
-          ctx.lineTo(x2 - hl * Math.cos(a + 0.48), y2 - hl * Math.sin(a + 0.48));
-          ctx.closePath(); ctx.fillStyle = '#e5a93c'; ctx.fill();
-          placed.push({ x1: Math.min(x1, x2) - 8, y1: Math.min(y1, y2) - 8, x2: Math.max(x1, x2) + 8, y2: Math.max(y1, y2) + 8 });
-        }
-
-        /* 2D 防重疊地標投影（撞車自動換位或略過，絕不擠成一團） */
-        const kmLat = 111.0, kmLon = 111.0 * Math.cos(city.lat * Math.PI / 180);
-        const nearbyLm = LANDMARKS
-          .map(lm => ({ lm: lm, dist: haversineKm(city.lat, city.lon, lm.lat, lm.lon) }))
-          .filter(x => x.dist >= 2.2 && x.dist <= 13.5)
-          .sort((a, b) => a.dist - b.dist);
-        const maxLm = isMini ? 3 : 8;
-        const lblW = isMini ? 36 : 24, lblH = isMini ? 16 : 12;
-        const overlaps = b => placed.some(p => !(b.x2 < p.x1 || b.x1 > p.x2 || b.y2 < p.y1 || b.y1 > p.y2));
-        let drawnLm = 0;
-
-        ctx.font = isMini ? '700 14.5px sans-serif' : '600 10px sans-serif';
-        ctx.textAlign = 'center';
-        nearbyLm.forEach(({ lm }) => {
-          if (drawnLm >= maxLm) return;
-          const lx = cx + (lm.lon - city.lon) * kmLon * pxPerKm;
-          const ly = cy - (lm.lat - city.lat) * kmLat * pxPerKm;
-          if (lx < 22 || lx > W - 22 || ly < 22 || ly > H - 18) return;
-          const cands = [
-            { tx: lx, ty: ly - (isMini ? 7 : 5) },
-            { tx: lx, ty: ly + (isMini ? 17 : 12) },
-            { tx: lx + (isMini ? 22 : 16), ty: ly + 4 },
-            { tx: lx - (isMini ? 22 : 16), ty: ly + 4 }
-          ];
-          const picked = cands.find(c => {
-            const box = { x1: c.tx - lblW / 2, y1: c.ty - lblH, x2: c.tx + lblW / 2, y2: c.ty + 2 };
-            return box.x1 > 6 && box.x2 < W - 6 && box.y1 > 6 && box.y2 < H - 6 && !overlaps(box);
-          });
-          if (!picked) return;
-          placed.push({ x1: picked.tx - lblW / 2 - 2, y1: picked.ty - lblH - 2, x2: picked.tx + lblW / 2 + 2, y2: picked.ty + 4 });
-          ctx.beginPath(); ctx.arc(lx, ly, isMini ? 3 : 2.2, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(242,243,245,0.85)'; ctx.fill();
-          ctx.fillStyle = 'rgba(242,243,245,0.88)';
-          ctx.fillText(lm.name, picked.tx, picked.ty);
-          drawnLm++;
-        });
-
-        ctx.beginPath(); ctx.arc(cx, cy, isMini ? 6.5 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#f2f3f5'; ctx.fill();
-        ctx.strokeStyle = '#4ea8de'; ctx.lineWidth = isMini ? 3 : 2; ctx.stroke();
-      }
 
       /* =========================================================
          9. 全畫面直滑渲染
@@ -2886,7 +2591,6 @@
           const rowHtml = (cid, name, hr) =>
             '<div class="dual-row' + (activeCityId === cid ? ' act' : '') + '" data-dswitch="' + cid + '">' +
               '<span class="dual-c">' + name + '</span>' +
-              wxIcon(hr.icon, 13) +
               '<span class="dual-tp">' + hr.temp + '°</span>' +
               '<span class="dual-pp' + (hr.pop < 35 ? ' dry' : '') + '">' + hr.pop + '%</span>' +
             '</div>';
@@ -2898,106 +2602,33 @@
         }).join('');
       }
 
-      function stopRadarPlay(silent) {
-        if (radarPlayTimer) { clearInterval(radarPlayTimer); radarPlayTimer = null; }
-        const was = radarPlaying;
-        radarPlaying = false; radarPlayIdx = 0; radarPlayHold = 0;
-        if (was && !silent) renderAll();
-      }
+      function renderRadarStage(city) {
+        document.querySelectorAll('#radarSeg .rseg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-rtab') === radarTab));
+        document.getElementById('expWindyWrap').classList.toggle('hidden', radarTab !== 'windy');
+        document.getElementById('expCwaWrap').classList.toggle('hidden', radarTab !== 'cwaimg');
 
-      function applyRadarFrameVisuals(city, frame, frames, idx, windDir) {
-        drawRadarCanvas('radarMiniCanvas', city, frame, windDir, true);
-        if (radarExpand === 'big') {
-          drawRadarCanvas('radarBigCanvas', city, frame, windDir, false);
-          document.getElementById('expBigMeta').textContent = city.name + ' 回放 ' + (frame.obs || '--') + '（' + (idx + 1) + '/' + frames.length + '）';
-        }
-        const ovD = describeDbz(frame.overhead_dbz), m5D = describeDbz(frame.max_5km_dbz);
         const rObs = document.getElementById('radarObsMeta');
-        rObs.textContent = '▶ 回放 ' + (frame.obs || '--') + '（' + (idx + 1) + '/' + frames.length + '）';
-        rObs.style.color = 'var(--ai-hi)';
-        document.getElementById('rsOverheadK').textContent = '頭頂 · ' + ovD.dbzTxt;
-        const rsOv = document.getElementById('rsOverhead');
-        rsOv.textContent = ovD.label; rsOv.className = 'rs-v ' + ovD.cls;
-        document.getElementById('rsOverheadSub').textContent = ovD.rateTxt;
-        document.getElementById('rsMax5K').textContent = '5km · ' + m5D.dbzTxt;
-        const rsM5 = document.getElementById('rsMax5');
-        rsM5.textContent = m5D.label; rsM5.className = 'rs-v ' + m5D.cls;
-        document.getElementById('rsMax5Sub').textContent = m5D.rateTxt;
-
-        const bar = document.getElementById('radarPlayBar');
-        bar.classList.remove('hidden');
-        document.getElementById('radarPlayTxt').textContent = '▶ 過去切片回放 · ' + (frame.obs || '--') + (idx === frames.length - 1 ? '（最新）' : '');
-        document.getElementById('radarPlayDots').innerHTML = frames.map((_, i) => '<span class="rp-dot' + (i === idx ? ' on' : '') + '"></span>').join('');
-      }
-
-      function toggleRadarPlay() {
-        const city = cities.find(c => c.id === activeId) || cities[0];
-        const radarSl = getFreshCloudRadar(city);
-        const frames = getRadarFrames(city, radarSl);
-        if (radarPlaying) { stopRadarPlay(false); return; }
-        if (frames.length < 2) {
-          toast('切片累積中（需 ≥2 幀，下一次雲端排程更新後即可回放）');
-          return;
-        }
-        radarPlaying = true;
-        radarPlayIdx = 0;
-        radarPlayHold = 0;
-        const tick = () => {
-          const cNow = cities.find(c => c.id === activeId) || cities[0];
-          const slNow = getFreshCloudRadar(cNow);
-          const fNow = getRadarFrames(cNow, slNow);
-          if (!radarPlaying || fNow.length < 2) { stopRadarPlay(false); return; }
-          const bNow = wxCache[cNow.id], cwaNow = getCwaSummary(cNow);
-          const wxNow = (cwaNow && cwaNow.nearestWx) ? cwaNow.nearestWx.st : null;
-          const auxNow = bNow && bNow.aux && bNow.aux.current ? bNow.aux.current : null;
-          const wDir = (wxNow && wxNow.windDir !== null) ? wxNow.windDir : (auxNow ? auxNow.wind_direction_10m : null);
-          const idx = radarPlayIdx % fNow.length;
-          applyRadarFrameVisuals(cNow, fNow[idx], fNow, idx, wDir);
-          /* 最新一幀多停留一拍，方便看清楚雨帶最終落點 */
-          if (idx === fNow.length - 1 && radarPlayHold < 1) {
-            radarPlayHold++;
-          } else {
-            radarPlayHold = 0;
-            radarPlayIdx = (idx + 1) % fNow.length;
-          }
-        };
-        document.getElementById('btnRadarPlay').textContent = '⏸ 停止';
-        document.getElementById('btnRadarPlay').classList.add('playing');
-        document.getElementById('btnBigPlay').textContent = '⏸ 停止';
-        tick();
-        radarPlayTimer = setInterval(tick, 750);
-      }
-
-      function renderRadarExpand(city, radarSl, windDir) {
-        document.querySelectorAll('#radarQuickBtns .rq-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-rexp') === radarExpand));
-        const box = document.getElementById('radarExpandBox');
-        if (!radarExpand) { box.classList.add('hidden'); return; }
-        box.classList.remove('hidden');
-
-        document.getElementById('expBigWrap').classList.toggle('hidden', radarExpand !== 'big');
-        document.getElementById('expWindyWrap').classList.toggle('hidden', radarExpand !== 'windy');
-        document.getElementById('expCwaWrap').classList.toggle('hidden', radarExpand !== 'cwaimg');
-
-        if (radarExpand === 'big') {
-          drawRadarCanvas('radarBigCanvas', city, radarSl, windDir, false);
-          document.getElementById('expBigMeta').textContent = radarSl ? (city.name + ' 1.25km 放大切片（' + (radarSl.obs || '最新') + '）') : '待雲端 1.25km 切片';
-        } else if (radarExpand === 'windy') {
+        if (radarTab === 'windy') {
+          rObs.textContent = '即時動態 · 0 分鐘延遲';
           const f = document.getElementById('radarFrame');
           const la = radarCorridor ? 24.975 : (city.lat + 0.015), lo = radarCorridor ? 121.418 : city.lon, zm = radarCorridor ? 10 : 11;
           const k = (radarCorridor ? 'cor' : city.id) + '_' + zm;
           if (f.getAttribute('data-k') !== k) {
             f.setAttribute('data-k', k);
-            f.src = 'https://embed.windy.com/embed2.html?lat=' + la.toFixed(4) + '&lon=' + lo.toFixed(4) + '&detailLat=' + city.lat.toFixed(4) + '&detailLon=' + city.lon.toFixed(4) + '&width=440&height=280&zoom=' + zm + '&level=surface&overlay=radar&product=radar&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
+            f.src = 'https://embed.windy.com/embed2.html?lat=' + la.toFixed(4) + '&lon=' + lo.toFixed(4) + '&detailLat=' + city.lat.toFixed(4) + '&detailLon=' + city.lon.toFixed(4) + '&width=440&height=296&zoom=' + zm + '&level=surface&overlay=radar&product=radar&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
           }
           document.getElementById('radarLoc').textContent = radarCorridor ? '雙城：三峽–板橋' : ('中心：' + city.name);
           document.getElementById('btnRadarMode').textContent = radarCorridor ? '近距中心' : '雙城視野';
-        } else if (radarExpand === 'cwaimg') {
+        } else {
           const img = document.getElementById('cwaImgEl'), meta = document.getElementById('cwaImgMeta');
           const url = cloudRadar && cloudRadar.radar_img_url;
+          const obsT = (cloudRadar && (cloudRadar.obs_time || cloudRadar.updated_at) || '').slice(11, 16);
+          rObs.textContent = obsT ? ('官方全圖 · ' + obsT) : '氣象署官方合成圖';
           if (url) {
-            img.src = url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000);
+            const bustUrl = url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000);
+            if (img.getAttribute('data-u') !== bustUrl) { img.setAttribute('data-u', bustUrl); img.src = bustUrl; }
             img.classList.remove('hidden');
-            meta.textContent = '氣象署官方雷達回波圖（' + ((cloudRadar.obs_time || '').slice(11, 16) || '最新') + '）';
+            meta.textContent = '氣象署官方雷達回波圖' + (obsT ? ('（' + obsT + '）') : '');
           } else {
             img.classList.add('hidden');
             meta.textContent = '待雲端排程抓圖，可點右側直連官網';
@@ -3015,7 +2646,6 @@
         const cwa = getCwaSummary(city);
         const wx = (cwa && cwa.nearestWx) ? cwa.nearestWx.st : null;
         const auxCur = b.aux && b.aux.current ? b.aux.current : null;
-        const radarSl = getFreshCloudRadar(city);
 
         /* 1. 動態微光 */
         const effTemp = wx ? wx.temp : cons.temp;
@@ -3149,11 +2779,6 @@
           } else if (cwa.status === 'recent') {
             if (!cons.isRain) hIcon = 'drizzle';
             dType = 'warn'; dTxt = '周邊剛飄過雨（1h ' + cwa.max1h.toFixed(1) + ' mm），建議備傘';
-          } else if (radarSl && !radarSl.stale && (radarSl.overhead_dbz >= 20 || radarSl.max_3km_dbz >= 24)) {
-            const topDbz = Math.max(radarSl.overhead_dbz, radarSl.max_3km_dbz);
-            const rdInfo = describeDbz(topDbz);
-            if (!cons.isRain) hIcon = 'drizzle';
-            dType = 'warn'; dTxt = '1.25km 雷達偵測頭頂「' + rdInfo.label + '」（' + rdInfo.rateTxt + '），恐開始落雨・建議備傘';
           } else if (nowHr && nowHr.pop >= 60 && nowHr.mmAvg >= 0.25) {
             dType = 'warn';
             dTxt = '測站未跳格 · 本小時降雨機率 ' + nowHr.pop + '%（' + nowHr.mmAvg.toFixed(1) + 'mm）' + (heavyRainHr ? ('，' + fmtHrLabel(heavyRainHr) + ' 後轉大・請帶傘') : '，出門請帶傘');
@@ -3189,15 +2814,10 @@
         if (subNotes.length) { gn.textContent = subNotes.join(' · '); gn.classList.remove('hidden'); }
         else gn.classList.add('hidden');
 
-        const upwind = computeUpwindAlert(city, cwa, b.aux, radarSl);
+        const upwind = computeUpwindAlert(city, cwa, b.aux);
         const uwLine = document.getElementById('upwindLine');
         if (upwind && upwind.active && !(cwa && cwa.status === 'wet')) {
-          if (upwind.source === 'station') {
-            uwLine.innerHTML = '↗ <strong>' + upwind.ring + '（' + upwind.trend + '）</strong>：上風' + upwind.compass + '方 ' + upwind.distKm.toFixed(1) + ' km（' + esc(upwind.stationName) + '）已測 ' + upwind.p10.toFixed(1) + 'mm，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
-          } else {
-            const uwD = describeDbz(upwind.dbz);
-            uwLine.innerHTML = '↗ <strong>' + upwind.ring + '</strong>：上風' + upwind.compass + '方偵測 <strong>' + uwD.label + '（' + uwD.rateTxt + '）</strong>，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
-          }
+          uwLine.innerHTML = '↗ <strong>' + upwind.ring + '（' + upwind.trend + '）</strong>：上風' + upwind.compass + '方 ' + upwind.distKm.toFixed(1) + ' km（' + esc(upwind.stationName) + '）已測 ' + upwind.p10.toFixed(1) + 'mm，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
           uwLine.classList.remove('hidden');
         } else uwLine.classList.add('hidden');
 
@@ -3288,54 +2908,8 @@
           return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub">10分 · 1h ' + s.p1h.toFixed(1) + '</div></div>';
         }).join('') : '';
 
-        /* 1.25km 常駐並排雷達卡（直覺中文雨勢＋估算雨率＋小字 dBZ） */
-        drawRadarCanvas('radarMiniCanvas', city, radarSl, windDir, true);
-        const rObs = document.getElementById('radarObsMeta');
-        const rsOvK = document.getElementById('rsOverheadK'), rsOv = document.getElementById('rsOverhead'), rsOvS = document.getElementById('rsOverheadSub');
-        const rsM5K = document.getElementById('rsMax5K'), rsM5 = document.getElementById('rsMax5'), rsM5S = document.getElementById('rsMax5Sub');
-        const rsN = document.getElementById('rsNote');
-        if (radarSl) {
-          const ovD = describeDbz(radarSl.overhead_dbz), m5D = describeDbz(radarSl.max_5km_dbz);
-          rObs.textContent = (radarSl.obs || '最新') + (radarSl.stale ? (' 切片（延遲' + radarSl.ageMin + '分）') : ' 切片');
-          rObs.style.color = radarSl.stale ? 'var(--yamabuki)' : '';
-          rsOvK.textContent = '頭頂 · ' + ovD.dbzTxt;
-          rsOv.textContent = ovD.label;
-          rsOv.className = 'rs-v ' + ovD.cls;
-          rsOvS.textContent = ovD.rateTxt;
-          rsM5K.textContent = '5km · ' + m5D.dbzTxt;
-          rsM5.textContent = m5D.label;
-          rsM5.className = 'rs-v ' + m5D.cls;
-          rsM5S.textContent = m5D.rateTxt;
-          if (radarSl.stale) {
-            rsN.textContent = '雲端排程略有延遲 · 即時動態可點下方 Windy';
-          } else {
-            rsN.textContent = radarSl.max_5km_dbz >= 20
-              ? '5 km 內偵測到' + m5D.label + ' · 留意箭頭來向'
-              : ('方圓 5 km 無明顯降雨' + (upwind ? (' · ' + upwind.compass + '風') : ''));
-          }
-        } else {
-          rObs.textContent = '無雲端切片'; rObs.style.color = '';
-          rsOvK.textContent = '頭頂雨勢'; rsOv.textContent = '--'; rsOv.className = 'rs-v'; rsOvS.textContent = '--';
-          rsM5K.textContent = '5km 最強'; rsM5.textContent = '--'; rsM5.className = 'rs-v'; rsM5S.textContent = '--';
-          rsN.textContent = '尚未讀到 1.25km 切片，可直接點下方 Windy 看動態。';
-        }
-        const frames = getRadarFrames(city, radarSl);
-        const pBtn = document.getElementById('btnRadarPlay'), bpBtn = document.getElementById('btnBigPlay');
-        if (!radarPlaying) {
-          document.getElementById('radarPlayBar').classList.add('hidden');
-          pBtn.classList.remove('playing');
-          pBtn.textContent = frames.length >= 2 ? ('▶ ' + frames.length + '幀') : '▶ 回放';
-          bpBtn.textContent = frames.length >= 2 ? ('▶ 回放(' + frames.length + ')') : '▶ 回放';
-        } else {
-          pBtn.classList.add('playing');
-          pBtn.textContent = '⏸ 停止';
-          bpBtn.textContent = '⏸ 停止';
-        }
-        renderRadarExpand(city, radarSl, windDir);
-        if (radarPlaying && frames.length >= 2) {
-          const idx = radarPlayIdx % frames.length;
-          applyRadarFrameVisuals(city, frames[idx], frames, idx, windDir);
-        }
+        /* 即時動態雷達主舞台 */
+        renderRadarStage(city);
 
         /* 6 家模型緊湊比對網格 */
         document.getElementById('modelsSummary').textContent = cons.rCnt + '/' + cons.tot + ' 物理看雨 · AI 僅校溫';
@@ -3464,7 +3038,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (radarSl ? ('1.25km雷達 ' + describeDbz(radarSl.overhead_dbz).label + (radarSl.stale ? ('(延遲' + radarSl.ageMin + '分)') : (radarSl.overhead_dbz >= 15 ? (' ' + Math.round(radarSl.overhead_dbz) + 'dBZ') : ''))) : (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm')) + '</span>';
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + '</span>';
       }
 
       /* =========================================================
@@ -3488,12 +3062,10 @@
       }
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') stopRadarPlay(true);
         if (document.visibilityState === 'visible' && (Date.now() - lastRefreshTs) >= RESUME_TTL) loadAll(true);
       });
 
       function switchCity(id) {
-        stopRadarPlay(true);
         activeId = id; renderTabs();
         const cur = cities.find(c => c.id === activeId) || cities[0];
         fetchAqi(cur, false);
@@ -3529,20 +3101,12 @@
       });
       document.getElementById('btnCwaRetry').addEventListener('click', () => { prefRoute = null; fetchCwa(true); });
 
-      /* 雷達原地展開/切換 ＋ 1小時動圖回放 */
-      document.getElementById('btnRadarPlay').addEventListener('click', toggleRadarPlay);
-      document.getElementById('btnBigPlay').addEventListener('click', toggleRadarPlay);
-      document.getElementById('radarQuickBtns').addEventListener('click', e => {
-        const b = e.target.closest('[data-rexp]'); if (!b) return;
-        const k = b.getAttribute('data-rexp');
-        radarExpand = (radarExpand === k) ? null : k;
-        renderAll();
+      /* 即時動態雷達分頁切換（Windy / 氣象署官方全圖）與雙城視野切換 */
+      document.getElementById('radarSeg').addEventListener('click', e => {
+        const b = e.target.closest('[data-rtab]'); if (!b) return;
+        const k = b.getAttribute('data-rtab');
+        if (k && k !== radarTab) { radarTab = k; renderAll(); }
       });
-      document.getElementById('radarMiniCanvas').addEventListener('click', () => {
-        radarExpand = (radarExpand === 'big') ? null : 'big';
-        renderAll();
-      });
-      document.getElementById('btnCloseExpBig').addEventListener('click', () => { radarExpand = null; renderAll(); });
       document.getElementById('btnRadarMode').addEventListener('click', () => { radarCorridor = !radarCorridor; renderAll(); });
 
       /* 雲端學習原地折疊 */

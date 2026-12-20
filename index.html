@@ -112,17 +112,17 @@
       --t3: #c2d4e6;
     }
 
-    /* 2. 晴時多雲：晴空藍底 + 陽光穿過立體柔白雲層 */
+    /* 2. 晴時多雲：柔和青藍天幕 + 亮白立體雲朵橫越太陽下半部 */
     body[data-atmo="partly-day"] {
-      --bg-base: #0d1d2e;
-      --sky-top: #1c507c;
-      --sky-mid: #143652;
-      --sky-bot: #0d1d2e;
-      --bk-1: rgba(255, 210, 128, 0.40);
-      --bk-2: rgba(98, 178, 224, 0.48);
-      --bk-3: rgba(58, 122, 166, 0.40);
-      --bk-4: rgba(68, 86, 138, 0.32);
-      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.15) 0%, rgba(18, 38, 56, 0.24) 50%, rgba(12, 24, 38, 0.34) 80%, rgba(255, 255, 255, 0.09) 100%);
+      --bg-base: #0e1c2a;
+      --sky-top: #204c6e;
+      --sky-mid: #16344c;
+      --sky-bot: #0e1c2a;
+      --bk-1: rgba(255, 214, 136, 0.34);
+      --bk-2: rgba(132, 192, 226, 0.46);
+      --bk-3: rgba(68, 118, 156, 0.38);
+      --bk-4: rgba(66, 84, 132, 0.30);
+      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.15) 0%, rgba(18, 36, 52, 0.26) 50%, rgba(12, 24, 36, 0.36) 80%, rgba(255, 255, 255, 0.09) 100%);
       --t3: #bdd0e0;
     }
 
@@ -140,18 +140,18 @@
       --t3: #c8bfd4;
     }
 
-    /* 4. 陰天白天：完全藏起太陽！冷銀灰白天幕 + 厚雲層次 */
+    /* 4. 陰天白天：完全藏起太陽！中性冷銀灰天幕 + 厚重層雲 */
     body[data-atmo="cloudy-day"] {
-      --bg-base: #161d24;
-      --sky-top: #384854;
-      --sky-mid: #25313b;
-      --sky-bot: #161d24;
-      --bk-1: rgba(182, 198, 210, 0.40);
-      --bk-2: rgba(116, 146, 164, 0.38);
-      --bk-3: rgba(84, 114, 134, 0.38);
-      --bk-4: rgba(74, 88, 108, 0.32);
-      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.14) 0%, rgba(24, 32, 40, 0.28) 48%, rgba(16, 22, 28, 0.38) 80%, rgba(255, 255, 255, 0.08) 100%);
-      --t3: #bcc9d4;
+      --bg-base: #171d22;
+      --sky-top: #3d4b55;
+      --sky-mid: #29333c;
+      --sky-bot: #171d22;
+      --bk-1: rgba(190, 200, 208, 0.38);
+      --bk-2: rgba(126, 144, 156, 0.34);
+      --bk-3: rgba(94, 112, 126, 0.34);
+      --bk-4: rgba(82, 92, 106, 0.30);
+      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.14) 0%, rgba(24, 30, 36, 0.28) 48%, rgba(16, 21, 26, 0.38) 80%, rgba(255, 255, 255, 0.08) 100%);
+      --t3: #c0ccd6;
     }
 
     /* 5. 晴朗夜晚：深邃星夜靛藍 + 銀白明月 + 紫藍中景光斑 */
@@ -178,32 +178,32 @@
       --bk-4: rgba(102, 68, 86, 0.26);
     }
 
-    /* 7. 白天微雨：灰亮水霧天幕 + 細疏斜飄微雨 */
+    /* 7. 白天微雨：清涼水霧青幕 + 清晰細雨絲（與中性灰陰天拉開色差） */
     body[data-atmo="drizzle-day"] {
-      --bg-base: #121d24;
-      --sky-top: #2c4c5c;
-      --sky-mid: #1d3644;
-      --sky-bot: #121d24;
-      --bk-1: rgba(140, 198, 218, 0.44);
-      --bk-2: rgba(74, 154, 184, 0.42);
-      --bk-3: rgba(64, 108, 146, 0.40);
-      --bk-4: rgba(68, 92, 120, 0.28);
-      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.14) 0%, rgba(18, 34, 44, 0.26) 48%, rgba(12, 24, 32, 0.36) 80%, rgba(255, 255, 255, 0.08) 100%);
-      --t3: #bdd0dc;
+      --bg-base: #0f1f29;
+      --sky-top: #235066;
+      --sky-mid: #183a4c;
+      --sky-bot: #0f1f29;
+      --bk-1: rgba(132, 206, 232, 0.48);
+      --bk-2: rgba(68, 162, 198, 0.46);
+      --bk-3: rgba(58, 114, 158, 0.42);
+      --bk-4: rgba(62, 92, 128, 0.30);
+      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.14) 0%, rgba(16, 34, 46, 0.26) 48%, rgba(11, 24, 34, 0.36) 80%, rgba(152, 220, 255, 0.08) 100%);
+      --t3: #c0d6e4;
     }
 
-    /* 8. 白天大雨：明亮冷鋼青雨幕（明顯區隔雨夜） + 雙層雨絲 */
+    /* 8. 白天大雨：明亮冷海藍雨幕（一眼區別陰晝與雨夜） + 雙層高亮雨絲 */
     body[data-atmo="rain-day"] {
-      --bg-base: #0e1c28;
-      --sky-top: #214e6b;
-      --sky-mid: #16374e;
-      --sky-bot: #0e1c28;
-      --bk-1: rgba(98, 192, 232, 0.50);
-      --bk-2: rgba(54, 142, 178, 0.48);
-      --bk-3: rgba(56, 104, 168, 0.44);
-      --bk-4: rgba(48, 86, 128, 0.32);
-      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.145) 0%, rgba(14, 32, 46, 0.26) 48%, rgba(10, 22, 34, 0.36) 80%, rgba(140, 216, 255, 0.09) 100%);
-      --t3: #bcd2e2;
+      --bg-base: #0c1d2c;
+      --sky-top: #1a547a;
+      --sky-mid: #133c58;
+      --sky-bot: #0c1d2c;
+      --bk-1: rgba(96, 198, 246, 0.54);
+      --bk-2: rgba(46, 148, 196, 0.52);
+      --bk-3: rgba(52, 108, 182, 0.46);
+      --bk-4: rgba(44, 86, 138, 0.34);
+      --frost-bg: linear-gradient(calc(142deg + var(--sp) * 28deg), rgba(255, 255, 255, 0.15) 0%, rgba(12, 32, 48, 0.26) 48%, rgba(9, 22, 36, 0.36) 80%, rgba(140, 216, 255, 0.10) 100%);
+      --t3: #c0d6e8;
     }
 
     /* 9. 雨夜：深邃冷藍夜雨 + 雙層銀藍雨絲 */
@@ -281,22 +281,21 @@
       transition: opacity 0.8s ease;
     }
 
-    /* 1. 視差天體錨點：初始停在「主溫右側與圖示左側」的乾淨天空留白，完全不撞任何膠囊；
-          往下滑動時柔和上浮停留在螢幕上方，讓每張柔光玻璃卡滑過時自然吸收日月色光 */
+    /* 1. 視差天體錨點（黃金分割右 38.2% 純淨天空景窗：零按鈕遮擋，滑動時柔和上浮停駐上方） */
     .sky-celestial {
       position: absolute;
-      top: 102px;
-      left: calc(50% + 42px);
-      width: 152px;
-      height: 152px;
-      margin-left: -76px;
+      top: 96px;
+      left: calc(50% + 92px);
+      width: 156px;
+      height: 156px;
+      margin-left: -78px;
       pointer-events: none;
-      transform: translate3d(calc(var(--sp) * -22px), calc(var(--sp) * -66px), 0) scale(calc(1 - var(--sp) * 0.10));
+      transform: translate3d(calc(var(--sp) * -22px), calc(var(--sp) * -58px), 0) scale(calc(1 - var(--sp) * 0.12));
       opacity: calc(1 - var(--sp) * 0.14);
       transition: top 0.8s var(--spring);
     }
     body[data-atmo="dusk"] .sky-celestial {
-      top: 120px;
+      top: 112px;
     }
     .sky-rise {
       width: 100%;
@@ -455,9 +454,15 @@
     }
     .cloud-svg.cl-2 {
       width: 360px;
-      top: 132px;
-      right: -68px;
+      top: 124px;
+      right: -60px;
       animation: cloudDriftB 28s ease-in-out infinite alternate;
+    }
+    /* 晴時多雲：亮白主雲直接橫過太陽下半部，與無雲晴晝一眼拉開層次 */
+    body[data-atmo="partly-day"] .cloud-svg.cl-2 {
+      width: 340px;
+      top: 106px;
+      right: max(-26px, calc(50% - 266px));
     }
     .cloud-svg.cl-3 {
       width: 460px;
@@ -480,8 +485,8 @@
       --cl-lo: rgba(140, 168, 192, 0.06);
     }
     body[data-atmo="partly-day"] {
-      --cl-hi: rgba(255, 255, 255, 0.52);
-      --cl-lo: rgba(186, 220, 248, 0.14);
+      --cl-hi: rgba(255, 255, 255, 0.74);
+      --cl-lo: rgba(198, 226, 248, 0.24);
     }
     body[data-atmo="dusk"] {
       --cl-hi: rgba(255, 186, 152, 0.40);
@@ -596,8 +601,8 @@
     /* =========================================================
        場景預覽懸浮膠囊列（全單線 SVG 高對比圖示，亮白啟用態零吃字）
     ========================================================= */
-    .hero-icon { cursor: pointer; transition: transform 0.22s var(--spring); }
-    .hero-icon:active { transform: scale(0.92); }
+    .cond-word { cursor: pointer; transition: opacity 0.18s ease, transform 0.2s var(--spring); }
+    .cond-word:active { opacity: 0.72; transform: scale(0.96); }
     .preview-dock {
       position: fixed;
       left: 50%;
@@ -762,6 +767,25 @@
       font-weight: 700;
       box-shadow: var(--active-shadow);
     }
+    .ctab-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--t3);
+      font-variant-numeric: tabular-nums;
+    }
+    .ctab.wet .ctab-meta { color: var(--ai-hi); }
+    .ctab-rain-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ai-hi);
+      box-shadow: 0 0 8px rgba(88, 196, 246, 0.90);
+      flex-shrink: 0;
+    }
     .ctab .del-x {
       font-size: var(--fs-xs);
       color: inherit;
@@ -861,39 +885,11 @@
     .live-dot.model { background: var(--t2); box-shadow: none; }
     .live-dot.stale { background: var(--yamabuki); box-shadow: 0 0 8px rgba(251, 191, 36, 0.85); }
 
-    /* 另一城市柔光小膠囊 */
-    .other-whisper {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      color: var(--t1);
-      padding: 0 13px;
-      border-radius: var(--r-pill);
-      background: var(--frost-bg);
-      backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
-      -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
-      border: 1px solid var(--frost-border);
-      border-top-color: var(--frost-border-hi);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 12px rgba(255, 255, 255, 0.045);
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.2s var(--spring), background 0.18s ease;
-    }
-    .other-whisper:active { transform: scale(0.95); }
-    .other-whisper.wet {
-      border-color: rgba(140, 216, 255, 0.40);
-      background: radial-gradient(circle at 20% 50%, rgba(88, 196, 246, 0.28) 0%, rgba(255, 255, 255, 0.09) 100%);
-    }
-    .other-whisper strong { color: var(--t1); font-weight: 700; font-variant-numeric: tabular-nums; }
-
     .hero-stage-main {
       display: flex;
       flex-direction: column;
-      gap: var(--sp-2);
-      padding: 2px 4px 0;
+      gap: 10px;
+      padding: 6px 4px 2px;
     }
     .hero-top {
       display: flex;
@@ -911,24 +907,6 @@
     .t-int { font-size: var(--fs-hero); font-weight: 200; color: var(--t1); }
     .t-dec { font-size: var(--fs-xl); font-weight: 300; color: var(--t2); margin-left: 2px; letter-spacing: -0.02em; }
     .t-deg { font-size: 24px; font-weight: 300; color: var(--t2); align-self: baseline; transform: translateY(-16px); margin-left: 2px; }
-
-    /* HyperOS 4 柔光圓角天氣主圖示 */
-    .hero-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 22px;
-      background: linear-gradient(150deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
-      backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
-      -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-top-color: rgba(255, 255, 255, 0.34);
-      border-left-color: rgba(255, 255, 255, 0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.12), inset 0 0 16px rgba(255, 255, 255, 0.06);
-    }
 
     .cond-line {
       display: flex;
@@ -1852,22 +1830,15 @@
     <section class="hero">
       <div class="src-row">
         <span class="loc-sub" id="heroSrc"><span class="live-dot model"></span><span>連線高解析模型與測站中...</span></span>
-        <button class="other-whisper" id="btnOtherCity" type="button">
-          <span id="othName">板橋</span>
-          <span id="othIcon"></span>
-          <strong id="othTemp">--°</strong>
-          <span id="othCond">--</span>
-        </button>
       </div>
 
       <div class="hero-stage-main">
         <div class="hero-top">
           <div class="temp-display" id="heroTemp"><span class="t-int">--</span><span class="t-deg">°</span></div>
-          <button class="hero-icon" id="heroIcon" type="button" aria-label="預覽天幕動畫場景"></button>
         </div>
 
         <div class="cond-line">
-          <span class="cond-word" id="heroCond">讀取中</span>
+          <button class="cond-word" id="heroCond" type="button" aria-label="點擊預覽天幕動態場景">讀取中</button>
           <span class="hl-text" id="heroHl">--° / --° · 共識 --%</span>
           <span class="cons-chip" id="consTag">整合中</span>
           <button class="warn-pill hidden" id="warnPill" type="button"></button>
@@ -3159,10 +3130,20 @@
       function relTime(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? '剛剛' : (m < 60 ? (m + '分前') : fmt24(ts)); }
 
       function renderTabs() {
-        document.getElementById('cityTabs').innerHTML = cities.map(c =>
-          '<button class="ctab' + (c.id === activeId ? ' active' : '') + '" data-city="' + c.id + '" type="button">' +
-          '<span>' + esc(c.name) + '</span>' + (c.pinned ? '' : '<span class="del-x" data-del="' + c.id + '">✕</span>') + '</button>'
-        ).join('');
+        document.getElementById('cityTabs').innerHTML = cities.map(c => {
+          const isAct = c.id === activeId;
+          let metaHtml = '', isWet = false;
+          if (!isAct) {
+            const cb = wxCache[c.id], cc = cb ? computeConsensus(cb) : null, ccwa = getCwaSummary(c);
+            if (cc) {
+              const ct = (ccwa && ccwa.nearestWx) ? Math.round(ccwa.nearestWx.st.temp) : cc.temp;
+              isWet = (ccwa && ccwa.status === 'wet') || cc.isRain;
+              metaHtml = '<span class="ctab-meta">' + (isWet ? '<i class="ctab-rain-dot"></i>' : '') + ct + '°</span>';
+            }
+          }
+          return '<button class="ctab' + (isAct ? ' active' : '') + (isWet ? ' wet' : '') + '" data-city="' + c.id + '" type="button">' +
+            '<span>' + esc(c.name) + '</span>' + metaHtml + (c.pinned ? '' : '<span class="del-x" data-del="' + c.id + '">✕</span>') + '</button>';
+        }).join('');
         document.getElementById('gpsBanner').classList.toggle('hidden', activeId !== 'loc_current' || !lastGps);
       }
 
@@ -3336,18 +3317,7 @@
           srcEl.innerHTML = '<span class="live-dot model"></span><span>5–13km 物理＋AI · ' + relTime(b.ts) + '</span>';
         }
 
-        const oid = city.id === 'banqiao' ? 'sanxia' : 'banqiao';
-        const oCity = cities.find(c => c.id === oid), oB = wxCache[oid], oC = oB ? computeConsensus(oB) : null, oCwa = oCity ? getCwaSummary(oCity) : null;
-        if (oCity && oC) {
-          const oT = (oCwa && oCwa.nearestWx) ? Math.round(oCwa.nearestWx.st.temp) : oC.temp;
-          const oW = (oCwa && oCwa.status === 'wet') || oC.isRain;
-          const ob = document.getElementById('btnOtherCity');
-          ob.classList.toggle('wet', !!oW); ob.setAttribute('data-to', oid);
-          document.getElementById('othName').textContent = oCity.name;
-          document.getElementById('othIcon').innerHTML = wxIcon(oW ? 'rain' : oC.icon, 13);
-          document.getElementById('othTemp').textContent = oT + '°';
-          document.getElementById('othCond').textContent = (oCwa && oCwa.status === 'wet') ? '實測雨' : oC.shortCond;
-        }
+        renderTabs();
 
         /* 5. 主溫度 */
         if (wx) {
@@ -3430,7 +3400,6 @@
         if (tempDrop8 >= 4 && minHr8) subNotes.push(dropPeriodName(minHr8) + '驟降至 ' + minTemp8 + '° · 記得多帶外套');
         if (gustBft >= 6 && (dType === 'rain' || dType === 'danger' || dType === 'warn')) subNotes.push('陣風 ' + gustBft + ' 級易開花，改穿雨衣更佳');
 
-        document.getElementById('heroIcon').innerHTML = wxIcon(hIcon, 52);
         document.getElementById('heroCond').textContent = hCond;
         document.getElementById('heroHl').textContent = cons.low + '° / ' + cons.high + '° · 共識 ' + cons.pop + '%';
         const ct = document.getElementById('consTag');
@@ -3665,7 +3634,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v31</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v32</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3715,7 +3684,6 @@
         const tab = e.target.closest('[data-city]');
         if (tab) switchCity(tab.getAttribute('data-city'));
       });
-      document.getElementById('btnOtherCity').addEventListener('click', () => { const to = document.getElementById('btnOtherCity').getAttribute('data-to'); if (to) switchCity(to); });
       document.getElementById('btnRefresh').addEventListener('click', () => loadAll(true));
       document.getElementById('warnPill').addEventListener('click', () => { if (currentActiveWarns.length) toast('氣象署特報：' + currentActiveWarns.join('、')); });
       document.getElementById('aqiPill').addEventListener('click', () => {
@@ -3896,19 +3864,19 @@
       function initRainDrops(mode) {
         rainDrops = [];
         const cfg = mode === 'storm'
-          ? { n: 80, lenMin: 18, lenRng: 22, spdMin: 13, spdRng: 10, opMin: 0.24, opRng: 0.36 }
+          ? { n: 92, lenMin: 20, lenRng: 24, spdMin: 14, spdRng: 10, opMin: 0.30, opRng: 0.38 }
           : (mode === 'drizzle'
-            ? { n: 28, lenMin: 10, lenRng: 10, spdMin: 5.5, spdRng: 4.5, opMin: 0.16, opRng: 0.22 }
-            : { n: 56, lenMin: 14, lenRng: 18, spdMin: 9.5, spdRng: 8, opMin: 0.20, opRng: 0.32 });
+            ? { n: 42, lenMin: 13, lenRng: 12, spdMin: 6.2, spdRng: 4.8, opMin: 0.28, opRng: 0.28 }
+            : { n: 68, lenMin: 17, lenRng: 20, spdMin: 10.5, spdRng: 8.5, opMin: 0.30, opRng: 0.36 });
         for (let i = 0; i < cfg.n; i++) {
           const near = i % 3 === 0;
           rainDrops.push({
             x: Math.random() * (rainW + 140) - 70,
             y: Math.random() * rainH,
-            len: (cfg.lenMin + Math.random() * cfg.lenRng) * (near ? 1.25 : 0.78),
+            len: (cfg.lenMin + Math.random() * cfg.lenRng) * (near ? 1.26 : 0.80),
             spd: (cfg.spdMin + Math.random() * cfg.spdRng) * (near ? 1.22 : 0.80),
-            op: (cfg.opMin + Math.random() * cfg.opRng) * (near ? 1.15 : 0.72),
-            w: near ? (mode === 'storm' ? 1.5 : 1.25) : 0.85
+            op: (cfg.opMin + Math.random() * cfg.opRng) * (near ? 1.18 : 0.76),
+            w: near ? (mode === 'storm' ? 1.6 : (mode === 'drizzle' ? 1.15 : 1.35)) : 0.92
           });
         }
       }
@@ -3936,12 +3904,12 @@
         const windDx = rainMode === 'storm' ? -3.4 : (rainMode === 'drizzle' ? -1.1 : -2.1);
         const boost = 1 + scrollBoost * 0.65;
         scrollBoost *= 0.86;
-        const rgb = rainMode === 'rain-day' || rainMode === 'drizzle' ? '224, 242, 254' : '186, 230, 253';
+        const rgb = rainMode === 'rain-day' || rainMode === 'drizzle' ? '234, 248, 255' : '196, 234, 255';
         rainCtx.lineCap = 'round';
         for (let i = 0; i < rainDrops.length; i++) {
           const d = rainDrops[i];
           rainCtx.lineWidth = d.w;
-          rainCtx.strokeStyle = 'rgba(' + rgb + ', ' + Math.min(0.68, d.op).toFixed(2) + ')';
+          rainCtx.strokeStyle = 'rgba(' + rgb + ', ' + Math.min(0.76, d.op).toFixed(2) + ')';
           rainCtx.beginPath();
           rainCtx.moveTo(d.x, d.y);
           rainCtx.lineTo(d.x + windDx * 1.45, d.y + d.len);
@@ -4010,7 +3978,7 @@
         const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !pvDock.classList.contains('open');
         pvDock.classList.toggle('open', willOpen);
       }
-      document.getElementById('heroIcon').addEventListener('click', () => togglePreviewDock());
+      document.getElementById('heroCond').addEventListener('click', () => togglePreviewDock());
       document.getElementById('footer').addEventListener('click', e => {
         if (e.target && e.target.closest('#btnFooterPv')) togglePreviewDock();
       });
@@ -4022,7 +3990,6 @@
         document.body.setAttribute('data-cold', '0');
         document.body.setAttribute('data-fog', previewScene === 'auto' ? (lastLiveFog ? '1' : '0') : (previewScene === 'drizzle-day' ? '1' : '0'));
         applyAtmoScene(previewScene === 'auto' ? lastLiveAtmo : previewScene);
-        toast(previewScene === 'auto' ? '已恢復即時天氣背景' : ('預覽場景：' + b.textContent.trim()));
       });
 
       /* 啟動進場動畫（完成後自動卸除 app-reveal，保持捲動零干擾） */

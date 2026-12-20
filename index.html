@@ -50,8 +50,8 @@
       --spec-ang: 136deg;
       --bg-base: #080f18;
       --edge-rgb: 12, 22, 34;
-      --card-blur: 5.5px;
-      --nav-blur: 4.5px;
+      --card-blur: 3.4px;
+      --nav-blur: 2.8px;
       --glass-hi: 0.13;
       --glass-mid: 0.028;
       --glass-dark: 0.14;
@@ -223,10 +223,29 @@
       box-shadow: var(--island-shadow);
       transition: background 0.3s ease, box-shadow 0.3s ease;
     }
-    /* Chromium 真光學邊緣折射濾鏡（背景文字與卡片穿過懸浮島邊緣時即時彎曲放大） */
+    /* Chromium 全頁真光學邊緣折射濾鏡（依元件幾何配對 3 組 SDF 水珠曲面位移圖：膠囊 / 大卡 / 2×2 方塊） */
     body.lg-refract-on .nav-island {
-      backdrop-filter: url(#lgRefract) blur(var(--nav-blur)) saturate(240%) contrast(1.06) brightness(1.10);
-      -webkit-backdrop-filter: url(#lgRefract) blur(var(--nav-blur)) saturate(240%) contrast(1.06) brightness(1.10);
+      backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(240%) contrast(1.06) brightness(1.10);
+      -webkit-backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(240%) contrast(1.06) brightness(1.10);
+    }
+    body.lg-refract-on .lg-card,
+    body.lg-refract-on .guidance-bar {
+      backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
+      -webkit-backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
+    }
+    body.lg-refract-on .m-item {
+      backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
+      -webkit-backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
+    }
+    body.lg-refract-on .glass-chip,
+    body.lg-refract-on .warn-pill,
+    body.lg-refract-on .aqi-pill {
+      backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(225%) contrast(1.06) brightness(1.08);
+      -webkit-backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(225%) contrast(1.06) brightness(1.08);
+    }
+    body.lg-refract-on .preview-dock {
+      backdrop-filter: url(#lgRefractCard) blur(calc(var(--card-blur) + 5px)) saturate(235%) brightness(1.08);
+      -webkit-backdrop-filter: url(#lgRefractCard) blur(calc(var(--card-blur) + 5px)) saturate(235%) brightness(1.08);
     }
     .top-dock.is-scrolled .nav-island {
       background: linear-gradient(var(--spec-ang),
@@ -1395,12 +1414,20 @@
   </style>
 </head>
 <body data-atmo="cloudy-night" class="is-loading app-reveal">
-  <!-- Chromium 真光學液態透鏡折射濾鏡（由離屏 Canvas 即時生成水珠曲面法線圖） -->
+  <!-- Chromium 全頁真光學液態透鏡折射濾鏡（3 組形狀對應 SDF 水珠曲面法線圖：膠囊 / 大卡 / 2×2 方塊） -->
   <svg aria-hidden="true" width="0" height="0" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none;">
     <defs>
-      <filter id="lgRefract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="lgDispImg" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
-        <feDisplacementMap id="lgDispMap" in="SourceGraphic" in2="dispMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="lgRefractPill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispImgPill" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispPill" />
+        <feDisplacementMap id="lgDispMapPill" in="SourceGraphic" in2="dispPill" scale="22" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="lgRefractCard" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispImgCard" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispCard" />
+        <feDisplacementMap id="lgDispMapCard" in="SourceGraphic" in2="dispCard" scale="26" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="lgRefractTile" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispImgTile" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispTile" />
+        <feDisplacementMap id="lgDispMapTile" in="SourceGraphic" in2="dispTile" scale="22" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -1688,9 +1715,9 @@
     </div>
     <div class="pv-slider-row">
       <span class="pv-slider-lbl">極清透</span>
-      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="22" aria-label="液態玻璃透明度滑桿" />
+      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="14" aria-label="液態玻璃透明度滑桿" />
       <span class="pv-slider-lbl">柔霧</span>
-      <span class="pv-slider-val" id="lgClarityVal">強透 22%</span>
+      <span class="pv-slider-val" id="lgClarityVal">極清透 14%</span>
     </div>
     <div class="pv-row" id="pvRow">
       <button class="pv-btn active" data-scene="auto" type="button">自動實況</button>
@@ -3257,7 +3284,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v41</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v42</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3482,7 +3509,7 @@
       let curP = JSON.parse(JSON.stringify(PALETTES['cloudy-night']));
       let tgtP = PALETTES['cloudy-night'];
       let skyW = 0, skyH = 0, skyRaf = 0, lastFrameT = 0, elapsedS = 0;
-      let scrollP = 0, tiltNorm = 0, scrollBoost = 0, flashAlpha = 0, nextFlashIn = 3.2, boltPts = null, meteor = null, nextMeteorIn = 5.5;
+      let scrollP = 0, scrollYPos = 0, tiltNorm = 0, scrollBoost = 0, flashAlpha = 0, nextFlashIn = 3.2, boltPts = null, meteor = null, nextMeteorIn = 5.5;
 
       /* 預先在離屏 Canvas 以 destination-out 繪製 100% 透明鏤空眉月精靈 */
       const moonSprite = (() => {
@@ -3505,64 +3532,86 @@
         return mc;
       })();
 
-      /* 動態生成圓角水珠凸透鏡法線位移圖（供 Chromium backdrop-filter: url(#lgRefract) 實時折彎邊緣光線） */
-      const K_LG_PREF = 'commute_wx_lg_pref_v1';
-      const lgPref = getObj(K_LG_PREF, { clarity: 22, refract: true });
-      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 22;
+      /* 動態生成 3 組 C1 平滑圓角水珠曲面法線圖（膠囊 / 圓角大卡 / 2×2 方塊），讓全頁方塊與背景皆具真實邊緣折射 */
+      const K_LG_PREF = 'commute_wx_lg_pref_v2';
+      const lgPref = getObj(K_LG_PREF, { clarity: 14, refract: true });
+      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 14;
       let lgRefractOn = lgPref.refract !== false;
       const isChromium = !!(window.chrome && !/Firefox|FxiOS/i.test(navigator.userAgent));
 
-      function buildLiquidDispMap() {
-        const imgEl = document.getElementById('lgDispImg');
-        if (!imgEl) return;
-        const w = 256, h = 96;
+      function rrSdf(px, py, hw, hh, r) {
+        const qx = Math.abs(px) - (hw - r);
+        const qy = Math.abs(py) - (hh - r);
+        return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+      }
+
+      function makeSdfDispDataUrl(w, h, cornerR, bevelPx, domeAmt) {
         const c = document.createElement('canvas');
         c.width = w; c.height = h;
         const ctx = c.getContext('2d');
-        if (!ctx) return;
+        if (!ctx) return '';
         const img = ctx.createImageData(w, h);
         const d = img.data;
-        const halfH = h * 0.5;
-        const capR = halfH;
-        const leftCx = capR, rightCx = w - capR;
-        const bevel = 20;
+        const hw = w * 0.5, hh = h * 0.5;
+        const r = Math.min(cornerR, hw - 1, hh - 1);
+        const minHalf = Math.min(hw, hh);
         for (let y = 0; y < h; y++) {
+          const py = y + 0.5 - hh;
           for (let x = 0; x < w; x++) {
-            const cx = x < leftCx ? leftCx : (x > rightCx ? rightCx : x);
-            const cy = halfH;
-            const dx = x - cx, dy = y - cy;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            const fromEdge = capR - dist;
+            const px = x + 0.5 - hw;
+            const sd = rrSdf(px, py, hw, hh, r);
+            const fromEdge = Math.max(0, -sd);
             let nx = 0, ny = 0;
-            if (fromEdge <= bevel) {
-              const t = Math.max(0, Math.min(1, 1 - Math.max(0, fromEdge) / bevel));
-              const bend = Math.pow(t, 1.75);
-              const inv = dist > 0.001 ? 1 / dist : 0;
-              nx = -dx * inv * bend;
-              ny = -dy * inv * bend;
+            /* 1. 外圈厚實水珠曲面折射帶（Snell 折彎感） */
+            if (fromEdge <= bevelPx) {
+              const gx = rrSdf(px + 1, py, hw, hh, r) - rrSdf(px - 1, py, hw, hh, r);
+              const gy = rrSdf(px, py + 1, hw, hh, r) - rrSdf(px, py - 1, hw, hh, r);
+              const gl = Math.hypot(gx, gy) || 1;
+              const t = Math.max(0, Math.min(1, 1 - fromEdge / bevelPx));
+              const bend = Math.pow(t, 1.55);
+              nx += -(gx / gl) * bend;
+              ny += -(gy / gl) * bend;
+            }
+            /* 2. 內部極輕柔的凸透鏡穹頂曲率（讓背景流光與雨絲跨過整張卡片皆有微幅透鏡張力） */
+            if (domeAmt > 0 && fromEdge > 0) {
+              const rx = px / hw, ry = py / hh;
+              const fade = Math.min(1, fromEdge / (bevelPx * 0.65));
+              nx += -rx * domeAmt * fade;
+              ny += -ry * domeAmt * fade;
             }
             const idx = (y * w + x) * 4;
-            d[idx]     = Math.max(0, Math.min(255, Math.round(128 + nx * 124)));
-            d[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + ny * 124)));
+            d[idx]     = Math.max(0, Math.min(255, Math.round(128 + Math.max(-1, Math.min(1, nx)) * 124)));
+            d[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + Math.max(-1, Math.min(1, ny)) * 124)));
             d[idx + 2] = 128;
             d[idx + 3] = 255;
           }
         }
         ctx.putImageData(img, 0, 0);
-        const url = c.toDataURL('image/png');
-        imgEl.setAttribute('href', url);
-        imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+        return c.toDataURL('image/png');
+      }
+
+      function setFeImgUrl(id, url) {
+        const el = document.getElementById(id);
+        if (!el || !url) return;
+        el.setAttribute('href', url);
+        el.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+      }
+
+      function buildLiquidDispMap() {
+        setFeImgUrl('lgDispImgPill', makeSdfDispDataUrl(256, 96, 48, 22, 0.12));
+        setFeImgUrl('lgDispImgCard', makeSdfDispDataUrl(256, 256, 32, 32, 0.14));
+        setFeImgUrl('lgDispImgTile', makeSdfDispDataUrl(192, 128, 26, 26, 0.16));
       }
 
       function applyLiquidGlassTuning() {
-        const f = lgClarity / 100; /* 0 = 極清透液態玻璃, 1 = 柔霧毛玻璃 */
-        const cardBlur = 2.2 + f * 18.8;
-        const navBlur  = 1.8 + f * 19.2;
-        const gHi   = 0.11 + f * 0.10;
-        const gMid  = 0.015 + f * 0.095;
-        const gDark = 0.08 + f * 0.28;
-        const gRim  = 0.84 - f * 0.30;
-        const shOp  = 0.50 - f * 0.24;
+        const f = lgClarity / 100; /* 0 = 極清透水晶折射, 1 = 柔霧毛玻璃 */
+        const cardBlur = 1.6 + f * 18.4;
+        const navBlur  = 1.4 + f * 18.6;
+        const gHi   = 0.10 + f * 0.11;
+        const gMid  = 0.012 + f * 0.098;
+        const gDark = 0.07 + f * 0.28;
+        const gRim  = 0.86 - f * 0.30;
+        const shOp  = 0.52 - f * 0.24;
         const root = document.documentElement.style;
         root.setProperty('--card-blur', cardBlur.toFixed(1) + 'px');
         root.setProperty('--nav-blur', navBlur.toFixed(1) + 'px');
@@ -3572,16 +3621,23 @@
         root.setProperty('--glass-rim', gRim.toFixed(2));
         root.setProperty('--glass-text-shadow', '0 1px 7px rgba(0, 0, 0, ' + shOp.toFixed(2) + ')');
 
-        const dispEl = document.getElementById('lgDispMap');
-        const activeScale = (lgRefractOn && !reducedMotion) ? Math.max(0, Math.round(24 * (1 - f * 0.88))) : 0;
-        if (dispEl) dispEl.setAttribute('scale', String(activeScale));
-        document.body.classList.toggle('lg-refract-on', !!(isChromium && lgRefractOn && !reducedMotion && activeScale > 1));
+        const strength = (lgRefractOn && !reducedMotion) ? Math.max(0, 1 - f * 0.88) : 0;
+        const scPill = Math.round(26 * strength);
+        const scCard = Math.round(30 * strength);
+        const scTile = Math.round(26 * strength);
+        const dPill = document.getElementById('lgDispMapPill');
+        const dCard = document.getElementById('lgDispMapCard');
+        const dTile = document.getElementById('lgDispMapTile');
+        if (dPill) dPill.setAttribute('scale', String(scPill));
+        if (dCard) dCard.setAttribute('scale', String(scCard));
+        if (dTile) dTile.setAttribute('scale', String(scTile));
+        document.body.classList.toggle('lg-refract-on', !!(isChromium && lgRefractOn && !reducedMotion && scPill > 1));
 
         const rng = document.getElementById('lgClarityRange');
         if (rng && Number(rng.value) !== Math.round(lgClarity)) rng.value = String(Math.round(lgClarity));
         const valEl = document.getElementById('lgClarityVal');
         if (valEl) {
-          const tag = lgClarity <= 15 ? '極清透' : (lgClarity <= 45 ? '強液態' : (lgClarity <= 75 ? '平衡' : '柔霧'));
+          const tag = lgClarity <= 18 ? '極清透' : (lgClarity <= 45 ? '強液態' : (lgClarity <= 75 ? '平衡' : '柔霧'));
           valEl.textContent = tag + ' ' + Math.round(lgClarity) + '%';
         }
         const rfBtn = document.getElementById('btnPvRefract');
@@ -3708,36 +3764,53 @@
           sctx.fillRect(0, 0, skyW, skyH);
         }
 
-        /* 2B. 絲綢流光大氣帶（讓極低模糊 Liquid Glass 卡片與頂部折射島透出清晰柔和的流動紋理） */
+        /* 2B. iOS 26/27 級絲綢流光折線帶（連續捲動視差 ＋ 柔霧光帶與細亮光脊，滑動時每張玻璃卡邊緣都能清晰折彎背景！） */
         sctx.save();
-        const ribY1 = skyH * 0.34 - scrollP * 44;
-        const ribY2 = skyH * 0.64 - scrollP * 28;
-        const waveA = Math.sin(elapsedS * 0.28) * 26;
-        const waveB = Math.cos(elapsedS * 0.22) * 24;
-        const rGrad1 = sctx.createLinearGradient(0, ribY1 - 60, skyW, ribY1 + 80);
-        rGrad1.addColorStop(0, rgbaStr(curP.orb2, 0));
-        rGrad1.addColorStop(0.35, rgbaStr(curP.orb1, 0.22));
-        rGrad1.addColorStop(0.72, rgbaStr(curP.orb2, 0.18));
-        rGrad1.addColorStop(1, rgbaStr(curP.orb3, 0));
-        sctx.strokeStyle = rGrad1;
-        sctx.lineWidth = 44;
         sctx.lineCap = 'round';
-        sctx.beginPath();
-        sctx.moveTo(-40, ribY1 + 30 + waveA);
-        sctx.bezierCurveTo(skyW * 0.32, ribY1 - 68 - waveA, skyW * 0.68, ribY1 + 78 + waveB, skyW + 40, ribY1 - 24 - waveB);
-        sctx.stroke();
+        const sShift = (scrollYPos * 0.26) % (skyH * 1.15);
+        const waveA = Math.sin(elapsedS * 0.34) * 28;
+        const waveB = Math.cos(elapsedS * 0.27) * 26;
+        const waveC = Math.sin(elapsedS * 0.21 + 1.4) * 22;
+        const ribbons = [
+          { baseY: skyH * 0.28, amp1: -76 - waveA, amp2: 86 + waveB, wGlow: 42, wCore: 4.5, cA: curP.orb1, cB: curP.orb2, opG: 0.30, opC: 0.44 },
+          { baseY: skyH * 0.62, amp1: 82 + waveB,  amp2: -74 - waveA, wGlow: 52, wCore: 5.0, cA: curP.orb2, cB: curP.orb3, opG: 0.28, opC: 0.40 },
+          { baseY: skyH * 0.96, amp1: -66 + waveC, amp2: 72 - waveC,  wGlow: 46, wCore: 4.0, cA: curP.orb3, cB: curP.orb1, opG: 0.26, opC: 0.38 }
+        ];
+        const spanH = skyH * 1.15;
+        for (let i = 0; i < ribbons.length; i++) {
+          const rb = ribbons[i];
+          /* 雙倍平鋪確保捲動至頁面底部（7天預報）時絲綢流光帶永不斷層 */
+          for (let wrap = 0; wrap < 2; wrap++) {
+            const ry = ((rb.baseY - sShift + spanH * 2) % spanH) - skyH * 0.08 + wrap * spanH;
+            if (ry < -140 || ry > skyH + 140) continue;
+            const xOff = tX * (0.4 + i * 0.2);
+            const gGlow = sctx.createLinearGradient(0, ry - 60, skyW, ry + 70);
+            gGlow.addColorStop(0, rgbaStr(rb.cA, 0.06));
+            gGlow.addColorStop(0.35, rgbaStr(rb.cA, rb.opG));
+            gGlow.addColorStop(0.70, rgbaStr(rb.cB, rb.opG * 0.92));
+            gGlow.addColorStop(1, rgbaStr(rb.cB, 0.06));
+            sctx.strokeStyle = gGlow;
+            sctx.lineWidth = rb.wGlow;
+            sctx.beginPath();
+            sctx.moveTo(-40 + xOff, ry + 26);
+            sctx.bezierCurveTo(skyW * 0.30 + xOff, ry + rb.amp1, skyW * 0.70 + xOff, ry + rb.amp2, skyW + 40 + xOff, ry - 22);
+            sctx.stroke();
 
-        const rGrad2 = sctx.createLinearGradient(skyW, ribY2 - 50, 0, ribY2 + 70);
-        rGrad2.addColorStop(0, rgbaStr(curP.orb3, 0));
-        rGrad2.addColorStop(0.45, rgbaStr(curP.orb3, 0.20));
-        rGrad2.addColorStop(0.80, rgbaStr(curP.orb1, 0.14));
-        rGrad2.addColorStop(1, rgbaStr(curP.orb2, 0));
-        sctx.strokeStyle = rGrad2;
-        sctx.lineWidth = 56;
-        sctx.beginPath();
-        sctx.moveTo(-40, ribY2 - 20 - waveB);
-        sctx.bezierCurveTo(skyW * 0.36, ribY2 + 74 + waveB, skyW * 0.70, ribY2 - 64 - waveA, skyW + 40, ribY2 + 28 + waveA);
-        sctx.stroke();
+            /* 高光流體核心脊線：穿過每張卡片的圓角邊緣時會產生超明顯的水滴折射彎折！ */
+            const gCore = sctx.createLinearGradient(0, ry - 40, skyW, ry + 40);
+            gCore.addColorStop(0, 'rgba(255,255,255,0)');
+            gCore.addColorStop(0.28, rgbaStr(rb.cA, rb.opC));
+            gCore.addColorStop(0.55, 'rgba(255,255,255,' + (rb.opC * 0.72).toFixed(3) + ')');
+            gCore.addColorStop(0.82, rgbaStr(rb.cB, rb.opC));
+            gCore.addColorStop(1, 'rgba(255,255,255,0)');
+            sctx.strokeStyle = gCore;
+            sctx.lineWidth = rb.wCore;
+            sctx.beginPath();
+            sctx.moveTo(-40 + xOff, ry + 22);
+            sctx.bezierCurveTo(skyW * 0.30 + xOff, ry + rb.amp1 - 6, skyW * 0.70 + xOff, ry + rb.amp2 - 6, skyW + 40 + xOff, ry - 26);
+            sctx.stroke();
+          }
+        }
         sctx.restore();
 
         /* 3. 晴夜繁星與偶發流星 */
@@ -4002,6 +4075,7 @@
         const delta = Math.abs(y - lastScrollY);
         lastScrollY = y;
         if (delta > 0) scrollBoost = Math.min(2.4, scrollBoost + delta / 42);
+        scrollYPos = y;
         scrollP = Math.min(1, y / 520);
         document.documentElement.style.setProperty('--sp', scrollP.toFixed(4));
         if (topDockEl) topDockEl.classList.toggle('is-scrolled', y > 20);

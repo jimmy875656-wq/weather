@@ -3337,7 +3337,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v52 寫實天幕版</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v53 寫實精修版</span>' +
           '<button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3624,7 +3624,7 @@
 
       /* 10 種寫實大氣垂直散射色票（58% 以下順滑融入純 OLED 黑 #000000 關像素省電） */
       const OLED_SCENES = {
-        'clear-day':    { c0:'#0b4292', c1:'#1c6ec4', c2:'#103a68', sun:1.0,  moon:0, stars:0,    rain:0,    storm:0 },
+        'clear-day':    { c0:'#0d50ab', c1:'#217cd6', c2:'#103d70', sun:1.0,  moon:0, stars:0,    rain:0,    storm:0 },
         'partly-day':   { c0:'#11458c', c1:'#2367b0', c2:'#103358', sun:0.92, moon:0, stars:0,    rain:0,    storm:0 },
         'dusk':         { c0:'#161942', c1:'#593056', c2:'#3a1b24', sun:0.95, moon:0, stars:0.22, rain:0,    storm:0 },
         'cloudy-day':   { c0:'#313d49', c1:'#495866', c2:'#182028', sun:0,    moon:0, stars:0,    rain:0,    storm:0 },
@@ -3659,7 +3659,7 @@
         lastDrawnKey = '';
       }
 
-      /* 寫實攝影級月面精靈（多尺度月海、微環形山與真實明暗交界，徹底取代卡通月牙） */
+      /* 寫實攝影級月面精靈（真 3D 球面法線光影 ＋ 多尺度月海肌理 ＋ 柔邊地球反照陰影，徹底避開徑向漸層外溢破圖） */
       function getRealMoonSprite() {
         if (moonPhotoSprite) return moonPhotoSprite;
         const S = 128, cx = 64, cy = 64, R = 42;
@@ -3668,51 +3668,70 @@
         const ctx = c.getContext('2d');
         if (!ctx) return null;
 
-        /* 1. 月球基礎受光面（暖銀白微帶真實臨邊昏暗） */
-        const baseG = ctx.createRadialGradient(cx - 12, cy - 10, 4, cx, cy, R);
-        baseG.addColorStop(0.00, '#fffef8');
-        baseG.addColorStop(0.55, '#e8eef8');
-        baseG.addColorStop(0.84, '#bfcbe0');
-        baseG.addColorStop(1.00, '#8d9db8');
-        ctx.fillStyle = baseG;
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+        /* 1. 先繪製月面底色與月海暗斑＋環形山紋理到離屏像素 */
+        const tex = document.createElement('canvas');
+        tex.width = S; tex.height = S;
+        const tctx = tex.getContext('2d');
+        if (!tctx) return null;
 
-        /* 2. 真實月海暗斑（靜海、澄海、風暴洋分佈，柔邊疊加） */
-        ctx.save();
-        ctx.globalCompositeOperation = 'source-atop';
+        tctx.fillStyle = '#eceff6';
+        tctx.beginPath(); tctx.arc(cx, cy, R, 0, Math.PI * 2); tctx.fill();
+        tctx.globalCompositeOperation = 'source-atop';
+
+        /* 月海分佈（靜海、澄海、雨海、風暴洋） */
         const maria = [
-          [50, 50, 15, 0.24], [64, 46, 13, 0.20], [74, 58, 12, 0.22],
-          [44, 68, 16, 0.19], [58, 72, 11, 0.16], [78, 70, 9,  0.18],
-          [38, 44, 10, 0.17], [68, 82, 10, 0.14]
+          [50, 48, 15, 0.28], [64, 45, 12, 0.22], [75, 57, 13, 0.25],
+          [44, 67, 15, 0.22], [58, 70, 10, 0.16], [77, 71, 9,  0.19],
+          [39, 43, 10, 0.18], [67, 81, 9,  0.14], [52, 58, 9,  0.15]
         ];
         for (let i = 0; i < maria.length; i++) {
           const m = maria[i];
-          const mg = ctx.createRadialGradient(m[0], m[1], 1, m[0], m[1], m[2]);
-          mg.addColorStop(0, 'rgba(72, 86, 112, ' + m[3] + ')');
-          mg.addColorStop(0.65, 'rgba(84, 98, 124, ' + (m[3] * 0.55).toFixed(3) + ')');
-          mg.addColorStop(1, 'rgba(84, 98, 124, 0)');
-          ctx.fillStyle = mg;
-          ctx.beginPath(); ctx.arc(m[0], m[1], m[2], 0, Math.PI * 2); ctx.fill();
+          const mg = tctx.createRadialGradient(m[0], m[1], 1, m[0], m[1], m[2]);
+          mg.addColorStop(0.00, 'rgba(92, 106, 130, ' + m[3] + ')');
+          mg.addColorStop(0.62, 'rgba(104, 118, 142, ' + (m[3] * 0.52).toFixed(3) + ')');
+          mg.addColorStop(1.00, 'rgba(104, 118, 142, 0)');
+          tctx.fillStyle = mg;
+          tctx.beginPath(); tctx.arc(m[0], m[1], m[2], 0, Math.PI * 2); tctx.fill();
         }
-        /* 微細亮點環形山（如第谷坑輻射微亮感） */
+        /* 微細環形山明亮與陰影斑點 */
         const rndM = seededRng(8821);
-        for (let i = 0; i < 24; i++) {
-          const ang = rndM() * Math.PI * 2, dist = rndM() * (R - 6);
+        for (let i = 0; i < 30; i++) {
+          const ang = rndM() * Math.PI * 2, dist = Math.sqrt(rndM()) * (R - 5);
           const mx = cx + Math.cos(ang) * dist, my = cy + Math.sin(ang) * dist;
-          const mr = 1.2 + rndM() * 3.2;
-          ctx.fillStyle = rndM() > 0.45 ? 'rgba(255,255,255,0.14)' : 'rgba(64,78,104,0.14)';
-          ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+          const mr = 0.9 + rndM() * 2.8;
+          tctx.fillStyle = rndM() > 0.44 ? 'rgba(255,255,252,0.22)' : 'rgba(72,86,112,0.18)';
+          tctx.beginPath(); tctx.arc(mx, my, mr, 0, Math.PI * 2); tctx.fill();
         }
-        /* 3. 真實盈凸月微柔和晨昏線（右上 85% 受光、左下 15% 柔入地球反照陰影） */
-        const term = ctx.createRadialGradient(cx + 18, cy - 14, R * 0.52, cx - 10, cy + 12, R * 1.28);
-        term.addColorStop(0.00, 'rgba(0,0,0,0)');
-        term.addColorStop(0.68, 'rgba(10, 20, 42, 0.14)');
-        term.addColorStop(0.88, 'rgba(8, 16, 36, 0.56)');
-        term.addColorStop(1.00, 'rgba(6, 12, 28, 0.78)');
-        ctx.fillStyle = term;
-        ctx.fillRect(0, 0, S, S);
-        ctx.restore();
 
+        /* 2. 逐像素計算 3D 球體朗伯光照（盈凸月：右上約 80% 溫潤受光、左下約 20% 柔入深藍夜空反照陰影） */
+        const srcImg = tctx.getImageData(0, 0, S, S);
+        const outImg = ctx.createImageData(S, S);
+        const sd = srcImg.data, od = outImg.data;
+        const lx = 0.56, ly = -0.34, lz = 0.756; /* 單位向量，右上前方平行月光 */
+        for (let y = 0; y < S; y++) {
+          const dy = y - cy;
+          for (let x = 0; x < S; x++) {
+            const dx = x - cx;
+            const d = Math.hypot(dx, dy);
+            const idx = (y * S + x) * 4;
+            if (d > R + 0.8) { od[idx + 3] = 0; continue; }
+            const edgeA = d <= R - 0.6 ? 1.0 : Math.max(0.0, (R + 0.8 - d) / 1.4);
+            const nx = dx / R, ny = dy / R;
+            const nz = Math.sqrt(Math.max(0.0, 1.0 - nx * nx - ny * ny));
+            const ndotl = nx * lx + ny * ly + nz * lz;
+            /* 柔和晨昏線過渡 + 輕微真實臨邊昏暗 */
+            const phase = Math.max(0.0, Math.min(1.0, (ndotl + 0.14) / 0.42));
+            const limb = 0.82 + 0.18 * Math.pow(nz, 0.42);
+            const lit = (0.14 + 0.86 * phase) * limb;
+            /* 暗部保留極淡夜空冷藍地球反照光，亮部為溫暖銀白 */
+            const sr = sd[idx], sg = sd[idx + 1], sb = sd[idx + 2];
+            od[idx]     = Math.min(255, Math.round(sr * lit * 1.02 + (1 - phase) * 8));
+            od[idx + 1] = Math.min(255, Math.round(sg * lit * 1.01 + (1 - phase) * 16));
+            od[idx + 2] = Math.min(255, Math.round(sb * lit * 0.99 + (1 - phase) * 32));
+            od[idx + 3] = Math.round(edgeA * 255);
+          }
+        }
+        ctx.putImageData(outImg, 0, 0);
         moonPhotoSprite = c;
         return c;
       }
@@ -3720,17 +3739,17 @@
       /* 統一寫實多型態體積雲生成器：
          全站 10 個場景統一沿用「雨晝」的四層物理光影膨潤雲體語彙，但各自擁有真實氣象學雲體形態！ */
       const CLOUD_PROFILES = {
-        /* 1. 高空卷雲（以極細微雲團連成自然氣流絲絮，不再是粗筆刷線） */
-        cirrus_day:   { arch:'cirrus', base:[160,196,232], mid:[214,232,250], hi:[248,252,255], rim:[255,255,255], bOp:0.24, mOp:0.32, hOp:0.42, under:false, flat:0 },
-        cirrus_night: { arch:'cirrus', base:[32,54,88],    mid:[64,96,138],   hi:[118,154,198], rim:[168,202,240], bOp:0.26, mOp:0.30, hOp:0.34, under:false, flat:0 },
+        /* 1. 高空卷雲（極薄扁平風切絲絮，保留清澈藍天通透感） */
+        cirrus_day:   { arch:'cirrus', base:[182,212,240], mid:[226,240,252], hi:[252,254,255], rim:[255,255,255], bOp:0.08, mOp:0.11, hOp:0.14, under:false, flat:0 },
+        cirrus_night: { arch:'cirrus', base:[38,64,102],   mid:[78,112,154],  hi:[134,170,214], rim:[176,208,244], bOp:0.10, mOp:0.13, hOp:0.16, under:false, flat:0 },
         /* 2. 晴晝遠景淡積雲 / 多雲立體花椰菜濃積雲 */
-        fair_cumu:    { arch:'fair',   base:[92,126,162],  mid:[184,206,228], hi:[244,249,255], rim:[255,255,255], bOp:0.68, mOp:0.78, hOp:0.86, under:false, flat:1 },
-        tower_cumu:   { arch:'tower',  base:[62,88,120],   mid:[156,184,212], hi:[238,246,255], rim:[255,255,255], bOp:0.84, mOp:0.88, hOp:0.92, under:false, flat:1 },
-        /* 3. 晨昏狹長層狀火燒雲（低角度日落由下往上映亮金橘，上緣呈暮紫深灰） */
-        sunset_band:  { arch:'band',   base:[252,144,82],  mid:[156,78,108],  hi:[62,42,82],    rim:[255,212,138], bOp:0.86, mOp:0.84, hOp:0.78, under:true,  flat:0 },
+        fair_cumu:    { arch:'fair',   base:[86,120,158],  mid:[186,208,230], hi:[246,250,255], rim:[255,255,255], bOp:0.72, mOp:0.80, hOp:0.88, under:false, flat:1 },
+        tower_cumu:   { arch:'tower',  base:[54,80,114],   mid:[148,178,210], hi:[238,246,255], rim:[255,255,255], bOp:0.88, mOp:0.90, hOp:0.94, under:false, flat:1 },
+        /* 3. 晨昏平滑層狀火燒雲（專用扁長橢圓疊層演算法，徹底告別串珠圓點） */
+        sunset_band:  { arch:'band',   base:[58,38,76],    mid:[168,86,98],   hi:[248,162,96],  rim:[255,210,142], bOp:0.84, mOp:0.78, hOp:0.72, under:true,  flat:0 },
         /* 4. 陰晝／陰夜水平綿延層積雲海 */
         over_day:     { arch:'deck',   base:[50,60,70],    mid:[100,112,124], hi:[162,174,186], rim:[202,214,224], bOp:0.88, mOp:0.84, hOp:0.74, under:false, flat:0 },
-        over_night:   { arch:'deck',   base:[14,24,38],    mid:[34,52,74],    hi:[68,94,126],   rim:[108,138,174], bOp:0.90, mOp:0.86, hOp:0.72, under:true,  flat:0 },
+        over_night:   { arch:'deck',   base:[12,22,36],    mid:[34,54,80],    hi:[78,110,148],  rim:[132,166,206], bOp:0.92, mOp:0.88, hOp:0.78, under:true,  flat:0 },
         /* 5. 微雨柔和低垂雨層雲 */
         drizzle_veil: { arch:'veil',   base:[42,58,70],    mid:[84,104,118],  hi:[138,156,170], rim:[176,194,206], bOp:0.84, mOp:0.80, hOp:0.66, under:false, flat:0 },
         /* 6. 雨晝（保留用戶最愛的高質感立體雨雲）與雨夜（冷銀藍雲隙背光，呈現同等級立體感） */
@@ -3762,24 +3781,79 @@
           ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
         }
 
+        /* 扁平柔邊橢圓筆刷（用於真實高空卷雲絲與晨昏長帶層雲，完全杜絕串珠圓點感） */
+        function flatEllip(x, y, rx, ry, col, a0, a1) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(1, ry / Math.max(0.5, rx));
+          const g = ctx.createRadialGradient(0, 0, rx * 0.04, 0, 0, rx);
+          g.addColorStop(0.00, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a0.toFixed(3) + ')');
+          g.addColorStop(0.52, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a1.toFixed(3) + ')');
+          g.addColorStop(1.00, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
         if (arch === 'cirrus') {
-          /* 以數百顆微細半透明體積粒子構成真實高空風切卷雲，與其他雲層維持一致的攝影顆粒質感 */
-          for (let sIdx = 0; sIdx < 5; sIdx++) {
-            const x0 = 36 + rnd() * 110;
-            const y0 = 62 + sIdx * 20 + (rnd() - 0.5) * 18;
-            const len = 210 + rnd() * 170;
-            const bend = (rnd() - 0.5) * 34;
-            const steps = 26;
+          /* 極纖細扁平高空卷雲絲（低透明度、寬長比約 8:1，保住晴空清澈蔚藍） */
+          for (let sIdx = 0; sIdx < 3; sIdx++) {
+            const x0 = 24 + rnd() * 90;
+            const y0 = 66 + sIdx * 36 + (rnd() - 0.5) * 16;
+            const len = 185 + rnd() * 145;
+            const bend = (rnd() - 0.5) * 20;
+            const steps = 32;
             for (let k = 0; k < steps; k++) {
               const t = k / (steps - 1);
-              const env = Math.sin(t * Math.PI);
-              const px = x0 + t * len + (rnd() - 0.5) * 14;
-              const py = y0 + Math.sin(t * Math.PI) * bend + (rnd() - 0.5) * 10;
-              const pr = (8 + env * 18) * (0.7 + rnd() * 0.5);
-              puff(px, py, pr, cfg.mid, cfg.mOp * env * 0.65, cfg.mOp * env * 0.22);
-              puff(px - 2, py - pr * 0.22, pr * 0.62, cfg.hi, cfg.hOp * env * 0.55, cfg.hOp * env * 0.14);
+              const env = Math.pow(Math.sin(t * Math.PI), 1.3);
+              const px = x0 + t * len + (rnd() - 0.5) * 8;
+              const py = y0 + Math.sin(t * Math.PI) * bend + (rnd() - 0.5) * 3.5;
+              const rx = (18 + env * 24) * (0.8 + rnd() * 0.4);
+              const ry = (1.8 + env * 3.8) * (0.75 + rnd() * 0.4);
+              flatEllip(px, py, rx, ry, cfg.mid, cfg.mOp * env * 0.72, cfg.mOp * env * 0.20);
+              flatEllip(px - 2, py - 0.8, rx * 0.75, ry * 0.60, cfg.hi, cfg.hOp * env * 0.56, cfg.hOp * env * 0.12);
             }
           }
+          cloudSpriteCache[key] = c;
+          return c;
+        }
+
+        if (arch === 'band') {
+          /* 專用平滑層狀晨昏火燒雲：寬幅重疊橢圓疊成連綿雲層，上方暮紫、中段珊瑚玫紅、貼底暖杏金光 */
+          const cyB = h * 0.54;
+          const nSlices = 22;
+          /* Pass 1: 連貫寬幅暮紫雲背（暗面） */
+          for (let i = 0; i < nSlices; i++) {
+            const t = (i / (nSlices - 1)) * 2 - 1;
+            const env = Math.pow(Math.max(0.06, 1 - t * t * 0.94), 0.75);
+            const x = w * 0.5 + t * (w * 0.36) + (rnd() - 0.5) * 18;
+            const y = cyB - 10 - env * 12 + (rnd() - 0.5) * 8;
+            const rx = (48 + env * 58) * (0.85 + rnd() * 0.3);
+            const ry = (12 + env * 15) * (0.85 + rnd() * 0.3);
+            flatEllip(x, y, rx, ry, cfg.base, 0.34 * env, 0.14 * env);
+          }
+          /* Pass 2: 珊瑚玫瑰中層過渡雲腹 */
+          for (let i = 0; i < nSlices; i++) {
+            const t = (i / (nSlices - 1)) * 2 - 1;
+            const env = Math.pow(Math.max(0.06, 1 - t * t * 0.96), 0.80);
+            const x = w * 0.5 + t * (w * 0.33) + (rnd() - 0.5) * 16;
+            const y = cyB + 2 - env * 5 + (rnd() - 0.5) * 6;
+            const rx = (46 + env * 52) * (0.85 + rnd() * 0.3);
+            const ry = (9 + env * 11) * (0.85 + rnd() * 0.3);
+            flatEllip(x, y, rx, ry, cfg.mid, 0.32 * env, 0.12 * env);
+          }
+          /* Pass 3: 貼著雲底邊緣連成一片的暖杏橘夕陽受光面（寬扁融合、零獨立光點） */
+          for (let i = 0; i < 16; i++) {
+            const t = (i / 15) * 2 - 1;
+            const env = Math.pow(Math.max(0.08, 1 - t * t * 0.96), 0.95);
+            const x = w * 0.5 + t * (w * 0.30) + (rnd() - 0.5) * 14;
+            const y = cyB + 11 + (rnd() - 0.5) * 3;
+            const rx = (44 + env * 48) * (0.9 + rnd() * 0.2);
+            const ry = (5.5 + env * 6.5) * (0.85 + rnd() * 0.25);
+            flatEllip(x, y, rx, ry, cfg.hi, 0.28 * env, 0.10 * env);
+          }
+          /* Pass 4: 極淡連貫暖金細邊 */
+          flatEllip(w * 0.52, cyB + 14, w * 0.26, 4.8, cfg.rim, 0.26, 0.08);
           cloudSpriteCache[key] = c;
           return c;
         }
@@ -3838,12 +3912,14 @@
           const sy = cfg.under ? (l.y + l.r * 0.30) : (l.y - l.r * 0.26);
           puff(l.x - l.r * 0.10, sy, l.r * 0.74, cfg.under ? cfg.base : cfg.hi, cfg.hOp * 0.66, cfg.hOp * 0.20);
         }
-        /* 第 4 層：受光細部花瓣狀銀邊／金邊（讓積雲與雨雲都具備真實銳利細節，不再糊成一團） */
-        const rimStep = (arch === 'tower' || arch === 'fair' || arch === 'band') ? 1 : 2;
+        /* 第 4 層：受光邊緣立體提亮（積雲收緊內層高光半徑做出花椰菜層次感，雨雲維持柔和厚重質感） */
+        const isCumuCrisp = (arch === 'tower' || arch === 'fair');
+        const rimStep = isCumuCrisp ? 1 : 2;
         for (let i = 0; i < lobes.length; i += rimStep) {
           const l = lobes[i];
           const ry = cfg.under ? (l.y + l.r * 0.38) : (l.y - l.r * 0.38);
-          puff(l.x - l.r * 0.08, ry, l.r * 0.44, cfg.rim, (arch === 'tower' || arch === 'band') ? 0.58 : 0.48, 0.10);
+          const rr = isCumuCrisp ? l.r * 0.54 : l.r * 0.44;
+          puff(l.x - l.r * 0.08, ry, rr, cfg.rim, isCumuCrisp ? 0.52 : 0.48, isCumuCrisp ? 0.18 : 0.10);
         }
 
         if (cfg.flat) {
@@ -3996,15 +4072,15 @@
             sctx.fillRect(0, skyH * 0.16, skyW, skyH * 0.32);
           }
 
-          /* 凝練真實太陽核心（小而熾亮，不像卡通大黃圓） */
-          const rCore = isDusk ? 22 : 20;
-          const cg = sctx.createRadialGradient(celX, celY, 1, celX, celY, rCore * 1.9);
-          cg.addColorStop(0.00, 'rgba(255,255,252,' + p.sun.toFixed(2) + ')');
-          cg.addColorStop(0.32, 'rgba(255,248,224,' + (0.92 * p.sun).toFixed(2) + ')');
-          cg.addColorStop(0.62, 'rgba(' + halo + ',' + (0.42 * p.sun).toFixed(2) + ')');
+          /* 凝練真實太陽核心（晴晝銳利明亮小核心；晨昏柔和低伏暖陽） */
+          const rCore = isDusk ? 18 : 14;
+          const cg = sctx.createRadialGradient(celX, celY, 0.5, celX, celY, rCore * 2.1);
+          cg.addColorStop(0.00, 'rgba(255,255,255,' + p.sun.toFixed(2) + ')');
+          cg.addColorStop(0.28, 'rgba(255,250,232,' + (0.94 * p.sun).toFixed(2) + ')');
+          cg.addColorStop(0.55, 'rgba(' + halo + ',' + (isDusk ? 0.44 : 0.34) * p.sun + ')');
           cg.addColorStop(1.00, 'rgba(' + mid + ',0)');
           sctx.fillStyle = cg;
-          sctx.beginPath(); sctx.arc(celX, celY, rCore * 1.9, 0, Math.PI * 2); sctx.fill();
+          sctx.beginPath(); sctx.arc(celX, celY, rCore * 2.1, 0, Math.PI * 2); sctx.fill();
 
           /* 晴晝極淡相機光學光斑（增加真實攝影層次） */
           if (curSceneName === 'clear-day') {
@@ -4035,24 +4111,23 @@
 
         /* 5. 10 種天氣各自獨立的多層寫實雲系構圖（統一體積雲寫實風格、絕不撞形） */
         if (curSceneName === 'clear-day') {
-          /* 高空羽毛狀卷雲 ＋ 遠處 2 朵極小晴空淡積雲 */
-          blitCloud('cirrus_day', 111 + vOff, skyW * (0.28 + vShiftX), skyH * 0.11, 0.96 * wSc, 0.78);
-          blitCloud('cirrus_day', 223 + vOff, skyW * (0.70 - vShiftX), skyH * 0.23, 0.88 * wSc, 0.52);
-          blitCloud('fair_cumu',  331 + vOff, skyW * (0.86 - vShiftX), skyH * 0.34, 0.42 * wSc, 0.58);
-          blitCloud('fair_cumu',  443 + vOff, skyW * (0.14 + vShiftX), skyH * 0.38, 0.36 * wSc, 0.42);
+          /* 萬里晴空：清澈通透湛藍為主體，僅上緣與極遠處點綴幾縷極薄高空卷雲，絕不搶太陽與變陰天 */
+          blitCloud('cirrus_day', 111 + vOff, skyW * (0.26 + vShiftX), skyH * 0.08, 0.76 * wSc, 0.52);
+          blitCloud('cirrus_day', 223 + vOff, skyW * (0.76 - vShiftX), skyH * 0.29, 0.64 * wSc, 0.34);
+          blitCloud('fair_cumu',  331 + vOff, skyW * (0.88 - vShiftX), skyH * 0.37, 0.28 * wSc, 0.34);
         } else if (curSceneName === 'partly-day') {
-          /* 多層次高聳立體花椰菜積雲（遠景小雲 → 中景高塔 → 右側銀邊遮陽主雲） */
-          blitCloud('cirrus_day', 503 + vOff, skyW * 0.42, skyH * 0.08, 0.85 * wSc, 0.45);
-          blitCloud('fair_cumu',  521 + vOff, skyW * (0.14 + vShiftX), skyH * 0.12, 0.68 * wSc, 0.84);
-          blitCloud('tower_cumu', 563 + vOff, skyW * (0.82 - vShiftX), skyH * 0.22, 0.84 * wSc, 0.96);
-          blitCloud('fair_cumu',  607 + vOff, skyW * (0.50 + vShiftX), skyH * 0.32, 0.60 * wSc, 0.66);
-          blitCloud('fair_cumu',  641 + vOff, skyW * (0.08 - vShiftX), skyH * 0.34, 0.56 * wSc, 0.58);
+          /* 多雲：立體高聳花椰菜積雲（明確區隔晴晝，右側主雲與太陽邊緣自然互動） */
+          blitCloud('cirrus_day', 503 + vOff, skyW * 0.34, skyH * 0.07, 0.78 * wSc, 0.38);
+          blitCloud('fair_cumu',  521 + vOff, skyW * (0.14 + vShiftX), skyH * 0.11, 0.62 * wSc, 0.80);
+          blitCloud('tower_cumu', 563 + vOff, skyW * (0.80 - vShiftX), skyH * 0.22, 0.80 * wSc, 0.96);
+          blitCloud('fair_cumu',  607 + vOff, skyW * (0.48 + vShiftX), skyH * 0.33, 0.56 * wSc, 0.62);
+          blitCloud('fair_cumu',  641 + vOff, skyW * (0.08 - vShiftX), skyH * 0.35, 0.52 * wSc, 0.52);
         } else if (curSceneName === 'dusk') {
-          /* 狹長層狀火燒雲帶：底面受落日映照金橘發光、雲背呈暮紫 */
-          blitCloud('sunset_band', 701 + vOff, skyW * (0.24 + vShiftX), skyH * 0.11, 0.94 * wSc, 0.86);
-          blitCloud('sunset_band', 743 + vOff, skyW * (0.76 - vShiftX), skyH * 0.17, 1.02 * wSc, 0.92);
-          blitCloud('sunset_band', 787 + vOff, skyW * (0.44 + vShiftX), skyH * 0.27, 0.90 * wSc, 0.76);
-          blitCloud('sunset_band', 829 + vOff, skyW * (0.82 - vShiftX), skyH * 0.34, 0.78 * wSc, 0.64);
+          /* 晨昏：寬廣連綿層狀火燒雲帶（底緣暖杏金光平滑融合，零串珠圓點） */
+          blitCloud('sunset_band', 701 + vOff, skyW * (0.28 + vShiftX), skyH * 0.10, 1.06 * wSc, 0.88);
+          blitCloud('sunset_band', 743 + vOff, skyW * (0.76 - vShiftX), skyH * 0.16, 1.12 * wSc, 0.94);
+          blitCloud('sunset_band', 787 + vOff, skyW * (0.38 + vShiftX), skyH * 0.25, 1.04 * wSc, 0.82);
+          blitCloud('sunset_band', 829 + vOff, skyW * (0.82 - vShiftX), skyH * 0.31, 0.92 * wSc, 0.68);
         } else if (curSceneName === 'cloudy-day') {
           /* 陰晝：水平綿延層積雲海 ＋ 中上方微弱漫射雲隙天光 */
           const gapG = sctx.createRadialGradient(skyW * 0.56, skyH * 0.14, 10, skyW * 0.56, skyH * 0.14, skyW * 0.52);

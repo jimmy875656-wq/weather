@@ -245,6 +245,11 @@
       backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
       -webkit-backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
     }
+    /* 防護規則：含跨網域 WebGL iframe 或高度超過手機高 DPR SVG 材質上限的卡片自動卸除 SVG 位移，保留原生煙燻模糊玻璃不破圖不失效 */
+    body.lg-refract-on .lg-card.no-refract {
+      backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+    }
     body.lg-refract-on .m-item {
       backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
       -webkit-backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
@@ -1568,7 +1573,7 @@
     </section>
 
     <!-- 4. 精密驗證中樞（iOS 26 滑動液滴透鏡三合一：6 模型 | 動態雷達 | 學習修正） -->
-    <section class="lg-card">
+    <section class="lg-card" id="hubCard">
       <div class="sec-head">
         <h2 class="sec-title"><span id="icoHub"></span>精密驗證中樞</h2>
         <span class="sec-sub" id="hubSummary">0/5 物理看雨</span>
@@ -1655,7 +1660,7 @@
     </section>
 
     <!-- 5. 未來 7 天預報 -->
-    <section class="lg-card">
+    <section class="lg-card" id="weekCard">
       <div class="sec-head">
         <h2 class="sec-title"><span id="icoCal"></span>未來 7 天預報</h2>
         <span class="sec-sub">點看官方與 6 模型</span>
@@ -2854,6 +2859,18 @@
         return { hourly: hourly, bias: tempBias };
       }
 
+      function syncCardRefractSafety() {
+        const dpr = window.devicePixelRatio || 1;
+        /* Chromium 行動端對 SVG backdrop-filter 材質高度有上限（約 2048 實體像素），超過會連同 blur/brightness 整條放棄 */
+        const maxSafeCssH = Math.floor(1780 / Math.max(1, dpr));
+        document.querySelectorAll('.lg-card').forEach(card => {
+          let unsafe = card.offsetHeight > maxSafeCssH;
+          if (card.id === 'hubCard' && hubTab === 'radar') unsafe = true;
+          if (card.id === 'weekCard' && card.querySelector('.day-item.open')) unsafe = true;
+          card.classList.toggle('no-refract', unsafe);
+        });
+      }
+
       function renderHubStage(city, cons, totLrn, cloudTempCnt) {
         const seg = document.getElementById('hubSeg');
         seg.setAttribute('data-hub', hubTab);
@@ -2937,11 +2954,26 @@
         const isLightDrizzle = liveRainNow && !(cons.icon === 'storm') && ((cwa && cwa.status === 'wet') ? (cwa.max10 < 0.8 && cwa.max1h < 1.5) : (cons.icon === 'drizzle'));
 
         let atmo = isDay ? 'clear-day' : 'clear-night';
-        if (cons.icon === 'storm' || wxStr.indexOf('雷') >= 0) atmo = 'storm';
-        else if (liveRainNow) atmo = isLightDrizzle ? (isDay ? 'drizzle-day' : 'rain-night') : (isDay ? 'rain-day' : 'rain-night');
-        else if (wxStr.indexOf('陰') >= 0 || cons.icon === 'cloudy' || cons.icon === 'trace') atmo = isDay ? 'cloudy-day' : 'cloudy-night';
-        else if (wxStr.indexOf('多雲') >= 0 || cons.icon === 'partly') atmo = isTwilight ? 'dusk' : (isDay ? 'partly-day' : 'cloudy-night');
-        else if (isTwilight) atmo = 'dusk';
+        if (cons.icon === 'storm' || wxStr.indexOf('雷') >= 0) {
+          atmo = 'storm';
+        } else if (liveRainNow) {
+          atmo = isLightDrizzle ? (isDay ? 'drizzle-day' : 'rain-night') : (isDay ? 'rain-day' : 'rain-night');
+        } else if (wxStr) {
+          /* 實體氣象站天氣觀測優先於模型推估（避免實測「多雲」或「晴」被模型 cloudy 蓋成陰天） */
+          if (wxStr.indexOf('雨') >= 0) atmo = isDay ? 'drizzle-day' : 'rain-night';
+          else if (wxStr.startsWith('晴') && wxStr.indexOf('多雲') < 0 && wxStr.indexOf('陰') < 0) atmo = isTwilight ? 'dusk' : (isDay ? 'clear-day' : 'clear-night');
+          else if (wxStr.startsWith('多雲') || (wxStr.startsWith('晴') && wxStr.indexOf('多雲') >= 0)) atmo = isTwilight ? 'dusk' : (isDay ? 'partly-day' : 'cloudy-night');
+          else if (wxStr.indexOf('陰') >= 0) atmo = isDay ? 'cloudy-day' : 'cloudy-night';
+          else if (cons.icon === 'cloudy' || cons.icon === 'trace') atmo = isDay ? 'cloudy-day' : 'cloudy-night';
+          else if (cons.icon === 'partly') atmo = isTwilight ? 'dusk' : (isDay ? 'partly-day' : 'cloudy-night');
+          else if (isTwilight) atmo = 'dusk';
+        } else if (cons.icon === 'cloudy' || cons.icon === 'trace') {
+          atmo = isDay ? 'cloudy-day' : 'cloudy-night';
+        } else if (cons.icon === 'partly') {
+          atmo = isTwilight ? 'dusk' : (isDay ? 'partly-day' : 'cloudy-night');
+        } else if (isTwilight) {
+          atmo = 'dusk';
+        }
 
         lastLiveAtmo = atmo;
         lastLiveFog = isFoggy;
@@ -3299,8 +3331,9 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v44</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v45</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
+        syncCardRefractSafety();
       }
 
       /* =========================================================
@@ -3360,6 +3393,7 @@
         hubTab = b.getAttribute('data-hub');
         resetArmed = false;
         document.getElementById('btnResetLearn').textContent = '重置本機學習紀錄';
+        syncCardRefractSafety();
         renderAll();
       });
       document.getElementById('btnJumpLearn').addEventListener('click', () => { hubTab = 'learn'; renderAll(); });
@@ -3372,7 +3406,12 @@
       document.getElementById('btnRadarReset').addEventListener('click', () => { radarResetSeq++; renderAll(); toast('已重置雷達畫面'); });
 
       document.getElementById('fbGrid').addEventListener('click', e => { const b = e.target.closest('.fb-btn'); if (b) recordManual(activeId, b.getAttribute('data-c')); });
-      document.getElementById('dayList').addEventListener('click', e => { const b = e.target.closest('.day-btn'); if (b) b.closest('.day-item').classList.toggle('open'); });
+      document.getElementById('dayList').addEventListener('click', e => {
+        const b = e.target.closest('.day-btn');
+        if (!b) return;
+        b.closest('.day-item').classList.toggle('open');
+        syncCardRefractSafety();
+      });
       document.getElementById('btnAutoToggle').addEventListener('click', () => {
         if (!getCwaKey()) { openCwa(); return; }
         autoEnabled = !autoEnabled; setObj(K_AUTO, { enabled: autoEnabled }); renderAll();
@@ -4382,6 +4421,7 @@
       window.addEventListener('resize', () => {
         resizeSky();
         syncCityLens(false);
+        syncCardRefractSafety();
         if (reducedMotion) renderSkyFrame(0.016);
       }, { passive: true });
 

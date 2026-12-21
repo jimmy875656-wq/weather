@@ -45,45 +45,46 @@
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
       --gel: cubic-bezier(0.32, 1.32, 0.52, 1);
 
-      /* 動態光學與透明度滑桿變數（預設 22% 極清透水晶態，可由預覽列即時調整 0–100%） */
+      /* 動態光學與透明度滑桿變數（煙燻水晶液態玻璃：壓制白雲反光、字體永遠高對比清晰） */
       --sp: 0;
       --spec-ang: 136deg;
       --bg-base: #080f18;
       --edge-rgb: 12, 22, 34;
-      --card-blur: 3.4px;
-      --nav-blur: 2.8px;
-      --glass-hi: 0.13;
-      --glass-mid: 0.028;
-      --glass-dark: 0.14;
-      --glass-rim: 0.76;
+      --card-blur: 5.5px;
+      --nav-blur: 4.5px;
+      --glass-hi: 0.11;
+      --glass-mid: 0.28;
+      --glass-dark: 0.42;
+      --glass-rim: 0.72;
       --day-scrim: 0;
-      --glass-text-shadow: 0 1px 8px rgba(0, 0, 0, 0.48);
+      --glass-bright: 0.86;
+      --glass-sat: 165%;
+      --glass-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.62);
 
-      /* 1. 主內容 True Liquid Glass（極低模糊清透穿透 + 曲面厚度暗溝 + 對角銳利高光倒角） */
+      /* 1. 主內容 Smoked Optical Liquid Glass（煙燻低模糊清透玻璃 + 銳利高光倒角，白雲掠過字體依然清晰） */
       --lg-bg: linear-gradient(var(--spec-ang),
         rgba(255, 255, 255, var(--glass-hi)) 0%,
-        rgba(12, 22, 36, calc(var(--glass-mid) + var(--day-scrim) * 0.85)) 32%,
-        rgba(8, 16, 28, calc(var(--glass-dark) + var(--day-scrim))) 70%,
-        rgba(255, 255, 255, calc(var(--glass-hi) * 0.68)) 100%);
-      --lg-border: rgba(255, 255, 255, 0.14);
+        rgba(10, 18, 30, calc(var(--glass-mid) + var(--day-scrim) * 0.75)) 26%,
+        rgba(7, 14, 24, calc(var(--glass-dark) + var(--day-scrim))) 74%,
+        rgba(22, 34, 52, calc(var(--glass-mid) + var(--day-scrim) * 0.6)) 100%);
+      --lg-border: rgba(255, 255, 255, 0.18);
       --lg-border-top: rgba(255, 255, 255, var(--glass-rim));
-      --lg-border-left: rgba(255, 255, 255, 0.42);
-      --lg-border-bot: rgba(255, 255, 255, 0.34);
+      --lg-border-left: rgba(255, 255, 255, 0.40);
+      --lg-border-bot: rgba(255, 255, 255, 0.30);
       --lg-shadow:
-        0 20px 44px -18px rgba(0, 0, 0, 0.48),
-        0 3px 10px -3px rgba(0, 0, 0, 0.22),
+        0 18px 40px -16px rgba(0, 0, 0, 0.52),
+        0 3px 10px -3px rgba(0, 0, 0, 0.26),
         inset 0 1px 0 rgba(255, 255, 255, var(--glass-rim)),
-        inset 1px 0 0 rgba(255, 255, 255, 0.36),
-        inset -1px -1px 0 rgba(255, 255, 255, 0.30),
-        inset 0 2px 8px rgba(0, 0, 0, 0.18),
-        inset 0 -3px 10px rgba(255, 255, 255, 0.08);
+        inset 1px 0 0 rgba(255, 255, 255, 0.32),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 2px 8px rgba(0, 0, 0, 0.22);
 
-      /* 2. 懸浮控制島 Floating Liquid Glass（搭 Chromium 光學邊緣折射濾鏡，真水珠曲面彎曲） */
+      /* 2. 懸浮控制島 Floating Liquid Glass（煙燻透鏡折射，底下亮卡片或白雲滑過字體不泛白） */
       --island-bg: linear-gradient(var(--spec-ang),
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.04) 36%,
-        rgba(10, 20, 34, 0.16) 76%,
-        rgba(255, 255, 255, 0.16) 100%);
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(10, 18, 30, calc(0.28 + var(--day-scrim) * 0.9)) 34%,
+        rgba(8, 15, 26, calc(0.42 + var(--day-scrim))) 78%,
+        rgba(255, 255, 255, 0.12) 100%);
       --island-shadow:
         0 14px 34px -8px rgba(0, 0, 0, 0.44),
         0 2px 8px -2px rgba(0, 0, 0, 0.22),
@@ -106,39 +107,39 @@
         inset 0 2px 6px rgba(0, 0, 0, 0.16);
 
       /* 4. 內層薄透填色（嚴守 Avoid Glass-on-Glass，絕無雙層厚框） */
-      --sub-bg: rgba(255, 255, 255, 0.068);
-      --sub-border: rgba(255, 255, 255, 0.09);
+      --sub-bg: rgba(8, 16, 28, 0.26);
+      --sub-border: rgba(255, 255, 255, 0.13);
       --hairline: rgba(255, 255, 255, 0.11);
 
       /* 亮白實體按鈕（僅用於彈窗主確認與通知） */
       --btn-solid: rgba(248, 250, 255, 0.94);
       --btn-ink: #0f1722;
 
-      /* WCAG AA+ 高辨識文字色票 */
-      --t1: #f7f9fc;
-      --t2: #d2dce8;
-      --t3: #b0c0d2;
+      /* WCAG AAA 高辨識文字色票（任何天氣背景都能秒讀） */
+      --t1: #ffffff;
+      --t2: #e2eaf4;
+      --t3: #c4d3e3;
 
-      --ai: #58c4f6;
+      --ai: #60ccff;
       --ai-deep: #0ea5e9;
-      --ai-hi: #9ae0ff;
+      --ai-hi: #a8e4ff;
       --tokiwa: #4ade80;
-      --yamabuki: #fbbf24;
-      --shuiro: #fb7185;
-      --fuji: #c4b5fd;
+      --yamabuki: #fcd34d;
+      --shuiro: #fda4af;
+      --fuji: #d8ccff;
     }
 
-    /* 10 種寫實天空對應頂部柔邊色與日光微保護（保住極清透折射，同時晴空／陰晝字體依舊銳利） */
-    body[data-atmo="clear-day"]    { --bg-base: #165aa8; --edge-rgb: 24, 92, 168; --t3: #dcecfc; --day-scrim: 0.14; }
-    body[data-atmo="partly-day"]   { --bg-base: #1c548a; --edge-rgb: 30, 84, 134; --t3: #d6e8f8; --day-scrim: 0.13; }
-    body[data-atmo="dusk"]         { --bg-base: #2a1834; --edge-rgb: 66, 38, 76;  --t3: #e0d4ec; --day-scrim: 0.08; }
-    body[data-atmo="cloudy-day"]   { --bg-base: #3c4854; --edge-rgb: 64, 76, 88;  --t3: #d8e4ee; --day-scrim: 0.16; }
-    body[data-atmo="clear-night"]  { --bg-base: #060a18; --edge-rgb: 12, 22, 54;  --day-scrim: 0; }
-    body[data-atmo="cloudy-night"] { --bg-base: #0d151d; --edge-rgb: 20, 30, 40;  --day-scrim: 0; }
-    body[data-atmo="drizzle-day"]  { --bg-base: #2b4252; --edge-rgb: 44, 68, 84;  --t3: #d2e4f0; --day-scrim: 0.11; }
-    body[data-atmo="rain-day"]     { --bg-base: #1c364a; --edge-rgb: 30, 58, 78;  --t3: #d0e4f4; --day-scrim: 0.08; }
-    body[data-atmo="rain-night"]   { --bg-base: #07101c; --edge-rgb: 10, 24, 42;  --day-scrim: 0; }
-    body[data-atmo="storm"]        { --bg-base: #0a0b1a; --edge-rgb: 20, 22, 46;  --day-scrim: 0; }
+    /* 10 種寫實天空自適應煙燻透光係數（日間壓低背景眩光亮度至 0.54–0.66，徹底根治白雲吃白字！） */
+    body[data-atmo="clear-day"]    { --bg-base: #124d94; --edge-rgb: 20, 82, 152; --t3: #dcecfc; --day-scrim: 0.12; --glass-bright: 0.58; --glass-sat: 155%; }
+    body[data-atmo="partly-day"]   { --bg-base: #16487c; --edge-rgb: 24, 74, 124; --t3: #dcecfc; --day-scrim: 0.14; --glass-bright: 0.54; --glass-sat: 150%; }
+    body[data-atmo="dusk"]         { --bg-base: #261632; --edge-rgb: 58, 34, 70;  --t3: #e6dcf0; --day-scrim: 0.10; --glass-bright: 0.62; --glass-sat: 155%; }
+    body[data-atmo="cloudy-day"]   { --bg-base: #36424e; --edge-rgb: 56, 68, 80;  --t3: #dce8f2; --day-scrim: 0.14; --glass-bright: 0.54; --glass-sat: 145%; }
+    body[data-atmo="clear-night"]  { --bg-base: #060a18; --edge-rgb: 12, 22, 54;  --day-scrim: 0.00; --glass-bright: 0.90; --glass-sat: 175%; }
+    body[data-atmo="cloudy-night"] { --bg-base: #0d151d; --edge-rgb: 20, 30, 40;  --day-scrim: 0.00; --glass-bright: 0.86; --glass-sat: 170%; }
+    body[data-atmo="drizzle-day"]  { --bg-base: #253a4a; --edge-rgb: 38, 60, 76;  --t3: #d8e8f4; --day-scrim: 0.10; --glass-bright: 0.60; --glass-sat: 150%; }
+    body[data-atmo="rain-day"]     { --bg-base: #183044; --edge-rgb: 26, 52, 72;  --t3: #d8e8f6; --day-scrim: 0.08; --glass-bright: 0.64; --glass-sat: 155%; }
+    body[data-atmo="rain-night"]   { --bg-base: #07101c; --edge-rgb: 10, 24, 42;  --day-scrim: 0.00; --glass-bright: 0.88; --glass-sat: 175%; }
+    body[data-atmo="storm"]        { --bg-base: #0a0b1a; --edge-rgb: 20, 22, 46;  --day-scrim: 0.00; --glass-bright: 0.88; --glass-sat: 175%; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -225,45 +226,45 @@
       padding: 4px;
       border-radius: var(--r-pill);
       background: var(--island-bg);
-      backdrop-filter: blur(var(--nav-blur)) saturate(235%) contrast(1.06) brightness(1.09);
-      -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(235%) contrast(1.06) brightness(1.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top-color: rgba(255, 255, 255, 0.82);
-      border-left-color: rgba(255, 255, 255, 0.44);
-      border-bottom-color: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-top-color: rgba(255, 255, 255, 0.78);
+      border-left-color: rgba(255, 255, 255, 0.42);
+      border-bottom-color: rgba(255, 255, 255, 0.32);
       box-shadow: var(--island-shadow);
       transition: background 0.3s ease, box-shadow 0.3s ease;
     }
-    /* Chromium 全頁真光學邊緣折射濾鏡（依元件幾何配對 3 組 SDF 水珠曲面位移圖：膠囊 / 大卡 / 2×2 方塊） */
+    /* Chromium 全頁煙燻光學邊緣折射濾鏡（同時折彎邊緣＋自動壓暗白雲眩光，保證全天候文字清晰） */
     body.lg-refract-on .nav-island {
-      backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(240%) contrast(1.06) brightness(1.10);
-      -webkit-backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(240%) contrast(1.06) brightness(1.10);
+      backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
     }
     body.lg-refract-on .lg-card,
     body.lg-refract-on .guidance-bar {
-      backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
-      -webkit-backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
+      backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: url(#lgRefractCard) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
     }
     body.lg-refract-on .m-item {
-      backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
-      -webkit-backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.09);
+      backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: url(#lgRefractTile) blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
     }
     body.lg-refract-on .glass-chip,
     body.lg-refract-on .warn-pill,
     body.lg-refract-on .aqi-pill {
-      backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(225%) contrast(1.06) brightness(1.08);
-      -webkit-backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(225%) contrast(1.06) brightness(1.08);
+      backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: url(#lgRefractPill) blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
     }
     body.lg-refract-on .preview-dock {
-      backdrop-filter: url(#lgRefractCard) blur(calc(var(--card-blur) + 5px)) saturate(235%) brightness(1.08);
-      -webkit-backdrop-filter: url(#lgRefractCard) blur(calc(var(--card-blur) + 5px)) saturate(235%) brightness(1.08);
+      backdrop-filter: url(#lgRefractCard) blur(calc(var(--card-blur) + 6px)) saturate(165%) brightness(0.68);
+      -webkit-backdrop-filter: url(#lgRefractCard) blur(calc(var(--card-blur) + 6px)) saturate(165%) brightness(0.68);
     }
     .top-dock.is-scrolled .nav-island {
       background: linear-gradient(var(--spec-ang),
-        rgba(var(--edge-rgb), 0.38) 0%,
-        rgba(var(--edge-rgb), 0.24) 55%,
-        rgba(255, 255, 255, 0.18) 100%);
-      box-shadow: 0 18px 42px -6px rgba(0, 0, 0, 0.56), inset 0 1.4px 0 rgba(255, 255, 255, 0.84), inset -1px -1.2px 0 rgba(255, 255, 255, 0.34), inset 0 2px 8px rgba(0, 0, 0, 0.22);
+        rgba(8, 16, 28, 0.56) 0%,
+        rgba(var(--edge-rgb), 0.44) 55%,
+        rgba(12, 22, 36, 0.52) 100%);
+      box-shadow: 0 18px 42px -6px rgba(0, 0, 0, 0.60), inset 0 1.4px 0 rgba(255, 255, 255, 0.80), inset -1px -1.2px 0 rgba(255, 255, 255, 0.30);
     }
     .city-island {
       min-width: 0;
@@ -481,9 +482,9 @@
       gap: 7px;
       font-size: var(--fs-xs);
       font-weight: 600;
-      color: rgba(235, 244, 255, 0.86);
+      color: #f4f8ff;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72), 0 2px 12px rgba(0, 0, 0, 0.42);
     }
     .live-dot {
       width: 6px;
@@ -544,28 +545,29 @@
       font-weight: 700;
       color: #ffffff;
       letter-spacing: 0.02em;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.30);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.68), 0 1px 3px rgba(0, 0, 0, 0.85);
       transition: opacity 0.18s ease, transform 0.24s var(--gel);
     }
     .cond-word:active { opacity: 0.72; transform: scale(0.95); }
     .hl-text {
       font-size: var(--fs-sm);
-      font-weight: 500;
-      color: rgba(232, 241, 252, 0.90);
+      font-weight: 600;
+      color: #ffffff;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72), 0 2px 12px rgba(0, 0, 0, 0.45);
     }
     .glass-chip {
       font-size: var(--fs-xs);
       font-weight: 700;
       padding: 3px 10px;
       border-radius: var(--r-pill);
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top-color: rgba(255, 255, 255, 0.44);
-      color: #f6f9ff;
-      backdrop-filter: blur(12px) saturate(180%);
-      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      background: rgba(10, 18, 30, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-top-color: rgba(255, 255, 255, 0.56);
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
     }
     .glass-chip.mid { color: #fef08a; border-color: rgba(251, 191, 36, 0.42); background: rgba(251, 191, 36, 0.18); }
     .glass-chip.low { color: #fecdd3; border-color: rgba(251, 113, 133, 0.44); background: rgba(244, 63, 94, 0.22); }
@@ -608,9 +610,9 @@
       gap: 10px;
       padding: 14px 16px;
       border-radius: var(--r-xl);
-      background: linear-gradient(var(--spec-ang), rgba(52, 211, 153, 0.26) 0%, rgba(16, 185, 129, 0.11) 46%, rgba(8, 28, 24, 0.26) 100%);
-      backdrop-filter: blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.08);
-      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(235%) contrast(1.06) brightness(1.08);
+      background: linear-gradient(var(--spec-ang), rgba(16, 152, 108, 0.36) 0%, rgba(10, 46, 38, 0.44) 48%, rgba(6, 22, 20, 0.54) 100%);
+      backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
       text-shadow: var(--glass-text-shadow);
       border: 1px solid rgba(110, 231, 183, 0.32);
       border-top-color: rgba(209, 250, 229, 0.66);
@@ -632,7 +634,7 @@
       --disc-ring: rgba(255, 255, 255, 0.68);
     }
     .guidance-bar.warn {
-      background: linear-gradient(var(--spec-ang), rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.13) 48%, rgba(36, 22, 6, 0.28) 100%);
+      background: linear-gradient(var(--spec-ang), rgba(196, 134, 16, 0.38) 0%, rgba(56, 36, 10, 0.46) 48%, rgba(28, 18, 6, 0.56) 100%);
       border-color: rgba(253, 224, 71, 0.36);
       border-top-color: rgba(254, 249, 195, 0.68);
       border-left-color: rgba(253, 230, 138, 0.42);
@@ -642,7 +644,7 @@
       --disc-ring: rgba(254, 252, 232, 0.80);
     }
     .guidance-bar.rain {
-      background: linear-gradient(var(--spec-ang), rgba(56, 189, 248, 0.30) 0%, rgba(14, 165, 233, 0.15) 48%, rgba(8, 26, 46, 0.28) 100%);
+      background: linear-gradient(var(--spec-ang), rgba(14, 132, 198, 0.38) 0%, rgba(10, 38, 64, 0.46) 48%, rgba(6, 20, 38, 0.56) 100%);
       border-color: rgba(125, 211, 252, 0.38);
       border-top-color: rgba(224, 242, 254, 0.70);
       border-left-color: rgba(186, 230, 253, 0.44);
@@ -652,7 +654,7 @@
       --disc-ring: rgba(240, 249, 255, 0.82);
     }
     .guidance-bar.danger {
-      background: linear-gradient(var(--spec-ang), rgba(251, 113, 133, 0.34) 0%, rgba(225, 29, 72, 0.16) 48%, rgba(44, 10, 20, 0.28) 100%);
+      background: linear-gradient(var(--spec-ang), rgba(204, 34, 72, 0.42) 0%, rgba(64, 14, 28, 0.48) 48%, rgba(36, 8, 18, 0.58) 100%);
       border-color: rgba(253, 164, 175, 0.42);
       border-top-color: rgba(255, 228, 230, 0.70);
       border-left-color: rgba(254, 205, 211, 0.46);
@@ -699,8 +701,8 @@
     ========================================================= */
     .lg-card {
       background: var(--lg-bg);
-      backdrop-filter: blur(var(--card-blur)) saturate(230%) contrast(1.05) brightness(1.08);
-      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(230%) contrast(1.05) brightness(1.08);
+      backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
       border: 1px solid var(--lg-border);
       border-top-color: var(--lg-border-top);
       border-left-color: var(--lg-border-left);
@@ -730,8 +732,8 @@
       padding: 13px 15px 12px;
       border-radius: var(--r-lg);
       background: var(--lg-bg);
-      backdrop-filter: blur(var(--card-blur)) saturate(230%) contrast(1.05) brightness(1.08);
-      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(230%) contrast(1.05) brightness(1.08);
+      backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
       border: 1px solid var(--lg-border);
       border-top-color: var(--lg-border-top);
       border-left-color: var(--lg-border-left);
@@ -1237,9 +1239,9 @@
       width: min(444px, calc(100vw - 24px));
       padding: 10px;
       border-radius: 28px;
-      background: linear-gradient(var(--spec-ang), rgba(26, 38, 54, 0.68) 0%, rgba(12, 20, 32, 0.76) 56%, rgba(255, 255, 255, 0.16) 100%);
-      backdrop-filter: blur(26px) saturate(230%) brightness(1.08);
-      -webkit-backdrop-filter: blur(26px) saturate(230%) brightness(1.08);
+      background: linear-gradient(var(--spec-ang), rgba(14, 24, 38, 0.78) 0%, rgba(8, 15, 26, 0.86) 56%, rgba(18, 30, 46, 0.76) 100%);
+      backdrop-filter: blur(22px) saturate(165%) brightness(0.72);
+      -webkit-backdrop-filter: blur(22px) saturate(165%) brightness(0.72);
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-top-color: rgba(255, 255, 255, 0.66);
       box-shadow: 0 24px 56px -10px rgba(0, 0, 0, 0.68), inset 0 1.2px 0 rgba(255, 255, 255, 0.64), inset 0 -1px 0 rgba(255, 255, 255, 0.20);
@@ -1728,9 +1730,9 @@
     </div>
     <div class="pv-slider-row">
       <span class="pv-slider-lbl">極清透</span>
-      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="14" aria-label="液態玻璃透明度滑桿" />
+      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="25" aria-label="液態玻璃透明度滑桿" />
       <span class="pv-slider-lbl">柔霧</span>
-      <span class="pv-slider-val" id="lgClarityVal">極清透 14%</span>
+      <span class="pv-slider-val" id="lgClarityVal">強液態 25%</span>
     </div>
     <div class="pv-row" id="pvRow">
       <button class="pv-btn active" data-scene="auto" type="button">自動實況</button>
@@ -3297,7 +3299,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v43</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v44</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3510,14 +3512,14 @@
 
       /* 10 種寫實天空物理色票（4 段大氣垂直散射 + 對應雲型權重 + 太陽/星月/雨勢/雷暴） */
       const PALETTES = {
-        'clear-day':    { c0:[18,86,168],  c1:[36,120,202], c2:[76,158,224], c3:[132,194,236], sun:1.0,  moon:0, stars:0, cirrus:0.85, cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
-        'partly-day':   { c0:[24,88,162],  c1:[46,118,188], c2:[84,150,208], c3:[128,178,218], sun:0.94, moon:0, stars:0, cirrus:0.25, cumu:1.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
-        'dusk':         { c0:[28,32,74],   c1:[76,48,88],   c2:[164,82,92],  c3:[228,144,84],  sun:0.95, moon:0, stars:0.25,cirrus:0.20, cumu:0.0,  duskC:0.95,overD:0.0,  overN:0.0, rain:0,    storm:0 },
-        'cloudy-day':   { c0:[74,86,98],   c1:[96,108,120], c2:[114,126,138],c3:[128,138,148], sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:1.0,  overN:0.0, rain:0,    storm:0 },
+        'clear-day':    { c0:[14,68,142],  c1:[26,96,174],  c2:[50,128,196], c3:[86,154,208],  sun:1.0,  moon:0, stars:0, cirrus:0.78, cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
+        'partly-day':   { c0:[18,68,136],  c1:[34,94,162],  c2:[58,120,178], c3:[88,142,188],  sun:0.92, moon:0, stars:0, cirrus:0.22, cumu:1.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
+        'dusk':         { c0:[24,28,68],   c1:[66,42,82],   c2:[142,68,84],  c3:[198,118,74],  sun:0.95, moon:0, stars:0.25,cirrus:0.18, cumu:0.0,  duskC:0.92,overD:0.0,  overN:0.0, rain:0,    storm:0 },
+        'cloudy-day':   { c0:[56,68,80],   c1:[74,86,98],   c2:[90,102,114], c3:[104,116,126], sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:1.0,  overN:0.0, rain:0,    storm:0 },
         'clear-night':  { c0:[6,11,28],    c1:[10,20,48],   c2:[15,30,66],   c3:[22,42,84],    sun:0,    moon:1, stars:1, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
         'cloudy-night': { c0:[12,18,26],   c1:[20,30,40],   c2:[28,40,52],   c3:[36,48,62],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.0,  overN:1.0, rain:0,    storm:0 },
-        'drizzle-day':  { c0:[52,70,84],   c1:[68,90,106],  c2:[86,110,126], c3:[104,126,140], sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.96, overN:0.0, rain:0.42, storm:0 },
-        'rain-day':     { c0:[30,48,66],   c1:[42,66,88],   c2:[56,84,108],  c3:[72,100,124],  sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.85, overN:0.35,rain:0.88, storm:0 },
+        'drizzle-day':  { c0:[42,58,72],   c1:[56,76,92],   c2:[72,94,110],  c3:[88,108,122],  sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.92, overN:0.0, rain:0.42, storm:0 },
+        'rain-day':     { c0:[26,42,60],   c1:[36,58,80],   c2:[48,74,98],   c3:[62,90,114],   sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.80, overN:0.35,rain:0.88, storm:0 },
         'rain-night':   { c0:[8,16,30],    c1:[12,26,46],   c2:[18,36,60],   c3:[24,46,74],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.96,rain:0.92, storm:0 },
         'storm':        { c0:[14,16,34],   c1:[22,26,52],   c2:[32,36,66],   c3:[40,46,76],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.15, overN:1.0, rain:1.25, storm:1 }
       };
@@ -3598,8 +3600,8 @@
 
         const cfg = {
           cumulus: {
-            base: [118, 138, 162], mid: [204, 218, 232], hi: [255, 255, 255], rim: [255, 252, 244],
-            baseOp: 0.72, midOp: 0.84, hiOp: 0.94, underlit: false, flat: 1.0
+            base: [86, 110, 138], mid: [164, 186, 208], hi: [232, 240, 248], rim: [248, 250, 255],
+            baseOp: 0.76, midOp: 0.78, hiOp: 0.82, underlit: false, flat: 1.0
           },
           dusk: {
             base: [248, 128, 76], mid: [138, 74, 108], hi: [72, 46, 86], rim: [255, 196, 128],
@@ -3685,10 +3687,10 @@
         overN:   [buildCloudSprite('overN', 911),  buildCloudSprite('overN', 1031), buildCloudSprite('overN', 1153)]
       };
 
-      /* 動態生成 3 組 C1 平滑圓角水珠曲面法線圖（膠囊 / 圓角大卡 / 2×2 方塊），讓全頁方塊與寫實天空皆具真實邊緣折射 */
-      const K_LG_PREF = 'commute_wx_lg_pref_v2';
-      const lgPref = getObj(K_LG_PREF, { clarity: 14, refract: true });
-      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 14;
+      /* 動態生成 3 組輕量 C1 平滑圓角水珠曲面法線圖（128px 降載 75% GPU 取樣頻寬，依然平滑折彎邊緣） */
+      const K_LG_PREF = 'commute_wx_lg_pref_v3';
+      const lgPref = getObj(K_LG_PREF, { clarity: 25, refract: true });
+      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 25;
       let lgRefractOn = lgPref.refract !== false;
       const isChromium = !!(window.chrome && !/Firefox|FxiOS/i.test(navigator.userAgent));
 
@@ -3748,20 +3750,20 @@
       }
 
       function buildLiquidDispMap() {
-        setFeImgUrl('lgDispImgPill', makeSdfDispDataUrl(256, 96, 48, 22, 0.12));
-        setFeImgUrl('lgDispImgCard', makeSdfDispDataUrl(256, 256, 32, 32, 0.14));
-        setFeImgUrl('lgDispImgTile', makeSdfDispDataUrl(192, 128, 26, 26, 0.16));
+        setFeImgUrl('lgDispImgPill', makeSdfDispDataUrl(128, 48, 24, 11, 0.10));
+        setFeImgUrl('lgDispImgCard', makeSdfDispDataUrl(128, 128, 16, 16, 0.12));
+        setFeImgUrl('lgDispImgTile', makeSdfDispDataUrl(128, 84, 17, 17, 0.14));
       }
 
       function applyLiquidGlassTuning() {
-        const f = lgClarity / 100;
-        const cardBlur = 1.6 + f * 18.4;
-        const navBlur  = 1.4 + f * 18.6;
-        const gHi   = 0.10 + f * 0.11;
-        const gMid  = 0.012 + f * 0.098;
-        const gDark = 0.07 + f * 0.28;
-        const gRim  = 0.86 - f * 0.30;
-        const shOp  = 0.54 - f * 0.24;
+        const f = lgClarity / 100; /* 0 = 極清透煙燻水晶折射, 1 = 深柔霧高護眼 */
+        const cardBlur = 1.8 + f * 20.2;
+        const navBlur  = 1.5 + f * 18.5;
+        const gHi   = 0.13 - f * 0.03;
+        const gMid  = 0.24 + f * 0.26;
+        const gDark = 0.36 + f * 0.28;
+        const gRim  = 0.80 - f * 0.26;
+        const shOp  = 0.68 - f * 0.20;
         const root = document.documentElement.style;
         root.setProperty('--card-blur', cardBlur.toFixed(1) + 'px');
         root.setProperty('--nav-blur', navBlur.toFixed(1) + 'px');
@@ -3807,30 +3809,29 @@
       /* 寫實雲海排布（涵蓋全頁視差高度，捲動到底端仍持續有真實雲團被卡片邊緣折射） */
       const CLOUD_LAYERS = {
         cirrus: [
-          { sp: 0, x: 0.16, y: 0.18, sc: 1.05, spd: 0.004, op: 0.72 },
-          { sp: 1, x: 0.68, y: 0.34, sc: 1.18, spd: 0.003, op: 0.62 },
-          { sp: 0, x: 0.35, y: 0.66, sc: 1.12, spd: 0.0035, op: 0.52 }
+          { sp: 0, x: 0.22, y: 0.14, sc: 1.02, spd: 0.004, op: 0.62 },
+          { sp: 1, x: 0.76, y: 0.28, sc: 1.12, spd: 0.003, op: 0.52 },
+          { sp: 0, x: 0.40, y: 0.68, sc: 1.06, spd: 0.0035, op: 0.36 }
         ],
         cumulus: [
-          { sp: 0, x: 0.12, y: 0.24, sc: 0.92, spd: 0.008, op: 0.95 },
-          { sp: 1, x: 0.78, y: 0.38, sc: 1.05, spd: 0.010, op: 0.92 },
-          { sp: 2, x: 0.28, y: 0.62, sc: 0.98, spd: 0.009, op: 0.86 },
-          { sp: 0, x: 0.74, y: 0.82, sc: 0.90, spd: 0.007, op: 0.80 }
+          { sp: 0, x: 0.18, y: 0.12, sc: 0.82, spd: 0.007, op: 0.84 },
+          { sp: 1, x: 0.82, y: 0.44, sc: 0.92, spd: 0.009, op: 0.58 },
+          { sp: 2, x: 0.24, y: 0.68, sc: 0.88, spd: 0.008, op: 0.52 },
+          { sp: 0, x: 0.72, y: 0.88, sc: 0.84, spd: 0.007, op: 0.48 }
         ],
         dusk: [
-          { sp: 0, x: 0.20, y: 0.22, sc: 1.12, spd: 0.006, op: 0.90 },
-          { sp: 1, x: 0.76, y: 0.34, sc: 1.18, spd: 0.008, op: 0.92 },
-          { sp: 0, x: 0.36, y: 0.62, sc: 1.14, spd: 0.007, op: 0.84 },
-          { sp: 1, x: 0.72, y: 0.84, sc: 1.06, spd: 0.005, op: 0.78 }
+          { sp: 0, x: 0.20, y: 0.18, sc: 1.08, spd: 0.006, op: 0.86 },
+          { sp: 1, x: 0.78, y: 0.34, sc: 1.10, spd: 0.008, op: 0.76 },
+          { sp: 0, x: 0.34, y: 0.64, sc: 1.06, spd: 0.007, op: 0.62 },
+          { sp: 1, x: 0.72, y: 0.86, sc: 1.00, spd: 0.005, op: 0.56 }
         ],
         overcast: [
-          { sp: 0, x: 0.10, y: 0.06, sc: 1.48, spd: 0.006, op: 0.96 },
-          { sp: 1, x: 0.62, y: 0.08, sc: 1.52, spd: 0.005, op: 0.98 },
-          { sp: 2, x: 0.92, y: 0.17, sc: 1.38, spd: 0.008, op: 0.92 },
-          { sp: 0, x: 0.28, y: 0.25, sc: 1.34, spd: 0.009, op: 0.90 },
-          { sp: 1, x: 0.74, y: 0.40, sc: 1.32, spd: 0.007, op: 0.82 },
-          { sp: 2, x: 0.20, y: 0.58, sc: 1.36, spd: 0.008, op: 0.78 },
-          { sp: 0, x: 0.66, y: 0.78, sc: 1.30, spd: 0.006, op: 0.74 }
+          { sp: 0, x: 0.10, y: 0.06, sc: 1.44, spd: 0.006, op: 0.92 },
+          { sp: 1, x: 0.64, y: 0.08, sc: 1.48, spd: 0.005, op: 0.94 },
+          { sp: 2, x: 0.90, y: 0.19, sc: 1.32, spd: 0.008, op: 0.84 },
+          { sp: 0, x: 0.26, y: 0.32, sc: 1.24, spd: 0.009, op: 0.66 },
+          { sp: 1, x: 0.74, y: 0.50, sc: 1.22, spd: 0.007, op: 0.58 },
+          { sp: 2, x: 0.22, y: 0.72, sc: 1.26, spd: 0.008, op: 0.54 }
         ]
       };
 
@@ -3866,18 +3867,23 @@
       function lerpArr(a, b, t) { for (let i = 0; i < a.length; i++) a[i] = lerp(a[i], b[i], t); }
       function rgbaStr(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a.toFixed(3) + ')'; }
 
+      let dropsCleared = true, activeBoostUntil = 0;
+      function wakeFullFps(ms) { activeBoostUntil = Math.max(activeBoostUntil, performance.now() + (ms || 900)); }
+
       function resizeSky() {
         if (!skyCanvas || !sctx) return;
-        const dpr = Math.min(1.35, window.devicePixelRatio || 1);
+        const skyDpr = 1; /* 背景天空採 1x DPR 節省 45% GPU 像素填色，肉眼無損且捲動更順 */
+        const dropDpr = Math.min(1.25, window.devicePixelRatio || 1);
         skyW = window.innerWidth;
         skyH = window.innerHeight;
-        skyCanvas.width = Math.round(skyW * dpr);
-        skyCanvas.height = Math.round(skyH * dpr);
-        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        skyCanvas.width = Math.round(skyW * skyDpr);
+        skyCanvas.height = Math.round(skyH * skyDpr);
+        sctx.setTransform(skyDpr, 0, 0, skyDpr, 0, 0);
         if (dropCanvas && dctx) {
-          dropCanvas.width = Math.round(skyW * dpr);
-          dropCanvas.height = Math.round(skyH * dpr);
-          dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dropCanvas.width = Math.round(skyW * dropDpr);
+          dropCanvas.height = Math.round(skyH * dropDpr);
+          dctx.setTransform(dropDpr, 0, 0, dropDpr, 0, 0);
+          dropsCleared = false;
         }
       }
 
@@ -3930,8 +3936,12 @@
 
       function renderGlassDrops(dt) {
         if (!dctx || !skyW || !skyH) return;
+        if (curP.rain <= 0.05) {
+          if (!dropsCleared) { dctx.clearRect(0, 0, skyW, skyH); dropsCleared = true; }
+          return;
+        }
+        dropsCleared = false;
         dctx.clearRect(0, 0, skyW, skyH);
-        if (curP.rain <= 0.05) return;
 
         const rainAmt = Math.min(1.25, curP.rain);
         const activeN = Math.min(GLASS_BEADS.length, Math.round(16 + rainAmt * 38));
@@ -4192,14 +4202,14 @@
         drawCloudGroup(CLOUD_LAYERS.dusk,     CLOUD_SPRITES.dusk,  curP.duskC, tX, 0.18);
         drawCloudGroup(CLOUD_LAYERS.cumulus,  CLOUD_SPRITES.cumulus, curP.cumu, tX, 0.22);
 
-        /* 多雲專屬：一朵立體日照白積雲精準半遮太陽右下緣，0.2 秒與晴晝拉開辨識！ */
+        /* 多雲專屬：一朵立體積雲緊貼太陽右下緣，留清左側主溫與共識文字不重疊 */
         if (curP.cumu > 0.04 && CLOUD_SPRITES.cumulus[1]) {
           const spSun = CLOUD_SPRITES.cumulus[1];
-          const swSun = spSun.width * 0.88 * Math.max(0.85, skyW / 400);
-          const shSun = spSun.height * 0.88 * Math.max(0.85, skyW / 400);
-          const sxSun = celX - swSun * 0.44 + Math.sin(elapsedS * 0.30) * 16;
-          const sySun = celY - shSun * 0.22;
-          sctx.globalAlpha = Math.min(1, 0.98 * curP.cumu);
+          const swSun = spSun.width * 0.68 * Math.max(0.85, skyW / 400);
+          const shSun = spSun.height * 0.68 * Math.max(0.85, skyW / 400);
+          const sxSun = celX - swSun * 0.34 + Math.sin(elapsedS * 0.30) * 12;
+          const sySun = celY - shSun * 0.28;
+          sctx.globalAlpha = Math.min(1, 0.90 * curP.cumu);
           sctx.drawImage(spSun, sxSun, sySun, swSun, shSun);
           sctx.globalAlpha = 1;
         }
@@ -4310,7 +4320,14 @@
 
       function skyLoop(ts) {
         if (document.hidden) { skyRaf = 0; return; }
-        const dt = lastFrameT ? Math.min(0.05, (ts - lastFrameT) / 1000) : 0.016;
+        /* 無雨且非捲動／轉場時自動節流至 ~28fps，大幅減輕全頁液態玻璃濾鏡 GPU 負擔；捲動、下雨、切換場景瞬間滿血 60fps */
+        const needFast = curP.rain > 0.05 || curP.storm > 0.1 || ts < activeBoostUntil || flashAlpha > 0.02 || !!meteor;
+        const minStep = needFast ? 0 : 34;
+        if (lastFrameT && (ts - lastFrameT) < minStep) {
+          skyRaf = requestAnimationFrame(skyLoop);
+          return;
+        }
+        const dt = lastFrameT ? Math.min(0.06, (ts - lastFrameT) / 1000) : 0.016;
         lastFrameT = ts;
         elapsedS += dt;
         renderSkyFrame(dt);
@@ -4333,6 +4350,7 @@
         document.body.setAttribute('data-atmo', curSceneName);
         const fogBtn = document.getElementById('btnPvFog');
         if (fogBtn) fogBtn.classList.toggle('active', !!fogOn);
+        wakeFullFps(1200);
         if (reducedMotion) renderSkyFrame(1);
         else startSky();
       }
@@ -4350,6 +4368,7 @@
         const delta = Math.abs(y - lastScrollY);
         lastScrollY = y;
         if (delta > 0) scrollBoost = Math.min(2.4, scrollBoost + delta / 42);
+        wakeFullFps(500);
         scrollYPos = y;
         scrollP = Math.min(1, y / 520);
         document.documentElement.style.setProperty('--sp', scrollP.toFixed(4));

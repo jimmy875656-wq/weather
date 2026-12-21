@@ -45,77 +45,67 @@
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
       --gel: cubic-bezier(0.32, 1.32, 0.52, 1);
 
-      /* 動態光學透鏡系統變數（凸透鏡放大水滴 / 凹透鏡內縮水晶 + RGB 稜鏡色散 + 護眼透光平衡） */
+      /* 無邊界水感透鏡系統變數（與天空同明度融合，靠真實透鏡折射與極細對角微光顯形） */
       --sp: 0;
       --spec-ang: 136deg;
       --bg-base: #080f18;
       --edge-rgb: 12, 22, 34;
-      --card-blur: 3.6px;
+      --card-blur: 3.4px;
       --nav-blur: 2.2px;
-      --glass-hi: 0.16;
-      --glass-mid: 0.24;
-      --glass-dark: 0.36;
-      --glass-rim: 0.86;
+      --glass-hi: 0.085;
+      --glass-mid: 0.048;
+      --glass-dark: 0.105;
+      --glass-rim: 0.28;
       --day-scrim: 0;
-      --glass-bright: 0.88;
-      --glass-sat: 180%;
-      --glass-text-shadow: 0 1px 7px rgba(0, 0, 0, 0.68);
+      --glass-bright: 0.94;
+      --glass-sat: 145%;
+      --glass-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.62), 0 2px 12px rgba(0, 0, 0, 0.30);
 
-      /* 1. 凸透鏡模式 (Convex Lens)：飽滿穹頂外凸高光 + 對側底部聚焦亮弧 (Caustic) + 厚重浮空投影 */
+      /* 1. 凸透鏡模式 (Borderless Convex Water Glass)：拿掉炭黑壓底與粗白框，僅留一絲左上對角微光與水感透光 */
       --lg-bg:
-        radial-gradient(115% 75% at 18% 8%, rgba(255, 255, 255, calc(var(--glass-hi) * 1.35)) 0%, rgba(255, 255, 255, 0) 56%),
-        radial-gradient(85% 60% at 86% 96%, rgba(186, 232, 255, calc(var(--glass-hi) * 0.95)) 0%, rgba(186, 232, 255, 0) 58%),
+        radial-gradient(95% 65% at 14% 4%, rgba(255, 255, 255, calc(var(--glass-hi) * 1.15)) 0%, rgba(255, 255, 255, 0) 54%),
+        radial-gradient(75% 50% at 88% 96%, rgba(196, 236, 255, calc(var(--glass-hi) * 0.72)) 0%, rgba(196, 236, 255, 0) 56%),
         linear-gradient(var(--spec-ang),
-          rgba(255, 255, 255, calc(var(--glass-hi) * 0.72)) 0%,
-          rgba(10, 18, 30, calc(var(--glass-mid) + var(--day-scrim) * 0.80)) 32%,
-          rgba(7, 14, 24, calc(var(--glass-dark) + var(--day-scrim))) 74%,
-          rgba(26, 44, 68, calc(var(--glass-mid) + var(--day-scrim) * 0.55)) 100%);
-      --lg-border: rgba(255, 255, 255, 0.22);
+          rgba(255, 255, 255, calc(var(--glass-hi) * 0.52)) 0%,
+          rgba(12, 22, 36, calc(var(--glass-mid) + var(--day-scrim) * 0.70)) 38%,
+          rgba(8, 16, 28, calc(var(--glass-dark) + var(--day-scrim))) 78%,
+          rgba(255, 255, 255, calc(var(--glass-hi) * 0.34)) 100%);
+      --lg-border: rgba(255, 255, 255, 0.055);
       --lg-border-top: rgba(255, 255, 255, var(--glass-rim));
-      --lg-border-left: rgba(255, 255, 255, 0.54);
-      --lg-border-bot: rgba(206, 236, 255, 0.42);
+      --lg-border-left: rgba(255, 255, 255, 0.13);
+      --lg-border-bot: rgba(206, 236, 255, 0.14);
       --lg-shadow:
-        0 22px 46px -14px rgba(0, 0, 0, 0.58),
-        0 4px 14px -4px rgba(0, 0, 0, 0.28),
-        inset 0 1.6px 0 rgba(255, 255, 255, var(--glass-rim)),
-        inset 1.4px 0 0 rgba(255, 255, 255, 0.48),
-        inset -1.2px -1.6px 0 rgba(200, 236, 255, 0.44),
-        inset 0 10px 24px -12px rgba(255, 255, 255, 0.30),
-        inset 0 -10px 22px -10px rgba(140, 218, 255, 0.22);
+        0 10px 28px -18px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, var(--glass-rim)),
+        inset 0 -1px 0 rgba(200, 235, 255, 0.11);
 
-      /* 2. 懸浮控制島 Floating Optical Lens（像厚實水滴透鏡直接懸在文字正上方） */
+      /* 2. 懸浮控制島 Floating Water Lens（柔和透亮水滴，收斂粗白邊與厚重黑影） */
       --island-bg:
-        radial-gradient(100% 90% at 22% 10%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 60%),
+        radial-gradient(90% 80% at 18% 8%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%),
         linear-gradient(var(--spec-ang),
-          rgba(255, 255, 255, 0.16) 0%,
-          rgba(10, 18, 30, calc(0.24 + var(--day-scrim) * 0.85)) 36%,
-          rgba(8, 15, 26, calc(0.36 + var(--day-scrim))) 78%,
-          rgba(196, 234, 255, 0.18) 100%);
+          rgba(255, 255, 255, 0.09) 0%,
+          rgba(12, 22, 36, calc(0.11 + var(--day-scrim) * 0.65)) 42%,
+          rgba(8, 16, 28, calc(0.18 + var(--day-scrim) * 0.85)) 82%,
+          rgba(210, 238, 255, 0.09) 100%);
       --island-shadow:
-        0 16px 38px -8px rgba(0, 0, 0, 0.52),
-        0 3px 10px -2px rgba(0, 0, 0, 0.26),
-        inset 0 1.8px 0 rgba(255, 255, 255, 0.92),
-        inset 1.4px 0 0 rgba(255, 255, 255, 0.52),
-        inset -1.2px -1.5px 0 rgba(196, 234, 255, 0.46),
-        inset 0 6px 14px -8px rgba(255, 255, 255, 0.32),
-        inset 0 -6px 14px -8px rgba(140, 218, 255, 0.24);
+        0 10px 26px -12px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(200, 235, 255, 0.18);
 
-      /* 3. 3D 水晶滑動液滴透鏡 (Sliding Water-Drop Lens) */
+      /* 3. 滑動液滴透鏡 (Sliding Water-Drop Lens) */
       --lens-bg: linear-gradient(var(--spec-ang),
-        rgba(255, 255, 255, 0.42) 0%,
-        rgba(255, 255, 255, 0.12) 44%,
-        rgba(210, 238, 255, 0.26) 100%);
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.08) 48%,
+        rgba(210, 238, 255, 0.16) 100%);
       --lens-shadow:
-        0 8px 20px -6px rgba(0, 0, 0, 0.34),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
-        inset 1px 0 0 rgba(255, 255, 255, 0.42),
-        inset -1px -1.2px 0 rgba(255, 255, 255, 0.36),
-        inset 0 2px 6px rgba(0, 0, 0, 0.16);
+        0 4px 12px -6px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(210, 238, 255, 0.18);
 
-      /* 4. 內層薄透填色（嚴守 Avoid Glass-on-Glass，絕無雙層厚框） */
-      --sub-bg: rgba(8, 16, 28, 0.26);
-      --sub-border: rgba(255, 255, 255, 0.13);
-      --hairline: rgba(255, 255, 255, 0.11);
+      /* 4. 內層無框薄透區塊（徹底拆掉框中框線條，僅以極淡透明度分區） */
+      --sub-bg: rgba(255, 255, 255, 0.052);
+      --sub-border: transparent;
+      --hairline: rgba(255, 255, 255, 0.075);
 
       /* 亮白實體按鈕（僅用於彈窗主確認與通知） */
       --btn-solid: rgba(248, 250, 255, 0.94);
@@ -135,43 +125,36 @@
       --fuji: #d8ccff;
     }
 
-    /* 10 種寫實天空自適應水晶透光係數（保住光學通透感與稜鏡色散，同時壓住白天眩光不吃字） */
-    body[data-atmo="clear-day"]    { --bg-base: #124d94; --edge-rgb: 20, 82, 152; --t3: #dcecfc; --day-scrim: 0.11; --glass-bright: 0.62; --glass-sat: 175%; }
-    body[data-atmo="partly-day"]   { --bg-base: #16487c; --edge-rgb: 24, 74, 124; --t3: #dcecfc; --day-scrim: 0.13; --glass-bright: 0.58; --glass-sat: 170%; }
-    body[data-atmo="dusk"]         { --bg-base: #261632; --edge-rgb: 58, 34, 70;  --t3: #e6dcf0; --day-scrim: 0.09; --glass-bright: 0.66; --glass-sat: 175%; }
-    body[data-atmo="cloudy-day"]   { --bg-base: #36424e; --edge-rgb: 56, 68, 80;  --t3: #dce8f2; --day-scrim: 0.13; --glass-bright: 0.58; --glass-sat: 165%; }
-    body[data-atmo="clear-night"]  { --bg-base: #060a18; --edge-rgb: 12, 22, 54;  --day-scrim: 0.00; --glass-bright: 0.94; --glass-sat: 190%; }
-    body[data-atmo="cloudy-night"] { --bg-base: #0d151d; --edge-rgb: 20, 30, 40;  --day-scrim: 0.00; --glass-bright: 0.90; --glass-sat: 185%; }
-    body[data-atmo="drizzle-day"]  { --bg-base: #253a4a; --edge-rgb: 38, 60, 76;  --t3: #d8e8f4; --day-scrim: 0.09; --glass-bright: 0.64; --glass-sat: 170%; }
-    body[data-atmo="rain-day"]     { --bg-base: #183044; --edge-rgb: 26, 52, 72;  --t3: #d8e8f6; --day-scrim: 0.07; --glass-bright: 0.68; --glass-sat: 175%; }
-    body[data-atmo="rain-night"]   { --bg-base: #07101c; --edge-rgb: 10, 24, 42;  --day-scrim: 0.00; --glass-bright: 0.92; --glass-sat: 190%; }
-    body[data-atmo="storm"]        { --bg-base: #0a0b1a; --edge-rgb: 20, 22, 46;  --day-scrim: 0.00; --glass-bright: 0.92; --glass-sat: 190%; }
+    /* 10 種寫實天空同明度透光係數（玻璃明度貼近真實天空，徹底消除「深色方塊貼在亮天空上」的斷層） */
+    body[data-atmo="clear-day"]    { --bg-base: #104286; --edge-rgb: 16, 68, 136; --t3: #e0effd; --day-scrim: 0.04; --glass-bright: 0.90; --glass-sat: 145%; }
+    body[data-atmo="partly-day"]   { --bg-base: #143f72; --edge-rgb: 20, 64, 114; --t3: #e0effd; --day-scrim: 0.05; --glass-bright: 0.88; --glass-sat: 142%; }
+    body[data-atmo="dusk"]         { --bg-base: #201430; --edge-rgb: 46, 28, 62;  --t3: #eae0f4; --day-scrim: 0.03; --glass-bright: 0.92; --glass-sat: 148%; }
+    body[data-atmo="cloudy-day"]   { --bg-base: #2a3542; --edge-rgb: 44, 54, 66;  --t3: #e0eaf4; --day-scrim: 0.04; --glass-bright: 0.92; --glass-sat: 135%; }
+    body[data-atmo="clear-night"]  { --bg-base: #060a18; --edge-rgb: 12, 22, 54;  --day-scrim: 0.00; --glass-bright: 1.04; --glass-sat: 155%; }
+    body[data-atmo="cloudy-night"] { --bg-base: #0d151d; --edge-rgb: 18, 28, 38;  --day-scrim: 0.00; --glass-bright: 1.02; --glass-sat: 150%; }
+    body[data-atmo="drizzle-day"]  { --bg-base: #223240; --edge-rgb: 34, 50, 64;  --t3: #dcebf6; --day-scrim: 0.03; --glass-bright: 0.92; --glass-sat: 140%; }
+    body[data-atmo="rain-day"]     { --bg-base: #16283a; --edge-rgb: 22, 42, 60;  --t3: #dcebf8; --day-scrim: 0.02; --glass-bright: 0.94; --glass-sat: 145%; }
+    body[data-atmo="rain-night"]   { --bg-base: #07101c; --edge-rgb: 10, 22, 40;  --day-scrim: 0.00; --glass-bright: 1.02; --glass-sat: 155%; }
+    body[data-atmo="storm"]        { --bg-base: #0a0b1a; --edge-rgb: 18, 20, 42;  --day-scrim: 0.00; --glass-bright: 1.02; --glass-sat: 155%; }
 
-    /* 凹透鏡模式 (Concave Lens)：反轉內凹光影（左上內陰影陷落 ＋ 右下抬升水晶反光唇 ＋ 中央內縮張力） */
+    /* 凹透鏡模式 (Borderless Concave Water Glass)：柔和微凹光影，同樣去黑底去粗框、純靠內縮折射呈現凹面感 */
     body[data-lens="concave"] {
       --lg-bg:
-        radial-gradient(95% 80% at 50% 50%, rgba(4, 10, 20, calc(var(--glass-dark) * 0.72 + var(--day-scrim))) 0%, rgba(12, 22, 36, calc(var(--glass-mid) + var(--day-scrim) * 0.55)) 68%, rgba(210, 238, 255, calc(var(--glass-hi) * 1.15)) 100%),
-        linear-gradient(var(--spec-ang), rgba(4, 10, 18, 0.36) 0%, rgba(12, 22, 36, 0.14) 48%, rgba(220, 244, 255, 0.22) 100%);
-      --lg-border: rgba(216, 238, 255, 0.34);
-      --lg-border-top: rgba(160, 204, 240, 0.32);
-      --lg-border-left: rgba(160, 204, 240, 0.26);
-      --lg-border-bot: rgba(255, 255, 255, 0.86);
+        radial-gradient(92% 76% at 50% 50%, rgba(4, 10, 20, calc(var(--glass-dark) * 0.95 + var(--day-scrim))) 0%, rgba(12, 22, 36, calc(var(--glass-mid) + var(--day-scrim) * 0.50)) 68%, rgba(215, 240, 255, calc(var(--glass-hi) * 0.85)) 100%);
+      --lg-border: rgba(255, 255, 255, 0.055);
+      --lg-border-top: rgba(180, 214, 244, 0.09);
+      --lg-border-left: rgba(180, 214, 244, 0.08);
+      --lg-border-bot: rgba(255, 255, 255, 0.34);
       --lg-shadow:
-        0 14px 34px -14px rgba(0, 0, 0, 0.54),
-        inset 0 6px 18px rgba(0, 6, 16, 0.50),
-        inset 4px 0 14px rgba(0, 6, 16, 0.34),
-        inset 0 -1.8px 0 rgba(255, 255, 255, 0.88),
-        inset -1.5px 0 0 rgba(232, 246, 255, 0.62),
-        inset 0 -12px 24px -10px rgba(186, 232, 255, 0.34);
+        0 8px 22px -16px rgba(0, 0, 0, 0.22),
+        inset 0 4px 14px rgba(0, 6, 16, 0.20),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.36);
       --island-bg:
-        radial-gradient(95% 95% at 50% 50%, rgba(6, 12, 22, calc(0.42 + var(--day-scrim))) 0%, rgba(14, 26, 42, calc(0.24 + var(--day-scrim) * 0.6)) 65%, rgba(220, 244, 255, 0.28) 100%);
+        radial-gradient(92% 90% at 50% 50%, rgba(6, 14, 24, calc(0.18 + var(--day-scrim))) 0%, rgba(16, 28, 44, calc(0.09 + var(--day-scrim) * 0.5)) 66%, rgba(220, 244, 255, 0.14) 100%);
       --island-shadow:
-        0 14px 32px -8px rgba(0, 0, 0, 0.52),
-        inset 0 5px 14px rgba(0, 6, 16, 0.52),
-        inset 3px 0 10px rgba(0, 6, 16, 0.34),
-        inset 0 -1.8px 0 rgba(255, 255, 255, 0.92),
-        inset -1.4px 0 0 rgba(220, 242, 255, 0.60),
-        inset 0 -8px 16px -8px rgba(186, 232, 255, 0.36);
+        0 8px 24px -12px rgba(0, 0, 0, 0.26),
+        inset 0 3px 10px rgba(0, 6, 16, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -259,12 +242,12 @@
       padding: 4px;
       border-radius: var(--r-pill);
       background: var(--island-bg);
-      backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
-      -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      border-top-color: rgba(255, 255, 255, 0.78);
-      border-left-color: rgba(255, 255, 255, 0.42);
-      border-bottom-color: rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.03);
+      -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(255, 255, 255, 0.38);
+      border-left-color: rgba(255, 255, 255, 0.16);
+      border-bottom-color: rgba(206, 236, 255, 0.16);
       box-shadow: var(--island-shadow);
       transition: background 0.3s ease, box-shadow 0.3s ease;
     }
@@ -299,10 +282,10 @@
     }
     .top-dock.is-scrolled .nav-island {
       background: linear-gradient(var(--spec-ang),
-        rgba(8, 16, 28, 0.56) 0%,
-        rgba(var(--edge-rgb), 0.44) 55%,
-        rgba(12, 22, 36, 0.52) 100%);
-      box-shadow: 0 18px 42px -6px rgba(0, 0, 0, 0.60), inset 0 1.4px 0 rgba(255, 255, 255, 0.80), inset -1px -1.2px 0 rgba(255, 255, 255, 0.30);
+        rgba(var(--edge-rgb), 0.28) 0%,
+        rgba(10, 18, 30, 0.22) 56%,
+        rgba(255, 255, 255, 0.08) 100%);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.44), inset 0 -1px 0 rgba(200, 235, 255, 0.16);
     }
     .city-island {
       min-width: 0;
@@ -332,8 +315,8 @@
       height: 100%;
       border-radius: var(--r-pill);
       background: var(--lens-bg);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      border-top-color: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top-color: rgba(255, 255, 255, 0.44);
       box-shadow: var(--lens-shadow);
       pointer-events: none;
       z-index: 0;
@@ -605,9 +588,9 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: var(--r-pill);
-      background: rgba(10, 18, 30, 0.44);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      border-top-color: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-top-color: rgba(255, 255, 255, 0.30);
       color: #ffffff;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(var(--nav-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
@@ -647,24 +630,25 @@
     }
     .warn-pill:active, .aqi-pill:active { transform: scale(0.92); }
 
-    /* Selective Tinted Liquid Glass 主行動決策膠囊 */
+    /* Selective Tinted Water Liquid Glass 主行動決策膠囊（極淡染色透光，徹底融進天空無硬框） */
     .guidance-bar {
       display: flex;
       flex-direction: column;
       gap: 10px;
       padding: 14px 16px;
       border-radius: var(--r-xl);
-      background: linear-gradient(var(--spec-ang), rgba(16, 152, 108, 0.36) 0%, rgba(10, 46, 38, 0.44) 48%, rgba(6, 22, 20, 0.54) 100%);
-      backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
-      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.06);
+      background: linear-gradient(var(--spec-ang), rgba(52, 211, 153, 0.16) 0%, rgba(12, 54, 42, 0.14) 50%, rgba(8, 24, 22, 0.18) 100%);
+      backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.03);
+      -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright)) contrast(1.03);
       text-shadow: var(--glass-text-shadow);
-      border: 1px solid rgba(110, 231, 183, 0.32);
-      border-top-color: rgba(209, 250, 229, 0.66);
-      border-left-color: rgba(167, 243, 208, 0.40);
-      box-shadow: 0 18px 40px -14px rgba(4, 34, 24, 0.50), inset 0 1.2px 0 rgba(236, 253, 245, 0.62), inset 0 -1px 0 rgba(110, 231, 183, 0.22), inset 0 12px 24px -16px rgba(167, 243, 208, 0.28);
-      --disc-bg: linear-gradient(145deg, rgba(167, 243, 208, 0.48), rgba(16, 185, 129, 0.22));
+      border: 1px solid rgba(167, 243, 208, 0.08);
+      border-top-color: rgba(209, 250, 229, 0.30);
+      border-left-color: rgba(167, 243, 208, 0.14);
+      border-bottom-color: rgba(167, 243, 208, 0.14);
+      box-shadow: 0 10px 26px -18px rgba(4, 34, 24, 0.26), inset 0 1px 0 rgba(236, 253, 245, 0.28), inset 0 -1px 0 rgba(110, 231, 183, 0.12);
+      --disc-bg: linear-gradient(145deg, rgba(167, 243, 208, 0.32), rgba(16, 185, 129, 0.14));
       --disc-ink: #ecfdf5;
-      --disc-ring: rgba(236, 253, 245, 0.78);
+      --disc-ring: rgba(236, 253, 245, 0.46);
       transition: transform 0.28s var(--gel);
     }
     .guidance-bar:active { transform: scale(0.985); }
@@ -673,39 +657,39 @@
       border-color: var(--lg-border);
       border-top-color: var(--lg-border-top);
       box-shadow: var(--lg-shadow);
-      --disc-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12));
+      --disc-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
       --disc-ink: #ffffff;
-      --disc-ring: rgba(255, 255, 255, 0.68);
+      --disc-ring: rgba(255, 255, 255, 0.38);
     }
     .guidance-bar.warn {
-      background: linear-gradient(var(--spec-ang), rgba(196, 134, 16, 0.38) 0%, rgba(56, 36, 10, 0.46) 48%, rgba(28, 18, 6, 0.56) 100%);
-      border-color: rgba(253, 224, 71, 0.36);
-      border-top-color: rgba(254, 249, 195, 0.68);
-      border-left-color: rgba(253, 230, 138, 0.42);
-      box-shadow: 0 18px 40px -14px rgba(42, 24, 4, 0.50), inset 0 1.2px 0 rgba(254, 252, 232, 0.64), inset 0 -1px 0 rgba(251, 191, 36, 0.24);
-      --disc-bg: linear-gradient(145deg, rgba(254, 240, 138, 0.48), rgba(245, 158, 11, 0.24));
+      background: linear-gradient(var(--spec-ang), rgba(251, 191, 36, 0.17) 0%, rgba(68, 44, 10, 0.15) 50%, rgba(30, 18, 6, 0.20) 100%);
+      border-color: rgba(253, 224, 71, 0.09);
+      border-top-color: rgba(254, 249, 195, 0.32);
+      border-left-color: rgba(253, 230, 138, 0.15);
+      box-shadow: 0 10px 26px -18px rgba(42, 24, 4, 0.26), inset 0 1px 0 rgba(254, 252, 232, 0.28), inset 0 -1px 0 rgba(251, 191, 36, 0.12);
+      --disc-bg: linear-gradient(145deg, rgba(254, 240, 138, 0.32), rgba(245, 158, 11, 0.16));
       --disc-ink: #fefce8;
-      --disc-ring: rgba(254, 252, 232, 0.80);
+      --disc-ring: rgba(254, 252, 232, 0.46);
     }
     .guidance-bar.rain {
-      background: linear-gradient(var(--spec-ang), rgba(14, 132, 198, 0.38) 0%, rgba(10, 38, 64, 0.46) 48%, rgba(6, 20, 38, 0.56) 100%);
-      border-color: rgba(125, 211, 252, 0.38);
-      border-top-color: rgba(224, 242, 254, 0.70);
-      border-left-color: rgba(186, 230, 253, 0.44);
-      box-shadow: 0 18px 40px -14px rgba(4, 26, 48, 0.52), inset 0 1.2px 0 rgba(240, 249, 255, 0.66), inset 0 -1px 0 rgba(56, 189, 248, 0.26);
-      --disc-bg: linear-gradient(145deg, rgba(186, 230, 253, 0.50), rgba(14, 165, 233, 0.26));
+      background: linear-gradient(var(--spec-ang), rgba(56, 189, 248, 0.18) 0%, rgba(12, 46, 76, 0.16) 50%, rgba(8, 22, 42, 0.20) 100%);
+      border-color: rgba(125, 211, 252, 0.10);
+      border-top-color: rgba(224, 242, 254, 0.32);
+      border-left-color: rgba(186, 230, 253, 0.16);
+      box-shadow: 0 10px 26px -18px rgba(4, 26, 48, 0.28), inset 0 1px 0 rgba(240, 249, 255, 0.28), inset 0 -1px 0 rgba(56, 189, 248, 0.14);
+      --disc-bg: linear-gradient(145deg, rgba(186, 230, 253, 0.34), rgba(14, 165, 233, 0.18));
       --disc-ink: #f0f9ff;
-      --disc-ring: rgba(240, 249, 255, 0.82);
+      --disc-ring: rgba(240, 249, 255, 0.48);
     }
     .guidance-bar.danger {
-      background: linear-gradient(var(--spec-ang), rgba(204, 34, 72, 0.42) 0%, rgba(64, 14, 28, 0.48) 48%, rgba(36, 8, 18, 0.58) 100%);
-      border-color: rgba(253, 164, 175, 0.42);
-      border-top-color: rgba(255, 228, 230, 0.70);
-      border-left-color: rgba(254, 205, 211, 0.46);
-      box-shadow: 0 18px 40px -14px rgba(48, 8, 22, 0.54), inset 0 1.2px 0 rgba(255, 241, 242, 0.66), inset 0 -1px 0 rgba(251, 113, 133, 0.26);
-      --disc-bg: linear-gradient(145deg, rgba(254, 205, 211, 0.50), rgba(244, 63, 94, 0.26));
+      background: linear-gradient(var(--spec-ang), rgba(251, 113, 133, 0.22) 0%, rgba(76, 16, 32, 0.18) 50%, rgba(38, 8, 18, 0.22) 100%);
+      border-color: rgba(253, 164, 175, 0.12);
+      border-top-color: rgba(255, 228, 230, 0.34);
+      border-left-color: rgba(254, 205, 211, 0.18);
+      box-shadow: 0 10px 26px -18px rgba(48, 8, 22, 0.30), inset 0 1px 0 rgba(255, 241, 242, 0.30), inset 0 -1px 0 rgba(251, 113, 133, 0.14);
+      --disc-bg: linear-gradient(145deg, rgba(254, 205, 211, 0.36), rgba(244, 63, 94, 0.20));
       --disc-ink: #fff1f2;
-      --disc-ring: rgba(255, 241, 242, 0.82);
+      --disc-ring: rgba(255, 241, 242, 0.50);
     }
     .guidance-main {
       display: flex;
@@ -722,13 +706,13 @@
       border-radius: var(--r-pill);
       background: var(--disc-bg);
       color: var(--disc-ink);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-top-color: var(--disc-ring);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.28), inset 0 1.2px 0 rgba(255, 255, 255, 0.68), inset 0 0 12px rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.40);
     }
     .guidance-upwind, .guidance-note {
       font-size: var(--fs-xs);
@@ -890,8 +874,8 @@
       text-align: center;
     }
     .cwa3-tile.wet {
-      border-color: rgba(140, 216, 255, 0.36);
-      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(140, 216, 255, 0.16);
+      background: rgba(56, 189, 248, 0.14);
     }
     .cwa3-t { font-size: var(--fs-xs); color: var(--t3); font-variant-numeric: tabular-nums; }
     .cwa3-wx { font-size: var(--fs-xs); color: var(--t1); font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -938,8 +922,8 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       padding: 4px;
       border-radius: var(--r-pill);
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid transparent;
     }
     .hub-lens {
       position: absolute;
@@ -949,8 +933,8 @@
       width: calc(33.333% - 2.67px);
       border-radius: var(--r-pill);
       background: var(--lens-bg);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      border-top-color: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top-color: rgba(255, 255, 255, 0.42);
       box-shadow: var(--lens-shadow);
       pointer-events: none;
       transition: transform 0.42s var(--gel);
@@ -993,8 +977,8 @@
       gap: 4px;
       text-align: center;
     }
-    .m-cell.is-rain { border-color: rgba(140, 216, 255, 0.38); background: rgba(56, 189, 248, 0.16); }
-    .m-cell.is-ai   { border-color: rgba(196, 181, 253, 0.34); background: rgba(167, 139, 250, 0.14); }
+    .m-cell.is-rain { border-color: rgba(140, 216, 255, 0.16); background: rgba(56, 189, 248, 0.14); }
+    .m-cell.is-ai   { border-color: rgba(196, 181, 253, 0.14); background: rgba(167, 139, 250, 0.12); }
     .m-head { display: inline-flex; align-items: center; gap: 4px; }
     .m-name { font-size: var(--fs-xs); font-weight: 700; color: var(--t1); }
     .m-tag { font-size: 10.5px; font-weight: 600; color: var(--t3); }
@@ -1825,15 +1809,15 @@
     </div>
     <div class="pv-slider-row">
       <span class="pv-slider-lbl">曲率弱</span>
-      <input class="lg-slider" id="lgPowerRange" type="range" min="15" max="100" value="76" aria-label="透鏡折射曲率滑桿" />
+      <input class="lg-slider" id="lgPowerRange" type="range" min="15" max="100" value="82" aria-label="透鏡折射曲率滑桿" />
       <span class="pv-slider-lbl">強折射</span>
-      <span class="pv-slider-val" id="lgPowerVal">曲率 76%</span>
+      <span class="pv-slider-val" id="lgPowerVal">曲率 82%</span>
     </div>
     <div class="pv-slider-row">
       <span class="pv-slider-lbl">極清透</span>
-      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="18" aria-label="液態玻璃透明度滑桿" />
+      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="14" aria-label="液態玻璃透明度滑桿" />
       <span class="pv-slider-lbl">柔霧</span>
-      <span class="pv-slider-val" id="lgClarityVal">清透 18%</span>
+      <span class="pv-slider-val" id="lgClarityVal">清透 14%</span>
     </div>
     <div class="pv-row" id="pvRow">
       <button class="pv-btn active" data-scene="auto" type="button">自動實況</button>
@@ -3431,7 +3415,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v46</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v47</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
         syncCardRefractSafety();
       }
@@ -3716,14 +3700,14 @@
 
       /* 10 種寫實天空物理色票（4 段大氣垂直散射 + 對應雲型權重 + 太陽/星月/雨勢/雷暴） */
       const PALETTES = {
-        'clear-day':    { c0:[14,68,142],  c1:[26,96,174],  c2:[50,128,196], c3:[86,154,208],  sun:1.0,  moon:0, stars:0, cirrus:0.78, cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
-        'partly-day':   { c0:[18,68,136],  c1:[34,94,162],  c2:[58,120,178], c3:[88,142,188],  sun:0.92, moon:0, stars:0, cirrus:0.22, cumu:1.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
-        'dusk':         { c0:[24,28,68],   c1:[66,42,82],   c2:[142,68,84],  c3:[198,118,74],  sun:0.95, moon:0, stars:0.25,cirrus:0.18, cumu:0.0,  duskC:0.92,overD:0.0,  overN:0.0, rain:0,    storm:0 },
-        'cloudy-day':   { c0:[56,68,80],   c1:[74,86,98],   c2:[90,102,114], c3:[104,116,126], sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:1.0,  overN:0.0, rain:0,    storm:0 },
+        'clear-day':    { c0:[14,60,130],  c1:[22,82,154],  c2:[38,104,174], c3:[62,126,188],  sun:1.0,  moon:0, stars:0, cirrus:0.75, cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
+        'partly-day':   { c0:[16,58,120],  c1:[28,78,140],  c2:[44,98,156],  c3:[66,118,168],  sun:0.92, moon:0, stars:0, cirrus:0.20, cumu:1.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
+        'dusk':         { c0:[20,24,58],   c1:[54,36,74],   c2:[114,54,74],  c3:[156,88,62],   sun:0.95, moon:0, stars:0.25,cirrus:0.18, cumu:0.0,  duskC:0.90,overD:0.0,  overN:0.0, rain:0,    storm:0 },
+        'cloudy-day':   { c0:[38,48,60],   c1:[50,62,74],   c2:[62,74,86],   c3:[74,86,98],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:1.0,  overN:0.0, rain:0,    storm:0 },
         'clear-night':  { c0:[6,11,28],    c1:[10,20,48],   c2:[15,30,66],   c3:[22,42,84],    sun:0,    moon:1, stars:1, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.0, rain:0,    storm:0 },
         'cloudy-night': { c0:[12,18,26],   c1:[20,30,40],   c2:[28,40,52],   c3:[36,48,62],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.0,  overN:1.0, rain:0,    storm:0 },
-        'drizzle-day':  { c0:[42,58,72],   c1:[56,76,92],   c2:[72,94,110],  c3:[88,108,122],  sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.92, overN:0.0, rain:0.42, storm:0 },
-        'rain-day':     { c0:[26,42,60],   c1:[36,58,80],   c2:[48,74,98],   c3:[62,90,114],   sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.80, overN:0.35,rain:0.88, storm:0 },
+        'drizzle-day':  { c0:[32,46,58],   c1:[44,60,74],   c2:[56,74,88],   c3:[68,86,100],   sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.90, overN:0.0, rain:0.42, storm:0 },
+        'rain-day':     { c0:[22,36,52],   c1:[30,48,68],   c2:[40,62,84],   c3:[52,74,96],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.75, overN:0.35,rain:0.88, storm:0 },
         'rain-night':   { c0:[8,16,30],    c1:[12,26,46],   c2:[18,36,60],   c3:[24,46,74],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.0,  overN:0.96,rain:0.92, storm:0 },
         'storm':        { c0:[14,16,34],   c1:[22,26,52],   c2:[32,36,66],   c3:[40,46,76],    sun:0,    moon:0, stars:0, cirrus:0.0,  cumu:0.0,  duskC:0.0, overD:0.15, overN:1.0, rain:1.25, storm:1 }
       };
@@ -3804,16 +3788,16 @@
 
         const cfg = {
           cumulus: {
-            base: [86, 110, 138], mid: [164, 186, 208], hi: [232, 240, 248], rim: [248, 250, 255],
-            baseOp: 0.76, midOp: 0.78, hiOp: 0.82, underlit: false, flat: 1.0
+            base: [66, 88, 114], mid: [132, 154, 178], hi: [196, 210, 224], rim: [224, 234, 244],
+            baseOp: 0.76, midOp: 0.74, hiOp: 0.78, underlit: false, flat: 1.0
           },
           dusk: {
-            base: [248, 128, 76], mid: [138, 74, 108], hi: [72, 46, 86], rim: [255, 196, 128],
-            baseOp: 0.80, midOp: 0.82, hiOp: 0.74, underlit: true, flat: 0.75
+            base: [224, 112, 68], mid: [122, 64, 96], hi: [62, 40, 76], rim: [238, 178, 116],
+            baseOp: 0.78, midOp: 0.78, hiOp: 0.72, underlit: true, flat: 0.75
           },
           overD: {
-            base: [58, 68, 80], mid: [108, 120, 132], hi: [176, 188, 198], rim: [212, 222, 230],
-            baseOp: 0.82, midOp: 0.80, hiOp: 0.68, underlit: false, flat: 0.55
+            base: [38, 46, 56], mid: [76, 86, 98], hi: [126, 138, 150], rim: [154, 166, 178],
+            baseOp: 0.82, midOp: 0.78, hiOp: 0.66, underlit: false, flat: 0.55
           },
           overN: {
             base: [14, 22, 34], mid: [28, 42, 58], hi: [56, 76, 98], rim: [84, 108, 134],
@@ -3892,11 +3876,11 @@
       };
 
       /* 真物理光學凸透鏡 / 凹透鏡位移圖生成器（全域球面／拋物面曲率 ＋ 邊緣 Snell 強折射 ＋ RGB 稜鏡色散） */
-      const K_LG_PREF = 'commute_wx_lg_pref_v4';
-      const lgPref = getObj(K_LG_PREF, { mode: 'convex', power: 76, clarity: 18 });
+      const K_LG_PREF = 'commute_wx_lg_pref_v5';
+      const lgPref = getObj(K_LG_PREF, { mode: 'convex', power: 82, clarity: 14 });
       let lgLensMode = (lgPref.mode === 'concave' || lgPref.mode === 'flat') ? lgPref.mode : 'convex';
-      let lgLensPower = typeof lgPref.power === 'number' ? Math.max(15, Math.min(100, lgPref.power)) : 76;
-      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 18;
+      let lgLensPower = typeof lgPref.power === 'number' ? Math.max(15, Math.min(100, lgPref.power)) : 82;
+      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 14;
       const isChromium = !!(window.chrome && !/Firefox|FxiOS/i.test(navigator.userAgent));
       const lensMapCache = {};
 
@@ -3992,15 +3976,16 @@
       }
 
       function applyLiquidGlassTuning() {
-        const f = lgClarity / 100; /* 0 = 水晶清透, 1 = 深柔霧 */
+        const f = lgClarity / 100; /* 0 = 無邊界水感清透, 1 = 柔霧毛玻璃 */
         const pwr = lgLensPower / 100; /* 0.15 .. 1.0 透鏡曲率強度 */
-        const cardBlur = 1.2 + f * 20.8;
-        const navBlur  = 0.8 + f * 18.2;
-        const gHi   = 0.16 - f * 0.05;
-        const gMid  = 0.21 + f * 0.27;
-        const gDark = 0.33 + f * 0.30;
-        const gRim  = 0.88 - f * 0.28;
-        const shOp  = 0.70 - f * 0.20;
+        const cardBlur = 1.0 + f * 20.0;
+        const navBlur  = 0.8 + f * 17.2;
+        const gHi   = 0.090 - f * 0.025;
+        const gMid  = 0.032 + f * 0.26;
+        const gDark = 0.085 + f * 0.32;
+        const gRim  = 0.28 - f * 0.10;
+        const shOp1 = 0.66 - f * 0.18;
+        const shOp2 = 0.32 - f * 0.10;
         const root = document.documentElement.style;
         root.setProperty('--card-blur', cardBlur.toFixed(1) + 'px');
         root.setProperty('--nav-blur', navBlur.toFixed(1) + 'px');
@@ -4008,7 +3993,7 @@
         root.setProperty('--glass-mid', gMid.toFixed(3));
         root.setProperty('--glass-dark', gDark.toFixed(3));
         root.setProperty('--glass-rim', gRim.toFixed(2));
-        root.setProperty('--glass-text-shadow', '0 1px 8px rgba(0, 0, 0, ' + shOp.toFixed(2) + ')');
+        root.setProperty('--glass-text-shadow', '0 1px 4px rgba(0, 0, 0, ' + shOp1.toFixed(2) + '), 0 2px 12px rgba(0, 0, 0, ' + shOp2.toFixed(2) + ')');
 
         document.body.setAttribute('data-lens', lgLensMode);
         const activeLens = lgLensMode !== 'flat' && !reducedMotion;

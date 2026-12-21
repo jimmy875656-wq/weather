@@ -193,21 +193,22 @@
     }
     .city-tabs::-webkit-scrollbar { display: none; }
 
-    /* 3D 滑動液滴透鏡（切換時微幅拉伸提亮，還原 iOS 26 凝膠質感） */
+    /* 3D 滑動液滴透鏡（純 GPU translate3d + scaleX 合成，零排版重排） */
     .liquid-lens {
       position: absolute;
       top: 0;
       left: 0;
+      width: 100px;
       height: 100%;
-      border-radius: var(--r-pill);
+      border-radius: 19px;
       background: var(--lens-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-top-color: rgba(255, 255, 255, 0.44);
+      border-top: 1px solid rgba(255, 255, 255, 0.42);
       box-shadow: var(--lens-shadow);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      transition: transform 0.44s var(--gel), width 0.44s var(--gel), opacity 0.2s ease, background 0.22s ease;
+      transform-origin: 0 50%;
+      transition: transform 0.42s var(--gel), opacity 0.2s ease, background-color 0.22s ease;
     }
     .liquid-lens.ready { opacity: 1; }
     .liquid-lens.morphing {
@@ -666,9 +667,11 @@
     }
     .m-gauge-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
       border-radius: var(--r-pill);
-      transition: width 0.7s var(--spring);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform 0.65s var(--spring);
     }
     .m-gauge-fill.temp { background: linear-gradient(90deg, #60a5fa, #34d399, #fbbf24, #fb7185); }
     .m-gauge-fill.dew  { background: linear-gradient(90deg, #67e8f9, #38bdf8, #818cf8); }
@@ -705,13 +708,21 @@
        5. 今日 24 小時趨勢 ＋ 官方 3 小時（極簡薄透，無玻璃疊玻璃）
     ========================================================= */
     .chart-outer { position: relative; margin: 0 -4px; }
+    .chart-outer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(16, 22, 31, 0) 0%, rgba(16, 22, 31, 0.94) 100%);
+    }
     .chart-scroll {
       overflow-x: auto;
       scrollbar-width: none;
       padding: 0 26px 0 4px;
       overscroll-behavior-x: contain;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
     }
     .chart-scroll::-webkit-scrollbar { display: none; }
     .chart-svg { display: block; }
@@ -737,15 +748,24 @@
     .cwa3-title { font-size: var(--fs-xs); font-weight: 700; color: var(--t2); display: inline-flex; align-items: center; gap: 6px; }
     .cwa3-meta { font-size: var(--fs-xs); color: var(--t3); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .cwa3-meta strong { color: var(--t1); font-weight: 700; }
+    .cwa3-outer { position: relative; }
+    .cwa3-outer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 26px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(13, 18, 26, 0) 0%, rgba(13, 18, 26, 0.94) 100%);
+    }
     .cwa3-scroll {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding: 0 24px 2px 0;
+      padding: 0 26px 2px 0;
       overscroll-behavior-x: contain;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
     }
     .cwa3-scroll::-webkit-scrollbar { display: none; }
     .cwa3-tile {
@@ -1404,7 +1424,7 @@
           <span class="cwa3-title"><span id="icoShield"></span><span id="cwa3Title">氣象署官方 3 小時預報</span></span>
           <span class="cwa3-meta" id="cwa3Meta">載入中...</span>
         </div>
-        <div class="cwa3-scroll" id="cwa3Scroll"></div>
+        <div class="cwa3-outer"><div class="cwa3-scroll" id="cwa3Scroll"></div></div>
       </div>
     </section>
 
@@ -1673,8 +1693,8 @@
       let cloudRadar = null, cloudWeights = null, liveWarnings = {}, currentActiveWarns = [], aqiCache = {}, currentAqi = null;
       let previewScene = 'auto', lastLiveAtmo = 'cloudy-night', lastLiveFog = false;
       /* 效能快取與髒檢查鍵：避免重複掃描全台測站、重算共識與無謂 DOM 重建 */
-      let cwaSumCache = {}, consCache = {}, learnRev = 0;
-      let lastTabsSig = '', lastSvgKey = '', lastCwa3Key = '', lastWeekKey = '', lastModelsKey = '', lastStKey = '';
+      let cwaSumCache = {}, upwindCache = {}, consCache = {}, learnRev = 0;
+      let lastTabsSig = '', lastSvgKey = '', lastCwa3Key = '', lastWeekKey = '', lastModelsKey = '', lastStKey = '', lastLearnKey = '';
       let lastHubCtx = null;
 
       /* 超快 UTC+8 台北時間工具（台灣無夏令時間，免走 Intl 時區解析、零額外延遲） */
@@ -1840,17 +1860,23 @@
         }
         if (windDir === null) return null;
 
+        const uKey = (cwaCache.ok ? cwaCache.ts : 0) + '|' + city.id + '|' + city.lat.toFixed(4) + '|' + city.lon.toFixed(4) + '|' + Math.round(windDir) + '|' + Math.round((windMs || 0) * 10) + '|' + windSrc;
+        if (upwindCache[uKey] !== undefined) return upwindCache[uKey];
+
         const compass = degToCompass(windDir);
         const steerKmh = Math.max(18, Math.min(52, ((windMs || 3.2) * 3.6) * (windSrc === '高空引導' ? 1.25 : 1.7)));
         const inner = [], outer = [], near360 = [];
         if (cwaCache.ok) {
-          cwaCache.rain.forEach(st => {
+          /* 粗盒預篩（±22km 外直接略過三角函數，免除每次掃描全台 1,000+ 站） */
+          for (let i = 0; i < cwaCache.rain.length; i++) {
+            const st = cwaCache.rain[i];
+            if (Math.abs(st.lat - city.lat) > 0.21 || Math.abs(st.lon - city.lon) > 0.23) continue;
             const dist = haversineKm(city.lat, city.lon, st.lat, st.lon);
-            if (dist < 1.8 || dist > 20.0) return;
+            if (dist < 1.8 || dist > 20.0) continue;
             const brg = bearingDeg(city.lat, city.lon, st.lat, st.lon);
             if (dist <= 8.5) near360.push({ st: st, dist: dist, compass: degToCompass(brg) });
             if (angDiff(brg, windDir) <= 50) (dist <= 8.5 ? inner : outer).push({ st: st, dist: dist, compass: compass });
-          });
+          }
         }
         const isWetSt = x => x.st.p10 >= 0.5 || (x.st.p10 > 0 && x.st.p1h >= 0.5);
         const wetIn = inner.filter(isWetSt).sort((a, b) => a.dist - b.dist);
@@ -1868,20 +1894,25 @@
           }
         }
 
+        let res;
         if (lead) {
           const etaMin = Math.max(5, Math.min(48, Math.round((lead.dist / steerKmh) * 60)));
           const rate60 = lead.st.p10 * 6;
           let trend = '穩定';
           if (lead.st.p1h >= 0.5) { if (rate60 >= lead.st.p1h * 1.35) trend = '增強中 ↑'; else if (rate60 <= lead.st.p1h * 0.65) trend = '趨緩中 ↓'; }
-          return {
+          res = {
             active: true, source: 'station', ring: ringMode,
             compass: lead.compass || compass, windDir: windDir, stationName: lead.st.name, distKm: lead.dist,
             p10: lead.st.p10, p1h: lead.st.p1h, trend: trend,
             etaMin: etaMin, etaLo: Math.max(4, Math.round(etaMin * 0.72)), etaHi: Math.max(8, Math.round(etaMin * 1.25)),
             checked: inner.length + outer.length, windSrc: windSrc
           };
+        } else {
+          res = { active: false, compass: compass, windDir: windDir, checked: inner.length + outer.length, windSrc: windSrc };
         }
-        return { active: false, compass: compass, windDir: windDir, checked: inner.length + outer.length, windSrc: windSrc };
+        if (Object.keys(upwindCache).length > 16) upwindCache = {};
+        upwindCache[uKey] = res;
+        return res;
       }
 
       /* 15 分鐘級超短期降雨預判（解析 Open-Meteo minutely_15，精準抓出 15–120 分鐘內的起雨／停雨轉折） */
@@ -2823,8 +2854,8 @@
           clearTimeout(lensEl._mt);
           lensEl._mt = setTimeout(() => lensEl.classList.remove('morphing'), 280);
         }
-        lensEl.style.width = w + 'px';
-        lensEl.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+        const sx = Math.max(0.2, w / 100);
+        lensEl.style.transform = 'translate3d(' + x + 'px, 0, 0) scaleX(' + sx.toFixed(4) + ')';
         if (!lensEl.classList.contains('ready')) requestAnimationFrame(() => lensEl.classList.add('ready'));
       }
 
@@ -2959,10 +2990,87 @@
         }
       }
 
+      /* 懶載入＋髒檢查渲染學習修正頁（未切到「學習修正」分頁時 0 DOM 寫入、0 日誌排序，大幅加速冷啟動） */
+      function renderLearnPane(ctx) {
+        if (!ctx || hubTab !== 'learn') return;
+        const city = ctx.city, rec = ctx.rec, cWCity = ctx.cWCity, hasK = ctx.hasK, isDay = ctx.isDay;
+        const cloudAutoCnt = (cWCity && cWCity.autoCount) || 0;
+        const cloudTempCnt = (cWCity && cWCity.tempCount) || 0;
+        const cldPend = (cWCity && cWCity.pendingCount) || 0;
+        const aCh = inCooldown(city.id) && rec.last ? rec.last.choice : null;
+        const lKey = city.id + '|' + learnRev + '|' + (hasK ? 1 : 0) + '|' + (autoEnabled ? 1 : 0) + '|' + (isDay ? 1 : 0) + '|' + (aCh || '') + '|' + cloudAutoCnt + '|' + cloudTempCnt + '|' + cldPend + '|' + snaps.length;
+        if (lKey === lastLearnKey) return;
+        lastLearnKey = lKey;
+
+        const pend = isCloudManagedCity(city.id) ? [] : snaps.filter(s => s && !s.graded && s.cityId === city.id && Date.now() <= s.targetMs + 110 * 60000);
+        const ar = document.getElementById('autoRow'), atBtn = document.getElementById('btnAutoToggle');
+        if (!hasK) {
+          ar.classList.add('off'); document.getElementById('autoT1').textContent = '自動對帳：需設定氣象署';
+          document.getElementById('autoT2').textContent = '綁定免費授權碼後自動批改 3h/6h 預報';
+          atBtn.textContent = '去設定'; atBtn.className = 'pill-switch off';
+        } else if (autoEnabled) {
+          ar.classList.remove('off'); document.getElementById('autoT1').textContent = '雙軌延遲對帳：自動運作中';
+          document.getElementById('autoT2').textContent = '降雨 ' + cloudAutoCnt + ' 筆 · 氣溫 ' + cloudTempCnt + ' 筆' + (rec.manualCount ? (' · 手動 ' + rec.manualCount) : '') + ' · 待批 ' + (pend.length + cldPend) + ' 張';
+          atBtn.textContent = '開啟中'; atBtn.className = 'pill-switch';
+        } else {
+          ar.classList.add('off'); document.getElementById('autoT1').textContent = '延遲對帳學習：已暫停';
+          document.getElementById('autoT2').textContent = '目前僅採計下方手動 2 倍修正';
+          atBtn.textContent = '已暫停'; atBtn.className = 'pill-switch off';
+        }
+        const fbMeta = [['dry', isDay ? 'sun' : 'moon', '沒下雨/晴'], ['drizzle', 'trace', '陰天微飄'], ['rain', 'drizzle', '正在下雨']];
+        document.querySelectorAll('#fbGrid .fb-btn').forEach((btn, i) => {
+          const sel = aCh === fbMeta[i][0];
+          btn.classList.toggle('selected', sel);
+          btn.innerHTML = wxIcon(fbMeta[i][1], 14) + '<span>' + fbMeta[i][2] + (sel ? ' ✓' : '') + '</span>';
+        });
+        document.getElementById('learnList').innerHTML = MODELS.map(m => {
+          const s = getCombinedScore(city.id, m.id);
+          const pct = s.total > 0.05 ? Math.round((s.hits / s.total) * 100) : 50;
+          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '溫/中期';
+          const ts = getCloudTempStats(city.id, m.id);
+          let tTxt = '溫待測', tCol = 'var(--t3)';
+          if (ts && ts.total >= 1.5) {
+            const absB = Math.abs(ts.bias);
+            if (absB < 0.35) { tTxt = '溫±' + ts.mae.toFixed(1) + '°'; tCol = 'var(--tokiwa)'; }
+            else { tTxt = (ts.bias > 0 ? '暖+' : '冷') + ts.bias.toFixed(1) + '°'; tCol = ts.bias > 0 ? 'var(--yamabuki)' : 'var(--ai)'; }
+          }
+          return '<div class="learn-row"><span>' + m.name + ' ' + m.res + '</span><div class="lbar-bg"><div class="lbar-fg" style="width:' + pct + '%"></div></div><span style="text-align:right;font-weight:700">' + (s.total > 0.05 ? pct + '%' : '預設') + '</span><span style="text-align:right;color:var(--t2);font-weight:700">' + wTxt + '</span><span style="text-align:right;color:' + tCol + ';font-weight:600">' + tTxt + '</span></div>';
+        }).join('');
+
+        const rawLogs = ((cWCity && cWCity.logs) || []).concat(rec.logs || []);
+        const seenLogHrs = new Set(), mergedLogs = [];
+        rawLogs.sort((a, b) => {
+          const ca = String(a.text || '').startsWith('[雲端]') ? 1 : 0;
+          const cb = String(b.text || '').startsWith('[雲端]') ? 1 : 0;
+          if ((b.ts || 0) !== (a.ts || 0)) return (b.ts || 0) - (a.ts || 0);
+          return cb - ca;
+        });
+        ((cWCity && cWCity.logs) || []).forEach(x => {
+          const m = String(x.text || '').match(/\d{2}\/\d{2}\s\d{2}:\d{2}/);
+          if (m) seenLogHrs.add('C_' + m[0]);
+        });
+        rawLogs.forEach(x => {
+          if (mergedLogs.length >= 6) return;
+          const txt = String(x.text || '');
+          const m = txt.match(/\d{2}\/\d{2}\s\d{2}:\d{2}/);
+          const isCloud = txt.startsWith('[雲端]');
+          if (!isCloud && m && seenLogHrs.has('C_' + m[0])) return;
+          const dk = (isCloud ? 'C_' : 'L_') + (m ? m[0] : txt);
+          if (seenLogHrs.has('D_' + dk)) return;
+          seenLogHrs.add('D_' + dk);
+          mergedLogs.push(x);
+        });
+        document.getElementById('learnLogs').innerHTML = mergedLogs.length
+          ? ('<div style="font-weight:700;color:#ffffff;margin-bottom:4px">最近自動對帳紀錄（✓命中 △微偏 ✗誤判）</div>' + mergedLogs.map(x => '<div>' + esc(x.text) + '</div>').join(''))
+          : '雲端每小時自動批改 3h／6h 降雨命中與氣溫誤差。';
+      }
+
       /* 局部更新精密驗證中樞（切模型／動態雷達／學習修正分頁 0 全頁重繪、瞬間零卡頓） */
       function renderHubOnly() {
-        if (lastHubCtx) renderHubStage(lastHubCtx.city, lastHubCtx.cons, lastHubCtx.totLrn, lastHubCtx.cloudTempCnt);
-        else renderAll();
+        if (lastHubCtx) {
+          renderHubStage(lastHubCtx.city, lastHubCtx.cons, lastHubCtx.totLrn, lastHubCtx.cloudTempCnt);
+          if (hubTab === 'learn') renderLearnPane(lastHubCtx);
+        } else renderAll();
       }
 
       /* 真實絕對溫標漸層色函式（冷天呈冷藍青、舒適呈嫩綠、回暖才過渡到金黃暖橘，不硬塞整條彩虹） */
@@ -3241,28 +3349,31 @@
           uwLine.classList.remove('hidden');
         } else uwLine.classList.add('hidden');
 
-        /* 7. 2×2 物理數值 + 發光量表條 */
+        /* 7. 2×2 物理數值 + 純 GPU scaleX 發光量表條 */
+        const setGauge = (id, pct) => {
+          document.getElementById(id).style.transform = 'scaleX(' + (Math.max(0, Math.min(100, pct)) / 100).toFixed(3) + ')';
+        };
         const fInt = feelsCalc !== null ? Math.round(feelsCalc) : null;
         const dInt = dewCalc !== null ? Math.round(dewCalc) : null;
         document.getElementById('mFeels').textContent = fInt !== null ? (fInt + '°') : '--°';
         document.getElementById('hFeels').textContent = feelsHint(fInt, isWetNow, gustBft);
-        document.getElementById('gFeels').style.width = (fInt !== null ? Math.max(8, Math.min(100, Math.round(((fInt - 5) / 33) * 100))) : 0) + '%';
+        setGauge('gFeels', fInt !== null ? Math.max(8, Math.min(100, Math.round(((fInt - 5) / 33) * 100))) : 0);
 
         document.getElementById('mDew').textContent = dInt !== null ? (dInt + '°') : '--°';
         document.getElementById('hDew').textContent = dewHint(dInt, realTemp, realHum);
-        document.getElementById('gDew').style.width = (dInt !== null ? Math.max(8, Math.min(100, Math.round(((dInt - 4) / 24) * 100))) : 0) + '%';
+        setGauge('gDew', dInt !== null ? Math.max(8, Math.min(100, Math.round(((dInt - 4) / 24) * 100))) : 0);
 
         const mh = document.getElementById('mHum');
         mh.textContent = realHum !== null ? (realHum + '%') : '--%';
         mh.className = 'm-v' + (realHum !== null && realHum >= 85 ? ' wet' : '');
         document.getElementById('hHum').textContent = humHint(realHum);
-        document.getElementById('gHum').style.width = (realHum !== null ? Math.max(6, Math.min(100, realHum)) : 0) + '%';
+        setGauge('gHum', realHum !== null ? Math.max(6, Math.min(100, realHum)) : 0);
 
         const mw = document.getElementById('mWind');
         mw.textContent = gustBft + '級';
         mw.className = 'm-v' + (gustBft >= 6 ? ' warn' : '');
         document.getElementById('hWind').textContent = windHint(gustBft);
-        document.getElementById('gWind').style.width = Math.max(10, Math.min(100, Math.round((gustBft / 9) * 100))) + '%';
+        setGauge('gWind', Math.max(10, Math.min(100, Math.round((gustBft / 9) * 100))));
 
         /* 8. 今日 24 小時 SVG + 官方 3 小時 */
         const rHrs = hourlyView.filter(h => h.isRain).length;
@@ -3375,72 +3486,9 @@
         const totLrn = rec.manualCount + (isCloudManagedCity(city.id) ? cloudAutoCnt : (rec.autoCount + cloudAutoCnt));
         document.getElementById('learnLineTxt').innerHTML = '雲端雙軌學習：<strong>雨 ' + totLrn + ' 筆</strong>' + (cloudTempCnt > 0 ? (' · 溫 ' + cloudTempCnt + ' 筆') : '（24h 運作中）');
 
-        const pend = isCloudManagedCity(city.id) ? [] : snaps.filter(s => s && !s.graded && s.cityId === city.id && Date.now() <= s.targetMs + 110 * 60000);
-        const cldPend = (cWCity && cWCity.pendingCount) || 0;
-        const ar = document.getElementById('autoRow'), atBtn = document.getElementById('btnAutoToggle');
-        if (!hasK) {
-          ar.classList.add('off'); document.getElementById('autoT1').textContent = '自動對帳：需設定氣象署';
-          document.getElementById('autoT2').textContent = '綁定免費授權碼後自動批改 3h/6h 預報';
-          atBtn.textContent = '去設定'; atBtn.className = 'pill-switch off';
-        } else if (autoEnabled) {
-          ar.classList.remove('off'); document.getElementById('autoT1').textContent = '雙軌延遲對帳：自動運作中';
-          document.getElementById('autoT2').textContent = '降雨 ' + cloudAutoCnt + ' 筆 · 氣溫 ' + cloudTempCnt + ' 筆' + (rec.manualCount ? (' · 手動 ' + rec.manualCount) : '') + ' · 待批 ' + (pend.length + cldPend) + ' 張';
-          atBtn.textContent = '開啟中'; atBtn.className = 'pill-switch';
-        } else {
-          ar.classList.add('off'); document.getElementById('autoT1').textContent = '延遲對帳學習：已暫停';
-          document.getElementById('autoT2').textContent = '目前僅採計下方手動 2 倍修正';
-          atBtn.textContent = '已暫停'; atBtn.className = 'pill-switch off';
-        }
-        const aCh = inCooldown(city.id) && rec.last ? rec.last.choice : null;
-        const fbMeta = [['dry', isDay ? 'sun' : 'moon', '沒下雨/晴'], ['drizzle', 'trace', '陰天微飄'], ['rain', 'drizzle', '正在下雨']];
-        document.querySelectorAll('#fbGrid .fb-btn').forEach((btn, i) => {
-          const sel = aCh === fbMeta[i][0];
-          btn.classList.toggle('selected', sel);
-          btn.innerHTML = wxIcon(fbMeta[i][1], 14) + '<span>' + fbMeta[i][2] + (sel ? ' ✓' : '') + '</span>';
-        });
-        document.getElementById('learnList').innerHTML = MODELS.map(m => {
-          const s = getCombinedScore(city.id, m.id);
-          const pct = s.total > 0.05 ? Math.round((s.hits / s.total) * 100) : 50;
-          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '溫/中期';
-          const ts = getCloudTempStats(city.id, m.id);
-          let tTxt = '溫待測', tCol = 'var(--t3)';
-          if (ts && ts.total >= 1.5) {
-            const absB = Math.abs(ts.bias);
-            if (absB < 0.35) { tTxt = '溫±' + ts.mae.toFixed(1) + '°'; tCol = 'var(--tokiwa)'; }
-            else { tTxt = (ts.bias > 0 ? '暖+' : '冷') + ts.bias.toFixed(1) + '°'; tCol = ts.bias > 0 ? 'var(--yamabuki)' : 'var(--ai)'; }
-          }
-          return '<div class="learn-row"><span>' + m.name + ' ' + m.res + '</span><div class="lbar-bg"><div class="lbar-fg" style="width:' + pct + '%"></div></div><span style="text-align:right;font-weight:700">' + (s.total > 0.05 ? pct + '%' : '預設') + '</span><span style="text-align:right;color:var(--t2);font-weight:700">' + wTxt + '</span><span style="text-align:right;color:' + tCol + ';font-weight:600">' + tTxt + '</span></div>';
-        }).join('');
-
-        const rawLogs = ((cWCity && cWCity.logs) || []).concat(rec.logs || []);
-        const seenLogHrs = new Set(), mergedLogs = [];
-        rawLogs.sort((a, b) => {
-          const ca = String(a.text || '').startsWith('[雲端]') ? 1 : 0;
-          const cb = String(b.text || '').startsWith('[雲端]') ? 1 : 0;
-          if ((b.ts || 0) !== (a.ts || 0)) return (b.ts || 0) - (a.ts || 0);
-          return cb - ca;
-        });
-        ((cWCity && cWCity.logs) || []).forEach(x => {
-          const m = String(x.text || '').match(/\d{2}\/\d{2}\s\d{2}:\d{2}/);
-          if (m) seenLogHrs.add('C_' + m[0]);
-        });
-        rawLogs.forEach(x => {
-          if (mergedLogs.length >= 6) return;
-          const txt = String(x.text || '');
-          const m = txt.match(/\d{2}\/\d{2}\s\d{2}:\d{2}/);
-          const isCloud = txt.startsWith('[雲端]');
-          if (!isCloud && m && seenLogHrs.has('C_' + m[0])) return;
-          const dk = (isCloud ? 'C_' : 'L_') + (m ? m[0] : txt);
-          if (seenLogHrs.has('D_' + dk)) return;
-          seenLogHrs.add('D_' + dk);
-          mergedLogs.push(x);
-        });
-        document.getElementById('learnLogs').innerHTML = mergedLogs.length
-          ? ('<div style="font-weight:700;color:#ffffff;margin-bottom:4px">最近自動對帳紀錄（✓命中 △微偏 ✗誤判）</div>' + mergedLogs.map(x => '<div>' + esc(x.text) + '</div>').join(''))
-          : '雲端每小時自動批改 3h／6h 降雨命中與氣溫誤差。';
-
-        lastHubCtx = { city: city, cons: cons, totLrn: totLrn, cloudTempCnt: cloudTempCnt };
+        lastHubCtx = { city: city, cons: cons, totLrn: totLrn, cloudTempCnt: cloudTempCnt, hasK: hasK, isDay: isDay, cWCity: cWCity, rec: rec };
         renderHubStage(city, cons, totLrn, cloudTempCnt);
+        if (hubTab === 'learn') renderLearnPane(lastHubCtx);
 
         /* 11. 未來 7 天（改用絕對溫標漸層色條 ＋ 髒檢查免無謂重建） */
         const e7 = fc7Cache[CWA_7D[cKey]], t7 = (e7 && e7.ok) ? matchTown(city, e7.towns) : null;
@@ -3487,7 +3535,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v54 絲滑精修版</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v55 終極絲滑版</span>' +
           '<button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 

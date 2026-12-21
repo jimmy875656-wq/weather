@@ -447,6 +447,36 @@
     .glass-chip.mid { color: #fef08a; border-color: rgba(251, 191, 36, 0.42); background: rgba(251, 191, 36, 0.18); }
     .glass-chip.low { color: #fecdd3; border-color: rgba(251, 113, 133, 0.44); background: rgba(244, 63, 94, 0.22); }
 
+    .nowcast-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      white-space: nowrap;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.36), rgba(146, 64, 14, 0.34));
+      border: 1px solid rgba(253, 224, 71, 0.52);
+      color: #fef9c3;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .nowcast-pill.live {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.44), rgba(3, 105, 161, 0.36));
+      border-color: rgba(125, 211, 252, 0.56);
+      color: #e0f2fe;
+    }
+    .nowcast-pill.urgent {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.44), rgba(159, 18, 57, 0.36));
+      border-color: rgba(253, 164, 175, 0.56);
+      color: #fff1f2;
+    }
+    .nowcast-pill.sat {
+      background: rgba(148, 163, 184, 0.24);
+      border-color: rgba(203, 213, 225, 0.38);
+      color: #e2e8f0;
+    }
+
     .warn-pill, .aqi-pill {
       display: inline-flex;
       align-items: center;
@@ -1294,6 +1324,7 @@
           <button class="cond-word" id="heroCond" type="button" aria-label="點擊預覽天幕動態場景">讀取中</button>
           <span class="hl-text" id="heroHl">--° / --° · 共識 --%</span>
           <span class="glass-chip" id="consTag">整合中</span>
+          <span class="nowcast-pill hidden" id="nowcastPill"></span>
           <button class="warn-pill hidden" id="warnPill" type="button"></button>
           <button class="aqi-pill hidden" id="aqiPill" type="button"></button>
         </div>
@@ -1589,10 +1620,13 @@
       const POINT_RAIN_MM = 0.2, POINT_TRACE_MM = 0.05;
       const DAILY_RAIN_MM = 1.0, DAILY_TRACE_MM = 0.2;
       const DECAY_FACTOR = 0.95, MANUAL_WEIGHT = 2.0, AUTO_RAIN_MM = 1.0;
-      const CACHE_TTL = 10 * 60 * 1000, FC_TTL = 30 * 60 * 1000, RESUME_TTL = 15 * 60 * 1000, COOLDOWN = 30 * 60 * 1000;
+      /* 雙層省電即時快取：實測雨量 2 分鐘刷新（超即時）、6 模型 15 分鐘、官方預報 30 分鐘（超省電） */
+      const LIVE_TTL = 2 * 60 * 1000, CACHE_TTL = 15 * 60 * 1000, FC_TTL = 30 * 60 * 1000, RESUME_TTL = 2 * 60 * 1000, COOLDOWN = 30 * 60 * 1000;
+      const LIVE_POLL_MS = 150 * 1000; /* 僅前景開啟時每 2.5 分鐘靜默拉 1 次實測雨量，切背景立即停擺零耗電 */
 
       const K_CITIES = 'commute_wx_cities_v3', K_LEARN = 'commute_wx_learn_v3', K_CWA = 'commute_wx_cwa_key_v1';
       const K_SNAPS  = 'commute_wx_snapshots_v1', K_AUTO = 'commute_wx_autotrain_v1', K_LAST_CITY = 'commute_wx_last_city_v1';
+      const K_FAST_WX = 'commute_wx_fast_snap_v1';
 
       const mem = {};
       function getObj(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return k in mem ? mem[k] : fb; } }
@@ -1758,42 +1792,86 @@
       function computeUpwindAlert(city, cwaSum, auxBundle) {
         if (!city) return null;
         let windDir = null, windMs = null, windSrc = '';
-        if (cwaSum && cwaSum.nearestWx && cwaSum.nearestWx.st) {
+        /* 優先採計 80m 高空引導風向（雨帶移動受高空流場主導，避開三峽盆地地面靜風與建築亂流干擾） */
+        const cur = auxBundle && auxBundle.current ? auxBundle.current : null;
+        if (cur && typeof cur.wind_direction_80m === 'number' && typeof cur.wind_speed_80m === 'number' && cur.wind_speed_80m >= 5) {
+          windDir = cur.wind_direction_80m; windMs = cur.wind_speed_80m / 3.6; windSrc = '高空引導';
+        }
+        if (windDir === null && cwaSum && cwaSum.nearestWx && cwaSum.nearestWx.st) {
           const w = cwaSum.nearestWx.st;
           if (w.windDir !== null && w.windSpeed !== null && w.windSpeed >= 0.6) { windDir = w.windDir; windMs = w.windSpeed; windSrc = '實測'; }
         }
-        if (windDir === null && auxBundle && auxBundle.current) {
-          const cur = auxBundle.current;
-          if (typeof cur.wind_direction_10m === 'number' && typeof cur.wind_speed_10m === 'number') { windDir = cur.wind_direction_10m; windMs = cur.wind_speed_10m / 3.6; windSrc = '推估'; }
+        if (windDir === null && cur && typeof cur.wind_direction_10m === 'number' && typeof cur.wind_speed_10m === 'number') {
+          windDir = cur.wind_direction_10m; windMs = cur.wind_speed_10m / 3.6; windSrc = '推估';
         }
         if (windDir === null) return null;
 
         const compass = degToCompass(windDir);
-        const steerKmh = Math.max(18, Math.min(48, ((windMs || 3) * 3.6) * 1.7));
-        const inner = [], outer = [];
+        const steerKmh = Math.max(18, Math.min(52, ((windMs || 3.2) * 3.6) * (windSrc === '高空引導' ? 1.25 : 1.7)));
+        const inner = [], outer = [], near360 = [];
         if (cwaCache.ok) {
           cwaCache.rain.forEach(st => {
             const dist = haversineKm(city.lat, city.lon, st.lat, st.lon);
-            if (dist < 2.0 || dist > 18.0) return;
-            if (angDiff(bearingDeg(city.lat, city.lon, st.lat, st.lon), windDir) <= 45) (dist <= 8.0 ? inner : outer).push({ st: st, dist: dist });
+            if (dist < 1.8 || dist > 20.0) return;
+            const brg = bearingDeg(city.lat, city.lon, st.lat, st.lon);
+            if (dist <= 8.5) near360.push({ st: st, dist: dist, compass: degToCompass(brg) });
+            if (angDiff(brg, windDir) <= 50) (dist <= 8.5 ? inner : outer).push({ st: st, dist: dist, compass: compass });
           });
         }
-        const wetIn = inner.filter(x => x.st.p10 >= 0.5 || (x.st.p10 > 0 && x.st.p1h >= 1.5)).sort((a, b) => a.dist - b.dist);
-        const wetOut = outer.filter(x => x.st.p10 >= 0.5 || (x.st.p10 > 0 && x.st.p1h >= 1.5)).sort((a, b) => a.dist - b.dist);
-        const lead = wetIn[0] || wetOut[0] || null;
+        const isWetSt = x => x.st.p10 >= 0.5 || (x.st.p10 > 0 && x.st.p1h >= 0.5);
+        const wetIn = inner.filter(isWetSt).sort((a, b) => a.dist - b.dist);
+        const wetOut = outer.filter(isWetSt).sort((a, b) => a.dist - b.dist);
+        let lead = wetIn[0] || wetOut[0] || null;
+        let ringMode = lead ? (lead.dist <= 8.5 ? '內圈逼近' : '外圈預警') : '';
+
+        /* 360° 盆地近圈包圍偵測（破解靜風／山區局地對流盲區：方圓 2–8.5km 已有 ≥2 站下雨，或 5.5km 內強雨胞 ≥1.0mm） */
+        if (!lead && near360.length) {
+          const wetAll = near360.filter(x => x.st.p10 >= 0.5).sort((a, b) => a.dist - b.dist);
+          const strongNear = wetAll.find(x => x.dist <= 5.5 && x.st.p10 >= 1.0);
+          if (strongNear || wetAll.length >= 2) {
+            lead = strongNear || wetAll[0];
+            ringMode = '周邊雨胞逼近';
+          }
+        }
 
         if (lead) {
-          const etaMin = Math.max(6, Math.min(50, Math.round((lead.dist / steerKmh) * 60)));
+          const etaMin = Math.max(5, Math.min(48, Math.round((lead.dist / steerKmh) * 60)));
           const rate60 = lead.st.p10 * 6;
           let trend = '穩定';
           if (lead.st.p1h >= 0.5) { if (rate60 >= lead.st.p1h * 1.35) trend = '增強中 ↑'; else if (rate60 <= lead.st.p1h * 0.65) trend = '趨緩中 ↓'; }
           return {
-            active: true, source: 'station', ring: lead.dist <= 8.0 ? '內圈逼近' : '外圈預警',
-            compass: compass, windDir: windDir, stationName: lead.st.name, distKm: lead.dist, p10: lead.st.p10, trend: trend,
-            etaLo: Math.max(5, Math.round(etaMin * 0.75)), etaHi: Math.round(etaMin * 1.25), checked: inner.length + outer.length
+            active: true, source: 'station', ring: ringMode,
+            compass: lead.compass || compass, windDir: windDir, stationName: lead.st.name, distKm: lead.dist,
+            p10: lead.st.p10, p1h: lead.st.p1h, trend: trend,
+            etaMin: etaMin, etaLo: Math.max(4, Math.round(etaMin * 0.72)), etaHi: Math.max(8, Math.round(etaMin * 1.25)),
+            checked: inner.length + outer.length, windSrc: windSrc
           };
         }
         return { active: false, compass: compass, windDir: windDir, checked: inner.length + outer.length, windSrc: windSrc };
+      }
+
+      /* 15 分鐘級超短期降雨預判（解析 Open-Meteo minutely_15，精準抓出 15–120 分鐘內的起雨／停雨轉折） */
+      function computeMinutelyNowcast(auxBundle) {
+        const m15 = auxBundle && auxBundle.minutely_15;
+        if (!m15 || !Array.isArray(m15.time) || !Array.isArray(m15.precipitation)) return null;
+        const nowMs = Date.now();
+        const slots = [];
+        for (let i = 0; i < m15.time.length; i++) {
+          const iso = m15.time[i];
+          const tms = Date.parse(iso + ':00+08:00');
+          if (isNaN(tms) || tms < nowMs - 14 * 60000) continue;
+          const mm = typeof m15.precipitation[i] === 'number' ? m15.precipitation[i] : 0;
+          const cd = Array.isArray(m15.weather_code) ? m15.weather_code[i] : null;
+          const isWet = mm >= 0.12 || (mm >= 0.05 && isRainWmo(cd));
+          slots.push({ iso: iso, hhmm: iso.slice(11, 16), mins: Math.max(0, Math.round((tms - nowMs) / 60000)), mm: mm, code: cd, wet: isWet });
+          if (slots.length >= 12) break;
+        }
+        if (!slots.length) return null;
+        const firstWet = slots.find(s => s.wet);
+        const nowWet = !!(slots[0] && slots[0].wet);
+        const firstDryAfterWet = nowWet ? slots.slice(1).find(s => !s.wet) : null;
+        const peakMm = Math.max(...slots.map(s => s.mm));
+        return { nowWet: nowWet, firstWet: firstWet || null, firstDryAfterWet: firstDryAfterWet || null, peakMm: peakMm, slots: slots };
       }
 
       /* =========================================================
@@ -2211,7 +2289,7 @@
         const key = getCwaKey();
         if (!key) { cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' }; return; }
         const cur = cities.find(c => c.id === activeId) || cities[0];
-        if (!force && cwaCache.ok && (Date.now() - cwaCache.ts) < CACHE_TTL) { fetchCwaForecasts(cur, false); return; }
+        if (!force && cwaCache.ok && (Date.now() - cwaCache.ts) < LIVE_TTL) { fetchCwaForecasts(cur, false); return; }
 
         cwaCache.loading = true; cwaCache.err = ''; renderAll();
         const enc = encodeURIComponent(key);
@@ -2258,15 +2336,36 @@
         const picked = ranked.filter(x => x.dist <= 8).slice(0, 3);
         const use = picked.length ? picked : ranked.slice(0, 3);
         if (!use.length) return null;
-        let max10 = 0, max1h = 0;
-        use.forEach(x => { if (x.st.p10 > max10) max10 = x.st.p10; if (x.st.p1h > max1h) max1h = x.st.p1h; });
-        const status = max10 >= 0.5 ? 'wet' : ((max10 > 0 || max1h >= 0.5) ? 'recent' : 'dry');
+        let max10 = 0, max1h = 0, wetStName = '';
+        use.forEach(x => {
+          if (x.st.p10 > max10) { max10 = x.st.p10; wetStName = x.st.name; }
+          if (x.st.p1h > max1h) max1h = x.st.p1h;
+        });
         let nWx = null;
         if (cwaCache.wx.length) {
           const best = cwaCache.wx.map(st => ({ st: st, dist: haversineKm(city.lat, city.lon, st.lat, st.lon) })).sort((a, b) => a.dist - b.dist)[0];
           if (best && best.dist <= 12) nWx = best;
         }
-        return { status: status, max10: max10, max1h: max1h, obs: (use[0].st.obs || '').slice(11, 16), stations: use, nearestWx: nWx };
+        const wxTxt = (nWx && nWx.st && nWx.st.weather) ? nWx.st.weather : '';
+        const wxReportsRain = /雨/.test(wxTxt);
+        const wxReportsStorm = /雷/.test(wxTxt);
+        /* 零延遲實測判定：10分測站 ≥0.5mm 立即判定 wet；0<p10<0.5 或氣象站觀測到「雨」字立即判定 drizzle（絕不拖延！） */
+        let status = 'dry', intensity = 'dry';
+        if (max10 >= 0.5) {
+          status = 'wet';
+          intensity = wxReportsStorm ? 'storm' : ((max10 >= 2.0 || max1h >= 8.0) ? 'heavy' : 'rain');
+        } else if (max10 > 0 || wxReportsRain) {
+          status = 'drizzle';
+          intensity = wxReportsStorm ? 'storm' : 'drizzle';
+        } else if (max1h >= 0.5) {
+          status = 'recent';
+          intensity = 'recent';
+        }
+        return {
+          status: status, intensity: intensity, max10: max10, max1h: max1h,
+          wetStName: wetStName || use[0].st.name, wxReportsRain: wxReportsRain, wxReportsStorm: wxReportsStorm,
+          obs: (use[0].st.obs || '').slice(11, 16), stations: use, nearestWx: nWx
+        };
       }
 
       function getCloudUrls(file) {
@@ -2349,11 +2448,29 @@
         return { id: def.id, name: def.name, res: def.res, hi: def.hi, ai: def.ai, rainShort: def.rainShort !== false, ok: false };
       }
 
+      /* 精簡本機秒開快照（僅存目前城市 1 份，約 25KB，確保重開 0.05 秒即見畫面、同時背景立即刷最新實測） */
+      function loadFastSnap() {
+        try {
+          const s = getObj(K_FAST_WX, null);
+          if (s && s.city && s.city.id && s.ts && (Date.now() - s.ts) < 3 * 3600000 && Array.isArray(s.models) && s.models.length) {
+            if (!wxCache[s.city.id]) wxCache[s.city.id] = s;
+          }
+        } catch (e) {}
+      }
+      function saveFastSnap(b) {
+        if (!b || !b.city || !b.models || !b.models.length) return;
+        try {
+          setObj(K_FAST_WX, { city: b.city, ts: b.ts, aux: b.aux, all: b.all.map(x => ({ id: x.id, ok: x.ok })), models: b.models });
+        } catch (e) {}
+      }
+
       async function fetchCity(city, force) {
         const c = wxCache[city.id];
         if (!force && c && (Date.now() - c.ts) < CACHE_TTL) return c;
+        /* 同 1 支 auxU 免費順帶取得 80m 高空引導風向 ＋ 未來 3 小時 15 分鐘級降雨預判（0 額外連線！） */
         const auxU = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon + elevQ(city) +
-          '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day' +
+          '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,wind_speed_80m,wind_direction_80m,is_day' +
+          '&minutely_15=precipitation,weather_code&forecast_minutely_15=12' +
           '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code' +
           '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7';
         const [aux, ...res] = await Promise.all([fetchJson(auxU, 9000).catch(() => null), ...MODELS.map(m => fetchModel(city, m))]);
@@ -2364,6 +2481,7 @@
         }
         const b = { city: city, ts: Date.now(), aux: aux, all: res, models: okM };
         wxCache[city.id] = b;
+        saveFastSnap(b);
         saveSnapshots(b);
         return b;
       }
@@ -2768,24 +2886,37 @@
         const wx = (cwa && cwa.nearestWx) ? cwa.nearestWx.st : null;
         const auxCur = b.aux && b.aux.current ? b.aux.current : null;
 
-        /* 1. 實況大氣天幕判定 */
+        /* 1. 即時實況 ＋ 4 重降雨預判計算（先算實測與預判，再同步驅動天幕、主大字與決策膠囊） */
         const twNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
         const twMin = twNow.getHours() * 60 + twNow.getMinutes();
         const isTwilight = (twMin >= 330 && twMin <= 415) || (twMin >= 1020 && twMin <= 1115);
         const isDay = auxCur ? auxCur.is_day === 1 : (twMin >= 360 && twMin < 1080);
-        const liveHum = (wx && wx.hum !== null) ? wx.hum : (auxCur && typeof auxCur.relative_humidity_2m === 'number' ? Math.round(auxCur.relative_humidity_2m) : null);
         const wxStr = (wx && wx.weather) ? wx.weather : '';
-        const isFoggy = (liveHum !== null && liveHum >= 88) || wxStr.indexOf('霧') >= 0;
-        const liveRainNow = (cwa && cwa.status === 'wet') || cons.isRain;
-        const isLightDrizzle = liveRainNow && !(cons.icon === 'storm') && ((cwa && cwa.status === 'wet') ? (cwa.max10 < 0.8 && cwa.max1h < 1.5) : (cons.icon === 'drizzle'));
+        const realTemp = wx ? wx.temp : cons.temp;
+        const realHum  = (wx && wx.hum !== null) ? wx.hum : (auxCur && typeof auxCur.relative_humidity_2m === 'number' ? Math.round(auxCur.relative_humidity_2m) : null);
+        const realWindMs = (wx && wx.windSpeed !== null) ? wx.windSpeed : (auxCur && typeof auxCur.wind_speed_10m === 'number' ? auxCur.wind_speed_10m / 3.6 : 1.5);
+        const realGustMs = (wx && wx.gust !== null) ? wx.gust : (auxCur && typeof auxCur.wind_gusts_10m === 'number' ? auxCur.wind_gusts_10m / 3.6 : realWindMs);
+        const cwaRainingNow = !!(cwa && (cwa.status === 'wet' || cwa.status === 'drizzle'));
+        const isWetNow = !!(cwaRainingNow || (cwa && cwa.status === 'recent') || cons.isRain);
+        const feelsCalc = calcApparentTemp(realTemp, realHum, realWindMs, realGustMs, isWetNow);
+        const dewCalc   = calcDewPoint(realTemp, realHum);
+        const dewSpread = (typeof realTemp === 'number' && typeof dewCalc === 'number') ? (realTemp - dewCalc) : null;
+        const gustBft   = msToBeaufort(Math.max(realWindMs, realGustMs));
+        const upwind    = computeUpwindAlert(city, cwa, b.aux);
+        const m15       = computeMinutelyNowcast(b.aux);
 
+        const isFoggy = (realHum !== null && realHum >= 88) || wxStr.indexOf('霧') >= 0;
+        const liveRainNow = cwaRainingNow || cons.isRain;
+        const isLightDrizzle = liveRainNow && !(cons.icon === 'storm') && !(cwa && cwa.intensity === 'storm') &&
+          (cwaRainingNow ? (cwa.status === 'drizzle' || (cwa.max10 < 0.8 && cwa.max1h < 1.5)) : (cons.icon === 'drizzle'));
+
+        /* 實況天幕判定：一下雨（含毛毛雨）立刻切換雨景，絕不卡在舊陰雲 */
         let atmo = isDay ? 'clear-day' : 'clear-night';
-        if (cons.icon === 'storm' || wxStr.indexOf('雷') >= 0) {
+        if (cons.icon === 'storm' || (cwa && cwa.intensity === 'storm') || wxStr.indexOf('雷') >= 0) {
           atmo = 'storm';
         } else if (liveRainNow) {
           atmo = isLightDrizzle ? (isDay ? 'drizzle-day' : 'rain-night') : (isDay ? 'rain-day' : 'rain-night');
         } else if (wxStr) {
-          /* 實體氣象站天氣觀測優先於模型推估（避免實測「多雲」或「晴」被模型 cloudy 蓋成陰天） */
           if (wxStr.indexOf('雨') >= 0) atmo = isDay ? 'drizzle-day' : 'rain-night';
           else if (wxStr.startsWith('晴') && wxStr.indexOf('多雲') < 0 && wxStr.indexOf('陰') < 0) atmo = isTwilight ? 'dusk' : (isDay ? 'clear-day' : 'clear-night');
           else if (wxStr.startsWith('多雲') || (wxStr.startsWith('晴') && wxStr.indexOf('多雲') >= 0)) atmo = isTwilight ? 'dusk' : (isDay ? 'partly-day' : 'cloudy-night');
@@ -2807,16 +2938,6 @@
         const effFog = previewFog !== null ? previewFog : (previewScene === 'auto' ? isFoggy : (previewScene === 'drizzle-day'));
         applySkyScene(effScene, effFog);
         document.body.classList.remove('is-loading');
-
-        /* 2. 物理重算 + 生活翻譯 */
-        const realTemp = wx ? wx.temp : cons.temp;
-        const realHum  = (wx && wx.hum !== null) ? wx.hum : (auxCur && typeof auxCur.relative_humidity_2m === 'number' ? Math.round(auxCur.relative_humidity_2m) : null);
-        const realWindMs = (wx && wx.windSpeed !== null) ? wx.windSpeed : (auxCur && typeof auxCur.wind_speed_10m === 'number' ? auxCur.wind_speed_10m / 3.6 : 1.5);
-        const realGustMs = (wx && wx.gust !== null) ? wx.gust : (auxCur && typeof auxCur.wind_gusts_10m === 'number' ? auxCur.wind_gusts_10m / 3.6 : realWindMs);
-        const isWetNow = !!((cwa && (cwa.status === 'wet' || cwa.status === 'recent')) || cons.isRain);
-        const feelsCalc = calcApparentTemp(realTemp, realHum, realWindMs, realGustMs, isWetNow);
-        const dewCalc   = calcDewPoint(realTemp, realHum);
-        const gustBft   = msToBeaufort(Math.max(realWindMs, realGustMs));
 
         const anchored = buildAnchoredHourly(cons, cwa);
         const tempBias = anchored.bias;
@@ -2887,31 +3008,78 @@
           return line;
         }
 
+        /* 主天氣大字即時同步：只要實測下雨／飄毛毛雨，立刻覆蓋掉氣象站 1 小時才更新的舊「陰／多雲」 */
         let hCond = (wx && wx.weather) ? wx.weather : cons.cond;
+        if (cwa && cwa.status === 'wet') {
+          hCond = cwa.intensity === 'storm' ? '雷陣雨中' : (cwa.intensity === 'heavy' ? '大雨進行中' : '正在下雨');
+        } else if (cwa && cwa.status === 'drizzle') {
+          hCond = cwa.intensity === 'storm' ? '雷陣雨中' : '飄毛毛雨';
+        } else if (cons.isRain && !/雨/.test(hCond)) {
+          hCond = cons.icon === 'storm' ? '雷陣雨警示' : (cons.icon === 'drizzle' ? '局部微雨' : '有降雨趨勢');
+        }
+
+        /* 4 重主動預判訊號整理（上風／近圈實測雨帶 > 15分鐘超短預報 > 飽和露點前兆 > 小時級轉雨） */
+        const m15Soon = m15 && m15.firstWet && m15.firstWet.mins >= 10 && m15.firstWet.mins <= 105 ? m15.firstWet : null;
+        const isSatPrecursor = !cwaRainingNow && dewSpread !== null && dewSpread <= 1.5 && realHum !== null && realHum >= 91 &&
+          (cons.rCnt >= 1 || cons.tCnt >= 2 || /陰|霧|雨/.test(wxStr) || (nowHr && nowHr.pop >= 30));
+
         let dType = cons.uType, dTxt = cons.uTxt;
-        if (cwa) {
-          if (cwa.status === 'wet') {
-            const modelMissed = cons.rCnt === 0 && cons.hr0RainCnt === 0;
-            dType = modelMissed ? 'danger' : 'rain';
-            const cwaSpan = '近10分實測 ' + cwa.max10.toFixed(1) + ' mm' + (cwa.max1h > cwa.max10 + 0.4 ? ('（1h ' + cwa.max1h.toFixed(1) + ' mm）') : '');
-            if (modelMissed) dTxt = cwaSpan + '（模型漏報），出門請帶傘';
-            else if (cons.rCnt === 0) dTxt = cwaSpan + ' · 本小時雨勢進行中，請帶傘';
-            else dTxt = cwaSpan + ' · ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，請帶傘';
-          } else if (cwa.status === 'recent') {
-            dType = 'warn'; dTxt = '周邊剛飄過雨（1h ' + cwa.max1h.toFixed(1) + ' mm），建議備傘';
-          } else if (nowHr && nowHr.pop >= 60 && nowHr.mmAvg >= 0.25) {
-            dType = 'warn';
-            dTxt = '測站未跳格 · 本小時降雨機率 ' + nowHr.pop + '%（' + nowHr.mmAvg.toFixed(1) + 'mm）' + (heavyRainHr ? ('，' + fmtHrLabel(heavyRainHr) + ' 後轉大・請帶傘') : '，出門請帶傘');
-          } else if (soonRainHr && maxPop6 >= 55) {
-            dType = 'warn'; dTxt = buildSoonRainLine();
-          } else if (cons.rCnt >= 3) {
-            dType = 'warn'; dTxt = '方圓 5 km 實測無雨 · 但 ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，建議備傘';
+        let ncPillTxt = '', ncPillCls = '';
+
+        if (cwa && cwa.status === 'wet') {
+          const modelMissed = cons.rCnt === 0 && cons.hr0RainCnt === 0;
+          dType = modelMissed ? 'danger' : 'rain';
+          const cwaSpan = '正在下雨 · 近10分實測 ' + cwa.max10.toFixed(1) + ' mm' + (cwa.max1h > cwa.max10 + 0.4 ? ('（1h ' + cwa.max1h.toFixed(1) + ' mm）') : '');
+          if (modelMissed) dTxt = cwaSpan + '（模型漏報），出門請帶傘';
+          else if (m15 && m15.firstDryAfterWet && m15.firstDryAfterWet.mins >= 15) dTxt = cwaSpan + ' · 預判約 ' + m15.firstDryAfterWet.mins + ' 分後趨緩';
+          else dTxt = cwaSpan + ' · 請帶傘';
+          ncPillTxt = '● 實測降雨 ' + cwa.max10.toFixed(1) + 'mm';
+          ncPillCls = modelMissed ? 'urgent' : 'live';
+        } else if (cwa && cwa.status === 'drizzle') {
+          dType = 'rain';
+          const drDetail = cwa.max10 > 0 ? ('實測 ' + cwa.max10.toFixed(1) + ' mm') : ('氣象站觀測「' + wxStr + '」');
+          dTxt = '剛開始飄毛毛雨（' + drDetail + '），外出請帶傘';
+          ncPillTxt = '● 正在飄微雨';
+          ncPillCls = 'live';
+        } else if (upwind && upwind.active) {
+          /* 核心升級：上風雨帶或近圈雨胞逼近時，主決策膠囊直接轉預警，絕不再亮綠燈免帶傘！ */
+          dType = upwind.etaMin <= 18 ? 'danger' : 'warn';
+          dTxt = '預判約 ' + upwind.etaLo + '–' + upwind.etaHi + ' 分後降雨 · ' + upwind.compass + '方 ' + upwind.distKm.toFixed(1) + ' km（' + upwind.stationName + '）已測 ' + upwind.p10.toFixed(1) + 'mm，出門請帶傘';
+          ncPillTxt = '⚡ 預判 ' + upwind.etaMin + ' 分後降雨';
+          ncPillCls = upwind.etaMin <= 18 ? 'urgent' : '';
+        } else if (m15Soon && (maxPop6 >= 35 || m15Soon.mm >= 0.25 || cons.rCnt >= 1)) {
+          dType = 'warn';
+          dTxt = '預判約 ' + m15Soon.mins + ' 分鐘後起雨（' + m15Soon.hhmm + ' 估 ' + m15Soon.mm.toFixed(1) + 'mm/15m），出門先帶傘';
+          ncPillTxt = '⚡ 預判 ' + m15Soon.mins + ' 分後起雨';
+          ncPillCls = '';
+        } else if (cwa && cwa.status === 'recent') {
+          dType = 'warn';
+          dTxt = '剛停雨地濕（1h ' + cwa.max1h.toFixed(1) + ' mm），水氣未散隨時可能再飄，建議備傘';
+          ncPillTxt = '◌ 剛停雨・留意回飄';
+          ncPillCls = 'sat';
+        } else if (nowHr && nowHr.pop >= 60 && nowHr.mmAvg >= 0.25) {
+          dType = 'warn';
+          dTxt = '測站尚未跳格 · 本小時起雨機率 ' + nowHr.pop + '%（' + nowHr.mmAvg.toFixed(1) + 'mm）' + (heavyRainHr ? ('，' + fmtHrLabel(heavyRainHr) + ' 後轉大・請帶傘') : '，出門請帶傘');
+          ncPillTxt = '⚡ 隨時可能起雨';
+          ncPillCls = '';
+        } else if (isSatPrecursor) {
+          dType = 'warn';
+          dTxt = '水氣近飽和（露點差 ' + dewSpread.toFixed(1) + '° · 濕度 ' + realHum + '%），隨時可能飄毛毛雨，建議備傘';
+          ncPillTxt = '◌ 水氣飽和・易飄微雨';
+          ncPillCls = 'sat';
+        } else if (soonRainHr && maxPop6 >= 55) {
+          dType = 'warn'; dTxt = buildSoonRainLine();
+          ncPillTxt = '⚡ ' + fmtHrLabel(soonRainHr) + ' 轉雨';
+          ncPillCls = '';
+        } else if (cwa) {
+          if (cons.rCnt >= 3) {
+            dType = 'warn'; dTxt = '方圓 5 km 暫無雨 · 但 ' + cons.rCnt + '/' + cons.tot + ' 模型看雨，建議備傘';
           } else if (soonRainHr && maxPop6 >= 45) {
             dType = 'mist'; dTxt = '目前無雨 · ' + fmtHrLabel(soonRainHr) + ' 後局部機率升至 ' + soonRainHr.pop + '%，久留可備傘';
           } else if (cons.rCnt >= 1) {
             dType = 'mist'; dTxt = '方圓 5 km 實測無雨 · 僅 ' + cons.rCnt + '/' + cons.tot + ' 模型估零星雨';
           } else {
-            dType = 'clear'; dTxt = '方圓 5 km 實測無雨 · 未來 6 小時無明顯降雨，免帶傘';
+            dType = 'clear'; dTxt = '方圓 5 km 實測無雨 · 上風處無雨帶逼近，免帶傘';
           }
         } else if ((dType === 'clear' || dType === 'mist') && soonRainHr && maxPop6 >= 55) {
           dType = 'warn'; dTxt = buildSoonRainLine();
@@ -2926,6 +3094,14 @@
         const ct = document.getElementById('consTag');
         ct.className = 'glass-chip ' + cons.badge.k; ct.textContent = cons.badge.t;
 
+        const np = document.getElementById('nowcastPill');
+        if (ncPillTxt) {
+          np.textContent = ncPillTxt;
+          np.className = 'nowcast-pill' + (ncPillCls ? (' ' + ncPillCls) : '');
+        } else {
+          np.className = 'nowcast-pill hidden';
+        }
+
         const gb = document.getElementById('guidanceBar');
         gb.className = 'guidance-bar lg-react ' + dType;
         document.getElementById('icoUmb').innerHTML = dType === 'clear' ? UI.ok : (dType === 'mist' ? wxIcon('trace', 18) : UI.umb);
@@ -2934,10 +3110,12 @@
         if (subNotes.length) { gn.textContent = subNotes.join(' · '); gn.classList.remove('hidden'); }
         else gn.classList.add('hidden');
 
-        const upwind = computeUpwindAlert(city, cwa, b.aux);
         const uwLine = document.getElementById('upwindLine');
-        if (upwind && upwind.active && !(cwa && cwa.status === 'wet')) {
-          uwLine.innerHTML = '↗ <strong>' + upwind.ring + '（' + upwind.trend + '）</strong>：上風' + upwind.compass + '方 ' + upwind.distKm.toFixed(1) + ' km（' + esc(upwind.stationName) + '）已測 ' + upwind.p10.toFixed(1) + 'mm，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
+        if (upwind && upwind.active && !cwaRainingNow) {
+          uwLine.innerHTML = '↗ <strong>' + upwind.ring + '（' + upwind.trend + '）</strong>：' + upwind.windSrc + '追蹤 ' + upwind.compass + '方 ' + upwind.distKm.toFixed(1) + ' km（' + esc(upwind.stationName) + '）已測 ' + upwind.p10.toFixed(1) + 'mm，預估 <strong>' + upwind.etaLo + '–' + upwind.etaHi + ' 分鐘</strong>抵達';
+          uwLine.classList.remove('hidden');
+        } else if (m15Soon && !cwaRainingNow) {
+          uwLine.innerHTML = '↗ <strong>15 分鐘超短期預判</strong>：預估 <strong>' + m15Soon.hhmm + '</strong>（約 ' + m15Soon.mins + ' 分後）起雨，峰值 ' + m15.peakMm.toFixed(1) + ' mm/15m';
           uwLine.classList.remove('hidden');
         } else uwLine.classList.add('hidden');
 
@@ -3158,7 +3336,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v50 省電版</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v51 即時預判版</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3949,14 +4127,37 @@
         }, 120);
       }, { passive: true });
 
-      /* 切到背景立刻卸載雷達 WebGL；返回前景逾 15 分鐘才自動更新 */
+      /* 僅前景啟用的超輕量雨量哨兵（每 2.5 分鐘只刷氣象署實測雨量；切背景或鎖屏立即清掉計時器，零背景耗電） */
+      let livePollTimer = 0;
+      function stopLivePoll() {
+        if (livePollTimer) { clearInterval(livePollTimer); livePollTimer = 0; }
+      }
+      function startLivePoll() {
+        stopLivePoll();
+        if (document.hidden) return;
+        livePollTimer = setInterval(() => {
+          if (document.hidden) { stopLivePoll(); return; }
+          if (getCwaKey()) fetchCwa(true);
+        }, LIVE_POLL_MS);
+      }
+
+      /* 切到背景立刻卸載雷達並停掉輪詢；返回前景逾 2 分鐘立刻刷實測雨量（模型僅逾 15 分鐘才重抓，又即時又超省電） */
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
+          stopLivePoll();
           unloadWindyRadar();
-        } else if ((Date.now() - lastRefreshTs) >= RESUME_TTL) {
-          userManualCity = false;
-          autoLocateOnStart(true);
-          loadAll(true);
+        } else {
+          startLivePoll();
+          const idleMs = Date.now() - lastRefreshTs;
+          if (idleMs >= CACHE_TTL) {
+            userManualCity = false;
+            autoLocateOnStart(true);
+            loadAll(true);
+          } else if (idleMs >= RESUME_TTL) {
+            lastRefreshTs = Date.now();
+            if (getCwaKey()) fetchCwa(true);
+            fetchCloudArtifacts();
+          }
         }
       });
 
@@ -3987,9 +4188,12 @@
 
       resizeSky();
       drawStaticSky(true);
+      loadFastSnap();
       renderTabs();
+      if (wxCache[activeId]) renderAll();
       loadAll(false);
       autoLocateOnStart(false);
+      startLivePoll();
     })();
   </script>
 </body>

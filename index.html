@@ -45,54 +45,60 @@
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
       --gel: cubic-bezier(0.32, 1.32, 0.52, 1);
 
-      /* 動態光學與透明度滑桿變數（煙燻水晶液態玻璃：壓制白雲反光、字體永遠高對比清晰） */
+      /* 動態光學透鏡系統變數（凸透鏡放大水滴 / 凹透鏡內縮水晶 + RGB 稜鏡色散 + 護眼透光平衡） */
       --sp: 0;
       --spec-ang: 136deg;
       --bg-base: #080f18;
       --edge-rgb: 12, 22, 34;
-      --card-blur: 5.5px;
-      --nav-blur: 4.5px;
-      --glass-hi: 0.11;
-      --glass-mid: 0.28;
-      --glass-dark: 0.42;
-      --glass-rim: 0.72;
+      --card-blur: 3.6px;
+      --nav-blur: 2.2px;
+      --glass-hi: 0.16;
+      --glass-mid: 0.24;
+      --glass-dark: 0.36;
+      --glass-rim: 0.86;
       --day-scrim: 0;
-      --glass-bright: 0.86;
-      --glass-sat: 165%;
-      --glass-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.62);
+      --glass-bright: 0.88;
+      --glass-sat: 180%;
+      --glass-text-shadow: 0 1px 7px rgba(0, 0, 0, 0.68);
 
-      /* 1. 主內容 Smoked Optical Liquid Glass（煙燻低模糊清透玻璃 + 銳利高光倒角，白雲掠過字體依然清晰） */
-      --lg-bg: linear-gradient(var(--spec-ang),
-        rgba(255, 255, 255, var(--glass-hi)) 0%,
-        rgba(10, 18, 30, calc(var(--glass-mid) + var(--day-scrim) * 0.75)) 26%,
-        rgba(7, 14, 24, calc(var(--glass-dark) + var(--day-scrim))) 74%,
-        rgba(22, 34, 52, calc(var(--glass-mid) + var(--day-scrim) * 0.6)) 100%);
-      --lg-border: rgba(255, 255, 255, 0.18);
+      /* 1. 凸透鏡模式 (Convex Lens)：飽滿穹頂外凸高光 + 對側底部聚焦亮弧 (Caustic) + 厚重浮空投影 */
+      --lg-bg:
+        radial-gradient(115% 75% at 18% 8%, rgba(255, 255, 255, calc(var(--glass-hi) * 1.35)) 0%, rgba(255, 255, 255, 0) 56%),
+        radial-gradient(85% 60% at 86% 96%, rgba(186, 232, 255, calc(var(--glass-hi) * 0.95)) 0%, rgba(186, 232, 255, 0) 58%),
+        linear-gradient(var(--spec-ang),
+          rgba(255, 255, 255, calc(var(--glass-hi) * 0.72)) 0%,
+          rgba(10, 18, 30, calc(var(--glass-mid) + var(--day-scrim) * 0.80)) 32%,
+          rgba(7, 14, 24, calc(var(--glass-dark) + var(--day-scrim))) 74%,
+          rgba(26, 44, 68, calc(var(--glass-mid) + var(--day-scrim) * 0.55)) 100%);
+      --lg-border: rgba(255, 255, 255, 0.22);
       --lg-border-top: rgba(255, 255, 255, var(--glass-rim));
-      --lg-border-left: rgba(255, 255, 255, 0.40);
-      --lg-border-bot: rgba(255, 255, 255, 0.30);
+      --lg-border-left: rgba(255, 255, 255, 0.54);
+      --lg-border-bot: rgba(206, 236, 255, 0.42);
       --lg-shadow:
-        0 18px 40px -16px rgba(0, 0, 0, 0.52),
-        0 3px 10px -3px rgba(0, 0, 0, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, var(--glass-rim)),
-        inset 1px 0 0 rgba(255, 255, 255, 0.32),
-        inset -1px -1px 0 rgba(255, 255, 255, 0.26),
-        inset 0 2px 8px rgba(0, 0, 0, 0.22);
+        0 22px 46px -14px rgba(0, 0, 0, 0.58),
+        0 4px 14px -4px rgba(0, 0, 0, 0.28),
+        inset 0 1.6px 0 rgba(255, 255, 255, var(--glass-rim)),
+        inset 1.4px 0 0 rgba(255, 255, 255, 0.48),
+        inset -1.2px -1.6px 0 rgba(200, 236, 255, 0.44),
+        inset 0 10px 24px -12px rgba(255, 255, 255, 0.30),
+        inset 0 -10px 22px -10px rgba(140, 218, 255, 0.22);
 
-      /* 2. 懸浮控制島 Floating Liquid Glass（煙燻透鏡折射，底下亮卡片或白雲滑過字體不泛白） */
-      --island-bg: linear-gradient(var(--spec-ang),
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(10, 18, 30, calc(0.28 + var(--day-scrim) * 0.9)) 34%,
-        rgba(8, 15, 26, calc(0.42 + var(--day-scrim))) 78%,
-        rgba(255, 255, 255, 0.12) 100%);
+      /* 2. 懸浮控制島 Floating Optical Lens（像厚實水滴透鏡直接懸在文字正上方） */
+      --island-bg:
+        radial-gradient(100% 90% at 22% 10%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(var(--spec-ang),
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(10, 18, 30, calc(0.24 + var(--day-scrim) * 0.85)) 36%,
+          rgba(8, 15, 26, calc(0.36 + var(--day-scrim))) 78%,
+          rgba(196, 234, 255, 0.18) 100%);
       --island-shadow:
-        0 14px 34px -8px rgba(0, 0, 0, 0.44),
-        0 2px 8px -2px rgba(0, 0, 0, 0.22),
-        inset 0 1.4px 0 rgba(255, 255, 255, 0.86),
-        inset 1.2px 0 0 rgba(255, 255, 255, 0.42),
-        inset -1px -1.2px 0 rgba(255, 255, 255, 0.34),
-        inset 0 2px 7px rgba(0, 0, 0, 0.20),
-        inset 0 -2px 8px rgba(255, 255, 255, 0.12);
+        0 16px 38px -8px rgba(0, 0, 0, 0.52),
+        0 3px 10px -2px rgba(0, 0, 0, 0.26),
+        inset 0 1.8px 0 rgba(255, 255, 255, 0.92),
+        inset 1.4px 0 0 rgba(255, 255, 255, 0.52),
+        inset -1.2px -1.5px 0 rgba(196, 234, 255, 0.46),
+        inset 0 6px 14px -8px rgba(255, 255, 255, 0.32),
+        inset 0 -6px 14px -8px rgba(140, 218, 255, 0.24);
 
       /* 3. 3D 水晶滑動液滴透鏡 (Sliding Water-Drop Lens) */
       --lens-bg: linear-gradient(var(--spec-ang),
@@ -129,17 +135,44 @@
       --fuji: #d8ccff;
     }
 
-    /* 10 種寫實天空自適應煙燻透光係數（日間壓低背景眩光亮度至 0.54–0.66，徹底根治白雲吃白字！） */
-    body[data-atmo="clear-day"]    { --bg-base: #124d94; --edge-rgb: 20, 82, 152; --t3: #dcecfc; --day-scrim: 0.12; --glass-bright: 0.58; --glass-sat: 155%; }
-    body[data-atmo="partly-day"]   { --bg-base: #16487c; --edge-rgb: 24, 74, 124; --t3: #dcecfc; --day-scrim: 0.14; --glass-bright: 0.54; --glass-sat: 150%; }
-    body[data-atmo="dusk"]         { --bg-base: #261632; --edge-rgb: 58, 34, 70;  --t3: #e6dcf0; --day-scrim: 0.10; --glass-bright: 0.62; --glass-sat: 155%; }
-    body[data-atmo="cloudy-day"]   { --bg-base: #36424e; --edge-rgb: 56, 68, 80;  --t3: #dce8f2; --day-scrim: 0.14; --glass-bright: 0.54; --glass-sat: 145%; }
-    body[data-atmo="clear-night"]  { --bg-base: #060a18; --edge-rgb: 12, 22, 54;  --day-scrim: 0.00; --glass-bright: 0.90; --glass-sat: 175%; }
-    body[data-atmo="cloudy-night"] { --bg-base: #0d151d; --edge-rgb: 20, 30, 40;  --day-scrim: 0.00; --glass-bright: 0.86; --glass-sat: 170%; }
-    body[data-atmo="drizzle-day"]  { --bg-base: #253a4a; --edge-rgb: 38, 60, 76;  --t3: #d8e8f4; --day-scrim: 0.10; --glass-bright: 0.60; --glass-sat: 150%; }
-    body[data-atmo="rain-day"]     { --bg-base: #183044; --edge-rgb: 26, 52, 72;  --t3: #d8e8f6; --day-scrim: 0.08; --glass-bright: 0.64; --glass-sat: 155%; }
-    body[data-atmo="rain-night"]   { --bg-base: #07101c; --edge-rgb: 10, 24, 42;  --day-scrim: 0.00; --glass-bright: 0.88; --glass-sat: 175%; }
-    body[data-atmo="storm"]        { --bg-base: #0a0b1a; --edge-rgb: 20, 22, 46;  --day-scrim: 0.00; --glass-bright: 0.88; --glass-sat: 175%; }
+    /* 10 種寫實天空自適應水晶透光係數（保住光學通透感與稜鏡色散，同時壓住白天眩光不吃字） */
+    body[data-atmo="clear-day"]    { --bg-base: #124d94; --edge-rgb: 20, 82, 152; --t3: #dcecfc; --day-scrim: 0.11; --glass-bright: 0.62; --glass-sat: 175%; }
+    body[data-atmo="partly-day"]   { --bg-base: #16487c; --edge-rgb: 24, 74, 124; --t3: #dcecfc; --day-scrim: 0.13; --glass-bright: 0.58; --glass-sat: 170%; }
+    body[data-atmo="dusk"]         { --bg-base: #261632; --edge-rgb: 58, 34, 70;  --t3: #e6dcf0; --day-scrim: 0.09; --glass-bright: 0.66; --glass-sat: 175%; }
+    body[data-atmo="cloudy-day"]   { --bg-base: #36424e; --edge-rgb: 56, 68, 80;  --t3: #dce8f2; --day-scrim: 0.13; --glass-bright: 0.58; --glass-sat: 165%; }
+    body[data-atmo="clear-night"]  { --bg-base: #060a18; --edge-rgb: 12, 22, 54;  --day-scrim: 0.00; --glass-bright: 0.94; --glass-sat: 190%; }
+    body[data-atmo="cloudy-night"] { --bg-base: #0d151d; --edge-rgb: 20, 30, 40;  --day-scrim: 0.00; --glass-bright: 0.90; --glass-sat: 185%; }
+    body[data-atmo="drizzle-day"]  { --bg-base: #253a4a; --edge-rgb: 38, 60, 76;  --t3: #d8e8f4; --day-scrim: 0.09; --glass-bright: 0.64; --glass-sat: 170%; }
+    body[data-atmo="rain-day"]     { --bg-base: #183044; --edge-rgb: 26, 52, 72;  --t3: #d8e8f6; --day-scrim: 0.07; --glass-bright: 0.68; --glass-sat: 175%; }
+    body[data-atmo="rain-night"]   { --bg-base: #07101c; --edge-rgb: 10, 24, 42;  --day-scrim: 0.00; --glass-bright: 0.92; --glass-sat: 190%; }
+    body[data-atmo="storm"]        { --bg-base: #0a0b1a; --edge-rgb: 20, 22, 46;  --day-scrim: 0.00; --glass-bright: 0.92; --glass-sat: 190%; }
+
+    /* 凹透鏡模式 (Concave Lens)：反轉內凹光影（左上內陰影陷落 ＋ 右下抬升水晶反光唇 ＋ 中央內縮張力） */
+    body[data-lens="concave"] {
+      --lg-bg:
+        radial-gradient(95% 80% at 50% 50%, rgba(4, 10, 20, calc(var(--glass-dark) * 0.72 + var(--day-scrim))) 0%, rgba(12, 22, 36, calc(var(--glass-mid) + var(--day-scrim) * 0.55)) 68%, rgba(210, 238, 255, calc(var(--glass-hi) * 1.15)) 100%),
+        linear-gradient(var(--spec-ang), rgba(4, 10, 18, 0.36) 0%, rgba(12, 22, 36, 0.14) 48%, rgba(220, 244, 255, 0.22) 100%);
+      --lg-border: rgba(216, 238, 255, 0.34);
+      --lg-border-top: rgba(160, 204, 240, 0.32);
+      --lg-border-left: rgba(160, 204, 240, 0.26);
+      --lg-border-bot: rgba(255, 255, 255, 0.86);
+      --lg-shadow:
+        0 14px 34px -14px rgba(0, 0, 0, 0.54),
+        inset 0 6px 18px rgba(0, 6, 16, 0.50),
+        inset 4px 0 14px rgba(0, 6, 16, 0.34),
+        inset 0 -1.8px 0 rgba(255, 255, 255, 0.88),
+        inset -1.5px 0 0 rgba(232, 246, 255, 0.62),
+        inset 0 -12px 24px -10px rgba(186, 232, 255, 0.34);
+      --island-bg:
+        radial-gradient(95% 95% at 50% 50%, rgba(6, 12, 22, calc(0.42 + var(--day-scrim))) 0%, rgba(14, 26, 42, calc(0.24 + var(--day-scrim) * 0.6)) 65%, rgba(220, 244, 255, 0.28) 100%);
+      --island-shadow:
+        0 14px 32px -8px rgba(0, 0, 0, 0.52),
+        inset 0 5px 14px rgba(0, 6, 16, 0.52),
+        inset 3px 0 10px rgba(0, 6, 16, 0.34),
+        inset 0 -1.8px 0 rgba(255, 255, 255, 0.92),
+        inset -1.4px 0 0 rgba(220, 242, 255, 0.60),
+        inset 0 -8px 16px -8px rgba(186, 232, 255, 0.36);
+    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -351,6 +384,12 @@
       background: var(--ai-hi);
       box-shadow: 0 0 8px rgba(88, 196, 246, 0.95);
       flex-shrink: 0;
+    }
+    .ctab-gps-ico {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ai-hi);
+      margin-right: 1px;
     }
     .ctab .del-x {
       font-size: 10px;
@@ -1290,11 +1329,37 @@
       box-shadow: var(--lens-shadow);
     }
     .pv-close { font-size: 12px; font-weight: 700; color: var(--ai-hi); padding: 2px 6px; }
+    .pv-lens-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 2px 4px;
+    }
+    .pv-lens-btn {
+      min-height: 32px;
+      padding: 0 8px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--t2);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.2s var(--gel);
+    }
+    .pv-lens-btn:active { transform: scale(0.93); }
+    .pv-lens-btn.active {
+      background: var(--lens-bg);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.50);
+      border-top-color: rgba(255, 255, 255, 0.88);
+      font-weight: 700;
+      box-shadow: var(--lens-shadow);
+    }
     .pv-slider-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 6px 2px;
+      padding: 3px 6px 1px;
       font-size: 11px;
       font-weight: 600;
       color: var(--t2);
@@ -1431,21 +1496,42 @@
     }
   </style>
 </head>
-<body data-atmo="cloudy-night" class="is-loading app-reveal">
-  <!-- Chromium 全頁真光學液態透鏡折射濾鏡（3 組形狀對應 SDF 水珠曲面法線圖：膠囊 / 大卡 / 2×2 方塊） -->
+<body data-atmo="cloudy-night" data-lens="convex" class="is-loading app-reveal">
+  <!-- Chromium 真光學凸／凹透鏡折射濾鏡（全域拋物曲面位移 ＋ RGB 稜鏡色散分離，零模糊濾鏡） -->
   <svg aria-hidden="true" width="0" height="0" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none;">
     <defs>
       <filter id="lgRefractPill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage id="lgDispImgPill" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispPill" />
-        <feDisplacementMap id="lgDispMapPill" in="SourceGraphic" in2="dispPill" scale="22" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap id="lgDispPillR" in="SourceGraphic" in2="dispPill" scale="44" xChannelSelector="R" yChannelSelector="G" result="pR" />
+        <feColorMatrix in="pR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="pRc" />
+        <feDisplacementMap id="lgDispPillG" in="SourceGraphic" in2="dispPill" scale="38" xChannelSelector="R" yChannelSelector="G" result="pG" />
+        <feColorMatrix in="pG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="pGc" />
+        <feDisplacementMap id="lgDispPillB" in="SourceGraphic" in2="dispPill" scale="32" xChannelSelector="R" yChannelSelector="G" result="pB" />
+        <feColorMatrix in="pB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="pBc" />
+        <feBlend in="pRc" in2="pGc" mode="screen" result="pRG" />
+        <feBlend in="pRG" in2="pBc" mode="screen" />
       </filter>
       <filter id="lgRefractCard" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage id="lgDispImgCard" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispCard" />
-        <feDisplacementMap id="lgDispMapCard" in="SourceGraphic" in2="dispCard" scale="26" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap id="lgDispCardR" in="SourceGraphic" in2="dispCard" scale="52" xChannelSelector="R" yChannelSelector="G" result="cR" />
+        <feColorMatrix in="cR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cRc" />
+        <feDisplacementMap id="lgDispCardG" in="SourceGraphic" in2="dispCard" scale="46" xChannelSelector="R" yChannelSelector="G" result="cG" />
+        <feColorMatrix in="cG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cGc" />
+        <feDisplacementMap id="lgDispCardB" in="SourceGraphic" in2="dispCard" scale="40" xChannelSelector="R" yChannelSelector="G" result="cB" />
+        <feColorMatrix in="cB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cBc" />
+        <feBlend in="cRc" in2="cGc" mode="screen" result="cRG" />
+        <feBlend in="cRG" in2="cBc" mode="screen" />
       </filter>
       <filter id="lgRefractTile" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage id="lgDispImgTile" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispTile" />
-        <feDisplacementMap id="lgDispMapTile" in="SourceGraphic" in2="dispTile" scale="22" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap id="lgDispTileR" in="SourceGraphic" in2="dispTile" scale="48" xChannelSelector="R" yChannelSelector="G" result="tR" />
+        <feColorMatrix in="tR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="tRc" />
+        <feDisplacementMap id="lgDispTileG" in="SourceGraphic" in2="dispTile" scale="42" xChannelSelector="R" yChannelSelector="G" result="tG" />
+        <feColorMatrix in="tG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="tGc" />
+        <feDisplacementMap id="lgDispTileB" in="SourceGraphic" in2="dispTile" scale="36" xChannelSelector="R" yChannelSelector="G" result="tB" />
+        <feColorMatrix in="tB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="tBc" />
+        <feBlend in="tRc" in2="tGc" mode="screen" result="tRG" />
+        <feBlend in="tRG" in2="tBc" mode="screen" />
       </filter>
     </defs>
   </svg>
@@ -1726,18 +1812,28 @@
   <!-- Liquid Glass 浮動場景預覽列（含獨立起霧開關，可任意疊加測試） -->
   <div class="preview-dock" id="previewDock" aria-label="天幕場景預覽">
     <div class="pv-head">
-      <span>Liquid Glass 天幕與光學調校</span>
+      <span>透鏡光學與天幕調校</span>
       <div class="pv-head-acts">
-        <button class="pv-fog-btn" id="btnPvRefract" type="button">邊緣折射</button>
         <button class="pv-fog-btn" id="btnPvFog" type="button">山谷起霧</button>
         <button class="pv-close" id="btnPvClose" type="button">完成</button>
       </div>
     </div>
+    <div class="pv-lens-row" id="pvLensRow">
+      <button class="pv-lens-btn active" data-lens="convex" type="button">凸透鏡・放大</button>
+      <button class="pv-lens-btn" data-lens="concave" type="button">凹透鏡・內縮</button>
+      <button class="pv-lens-btn" data-lens="flat" type="button">平面玻璃</button>
+    </div>
+    <div class="pv-slider-row">
+      <span class="pv-slider-lbl">曲率弱</span>
+      <input class="lg-slider" id="lgPowerRange" type="range" min="15" max="100" value="76" aria-label="透鏡折射曲率滑桿" />
+      <span class="pv-slider-lbl">強折射</span>
+      <span class="pv-slider-val" id="lgPowerVal">曲率 76%</span>
+    </div>
     <div class="pv-slider-row">
       <span class="pv-slider-lbl">極清透</span>
-      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="25" aria-label="液態玻璃透明度滑桿" />
+      <input class="lg-slider" id="lgClarityRange" type="range" min="0" max="100" value="18" aria-label="液態玻璃透明度滑桿" />
       <span class="pv-slider-lbl">柔霧</span>
-      <span class="pv-slider-val" id="lgClarityVal">強液態 25%</span>
+      <span class="pv-slider-val" id="lgClarityVal">清透 18%</span>
     </div>
     <div class="pv-row" id="pvRow">
       <button class="pv-btn active" data-scene="auto" type="button">自動實況</button>
@@ -1794,7 +1890,7 @@
       const CACHE_TTL = 5 * 60 * 1000, FC_TTL = 15 * 60 * 1000, RESUME_TTL = 10 * 60 * 1000, COOLDOWN = 30 * 60 * 1000;
 
       const K_CITIES = 'commute_wx_cities_v3', K_LEARN = 'commute_wx_learn_v3', K_CWA = 'commute_wx_cwa_key_v1';
-      const K_SNAPS  = 'commute_wx_snapshots_v1', K_AUTO = 'commute_wx_autotrain_v1';
+      const K_SNAPS  = 'commute_wx_snapshots_v1', K_AUTO = 'commute_wx_autotrain_v1', K_LAST_CITY = 'commute_wx_last_city_v1';
 
       const mem = {};
       function getObj(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return k in mem ? mem[k] : fb; } }
@@ -1815,7 +1911,10 @@
       let snaps = getObj(K_SNAPS, []); if (!Array.isArray(snaps)) snaps = [];
       let autoEnabled = getObj(K_AUTO, { enabled: true }).enabled !== false;
 
-      let activeId = 'sanxia', hubTab = 'models', radarSub = 'windy', radarResetSeq = 0, previewFog = null;
+      const savedLastId = getStr(K_LAST_CITY);
+      let activeId = cities.some(c => c.id === savedLastId) ? savedLastId : 'sanxia';
+      let autoLocatedCityId = null, userManualCity = false;
+      let hubTab = 'models', radarSub = 'windy', radarResetSeq = 0, previewFog = null;
       let wxCache = {}, cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' };
       let fc3Cache = {}, fc7Cache = {}, prefRoute = null, radarCorridor = false, lastGps = null, lastRefreshTs = 0, resetArmed = false;
       let cloudRadar = null, cloudWeights = null, liveWarnings = {}, currentActiveWarns = [], aqiCache = {}, currentAqi = null;
@@ -2829,8 +2928,9 @@
               metaHtml = '<span class="ctab-meta">' + (isWet ? '<i class="ctab-rain-dot"></i>' : '') + ct + '°</span>';
             }
           }
+          const gpsBadge = (autoLocatedCityId === c.id) ? '<span class="ctab-gps-ico" aria-label="目前所在">' + sw(11, '<path d="M12 2L19 21l-7-4-7 4 7-19z" fill="currentColor" stroke="none"/>') + '</span>' : '';
           return '<button class="ctab' + (isAct ? ' active' : '') + (isWet ? ' wet' : '') + '" data-city="' + c.id + '" type="button">' +
-            '<span>' + esc(c.name) + '</span>' + metaHtml + (c.pinned ? '' : '<span class="del-x" data-del="' + c.id + '">✕</span>') + '</button>';
+            gpsBadge + '<span>' + esc(c.name) + '</span>' + metaHtml + (c.pinned ? '' : '<span class="del-x" data-del="' + c.id + '">✕</span>') + '</button>';
         }).join('');
         tabsEl.insertAdjacentHTML('beforeend', fragHtml);
         const switched = prevActiveCityId !== null && prevActiveCityId !== activeId;
@@ -3331,7 +3431,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v45</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v46</span>' +
           '<span>·</span><button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
         syncCardRefractSafety();
       }
@@ -3356,8 +3456,11 @@
         finally { if (ico) ico.classList.remove('spin'); }
       }
 
-      function switchCity(id) {
-        activeId = id; renderTabs();
+      function switchCity(id, isManual) {
+        if (isManual) userManualCity = true;
+        activeId = id;
+        if (id && id !== 'loc_current') setStr(K_LAST_CITY, id);
+        renderTabs();
         const cur = cities.find(c => c.id === activeId) || cities[0];
         fetchAqi(cur, false);
         if (getCwaKey()) fetchCwaForecasts(cur, false);
@@ -3376,7 +3479,7 @@
           renderTabs(); loadAll(false); return;
         }
         const tab = e.target.closest('[data-city]');
-        if (tab) switchCity(tab.getAttribute('data-city'));
+        if (tab) switchCity(tab.getAttribute('data-city'), true);
       });
       document.getElementById('btnRefresh').addEventListener('click', () => loadAll(true));
       document.getElementById('warnPill').addEventListener('click', () => { if (currentActiveWarns.length) toast('氣象署特報：' + currentActiveWarns.join('、')); });
@@ -3426,17 +3529,26 @@
         renderAll(); toast('已重置本機學習紀錄');
       });
 
-      /* GPS 定位與釘選 */
-      async function getGps() {
-        const g = await new Promise(r => {
+      /* GPS 自動啟動定位與手動高精度釘選 */
+      function getBrowserGps(highAcc, timeoutMs, maxAgeMs) {
+        return new Promise(r => {
           if (!navigator.geolocation) return r(null);
           navigator.geolocation.getCurrentPosition(
-            p => r({ lat: p.coords.latitude, lon: p.coords.longitude, alt: (typeof p.coords.altitude === 'number' && p.coords.altitude >= 0 && p.coords.altitude < 3000) ? Math.round(p.coords.altitude) : null, via: 'GPS' }),
-            () => r(null), { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+            p => r({
+              lat: p.coords.latitude, lon: p.coords.longitude,
+              acc: typeof p.coords.accuracy === 'number' ? p.coords.accuracy : 9999,
+              alt: (typeof p.coords.altitude === 'number' && p.coords.altitude >= 0 && p.coords.altitude < 3000) ? Math.round(p.coords.altitude) : null,
+              via: 'GPS'
+            }),
+            () => r(null),
+            { enableHighAccuracy: !!highAcc, timeout: timeoutMs || 6500, maximumAge: maxAgeMs != null ? maxAgeMs : 120000 }
           );
         });
+      }
+      async function getGps() {
+        const g = await getBrowserGps(true, 8000, 60000);
         if (g) return g;
-        try { const ip = await fetchJson('https://ipwho.is/', 5000); if (ip && ip.success) return { lat: ip.latitude, lon: ip.longitude, alt: null, via: 'IP', hint: ip.city || '' }; } catch (e) {}
+        try { const ip = await fetchJson('https://ipwho.is/', 5000); if (ip && ip.success) return { lat: ip.latitude, lon: ip.longitude, acc: 15000, alt: null, via: 'IP', hint: ip.city || '' }; } catch (e) {}
         return null;
       }
       async function revGeo(lat, lon) {
@@ -3446,14 +3558,67 @@
           return { short: (tw || ct || '目前位置').replace(/區$|市$/, '') || '目前位置', town: tw, county: ct };
         } catch (e) { return { short: '目前位置', town: '', county: '' }; }
       }
+      function findNearestSavedCity(lat, lon) {
+        let best = null, bestD = Infinity;
+        cities.forEach(c => {
+          if (!c || c.id === 'loc_current') return;
+          const d = haversineKm(lat, lon, c.lat, c.lon);
+          if (d < bestD) { bestD = d; best = c; }
+        });
+        return best ? { city: best, dist: bestD } : null;
+      }
+      async function autoLocateOnStart(isResume) {
+        /* 室內外都能在 0.3–1.5 秒內完成定位（優先 Fused 定位，避免冷啟動卡住） */
+        const p = await getBrowserGps(false, 6500, 180000);
+        if (!p || userManualCity) return;
+        const near = findNearestSavedCity(p.lat, p.lon);
+        /* 若距離已建立的常駐點（板橋 / 三峽 / 自訂釘選點）6.5 km 內，直接無縫切換該站保留雲端學習權重與海拔鎖定 */
+        if (near && near.dist <= 6.5) {
+          const changed = activeId !== near.city.id;
+          autoLocatedCityId = near.city.id;
+          if (changed) {
+            switchCity(near.city.id, false);
+            toast('已自動定位至目前所在：' + near.city.name);
+          } else {
+            setStr(K_LAST_CITY, near.city.id);
+            renderTabs();
+          }
+          return;
+        }
+        /* 若人在其他區域（如中和、台北、桃園等），自動建立目前所在分頁並切換 */
+        const g = await revGeo(p.lat, p.lon);
+        if (userManualCity) return;
+        const lb = g.short || '目前位置';
+        lastGps = { lat: p.lat, lon: p.lon, elev: p.alt !== null ? p.alt : 35, name: lb, town: g.town, county: g.county };
+        const it = { id: 'loc_current', name: lb, lat: p.lat, lon: p.lon, elev: lastGps.elev, town: g.town, county: g.county, pinned: false };
+        const idx = cities.findIndex(c => c.id === 'loc_current'); if (idx >= 0) cities[idx] = it; else cities.push(it);
+        const changed = activeId !== 'loc_current';
+        autoLocatedCityId = 'loc_current';
+        activeId = 'loc_current';
+        delete wxCache.loc_current;
+        document.getElementById('gpsBannerTxt').textContent = '目前自動定位在「' + lb + '」，要釘選成常用點嗎？';
+        renderTabs();
+        if (changed || isResume) toast('已自動定位至目前所在：' + lb);
+        loadAll(true);
+      }
       document.getElementById('btnLocate').addEventListener('click', async () => {
         toast('高精度定位中...');
-        const p = await getGps(); if (!p) { toast('無法取得定位權限'); return; }
+        userManualCity = false;
+        const p = await getGps(); if (!p) { toast('無法取得定位權限，請確認瀏覽器已開啟定位'); return; }
+        const near = findNearestSavedCity(p.lat, p.lon);
+        if (p.via === 'GPS' && near && near.dist <= 4.5) {
+          autoLocatedCityId = near.city.id;
+          lastGps = { lat: p.lat, lon: p.lon, elev: p.alt !== null ? p.alt : (near.city.elev || 35), name: near.city.name, town: near.city.town || '', county: near.city.county || '' };
+          switchCity(near.city.id, false);
+          toast('定位確認：您目前在「' + near.city.name + '」（距中心 ' + near.dist.toFixed(1) + ' km）');
+          return;
+        }
         const g = await revGeo(p.lat, p.lon);
         const lb = p.via === 'GPS' ? g.short : (p.hint || g.short);
         lastGps = { lat: p.lat, lon: p.lon, elev: p.alt !== null ? p.alt : 35, name: lb, town: g.town, county: g.county };
         const it = { id: 'loc_current', name: lb, lat: p.lat, lon: p.lon, elev: lastGps.elev, town: g.town, county: g.county, pinned: false };
         const idx = cities.findIndex(c => c.id === 'loc_current'); if (idx >= 0) cities[idx] = it; else cities.push(it);
+        autoLocatedCityId = 'loc_current';
         activeId = 'loc_current'; delete wxCache.loc_current;
         document.getElementById('gpsBannerTxt').textContent = '目前定位「' + lb + '」，要釘選成常用點嗎？';
         renderTabs(); toast('已定位至 ' + lb); loadAll(true);
@@ -3726,12 +3891,14 @@
         overN:   [buildCloudSprite('overN', 911),  buildCloudSprite('overN', 1031), buildCloudSprite('overN', 1153)]
       };
 
-      /* 動態生成 3 組輕量 C1 平滑圓角水珠曲面法線圖（128px 降載 75% GPU 取樣頻寬，依然平滑折彎邊緣） */
-      const K_LG_PREF = 'commute_wx_lg_pref_v3';
-      const lgPref = getObj(K_LG_PREF, { clarity: 25, refract: true });
-      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 25;
-      let lgRefractOn = lgPref.refract !== false;
+      /* 真物理光學凸透鏡 / 凹透鏡位移圖生成器（全域球面／拋物面曲率 ＋ 邊緣 Snell 強折射 ＋ RGB 稜鏡色散） */
+      const K_LG_PREF = 'commute_wx_lg_pref_v4';
+      const lgPref = getObj(K_LG_PREF, { mode: 'convex', power: 76, clarity: 18 });
+      let lgLensMode = (lgPref.mode === 'concave' || lgPref.mode === 'flat') ? lgPref.mode : 'convex';
+      let lgLensPower = typeof lgPref.power === 'number' ? Math.max(15, Math.min(100, lgPref.power)) : 76;
+      let lgClarity = typeof lgPref.clarity === 'number' ? Math.max(0, Math.min(100, lgPref.clarity)) : 18;
       const isChromium = !!(window.chrome && !/Firefox|FxiOS/i.test(navigator.userAgent));
+      const lensMapCache = {};
 
       function rrSdf(px, py, hw, hh, r) {
         const qx = Math.abs(px) - (hw - r);
@@ -3739,7 +3906,12 @@
         return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
       }
 
-      function makeSdfDispDataUrl(w, h, cornerR, bevelPx, domeAmt) {
+      /* 依據物理透鏡類型生成全域位移法線圖：
+         - convex  (凸透鏡): 往中心回採樣 (sign = -1) → 畫面中央放大鼓起、邊緣圓弧強烈向內包覆（桶狀放大畸變）
+         - concave (凹透鏡): 往外圍拉採樣 (sign = +1) → 畫面中央內縮深陷、直線向內凹彎、邊框外擴（枕狀內凹畸變） */
+      function makeOpticalLensMap(mode, w, h, cornerR, bevelFrac, domeGain) {
+        const key = mode + '_' + w + 'x' + h;
+        if (lensMapCache[key]) return lensMapCache[key];
         const c = document.createElement('canvas');
         c.width = w; c.height = h;
         const ctx = c.getContext('2d');
@@ -3748,28 +3920,38 @@
         const d = img.data;
         const hw = w * 0.5, hh = h * 0.5;
         const r = Math.min(cornerR, hw - 1, hh - 1);
+        const bevelPx = Math.min(hw, hh) * bevelFrac;
+        const sign = mode === 'concave' ? 1 : -1;
+
         for (let y = 0; y < h; y++) {
           const py = y + 0.5 - hh;
+          const ry = py / hh; /* -1 .. +1 */
           for (let x = 0; x < w; x++) {
             const px = x + 0.5 - hw;
+            const rx = px / hw; /* -1 .. +1 */
             const sd = rrSdf(px, py, hw, hh, r);
             const fromEdge = Math.max(0, -sd);
-            let nx = 0, ny = 0;
+
+            /* 1. 全域光學球面曲率（非只有邊框！整片玻璃表面呈現連續放大或內凹彎曲） */
+            const r2 = Math.min(1.5, rx * rx + ry * ry);
+            const curveFactor = 0.55 + 0.45 * r2;
+            let nx = sign * rx * domeGain * curveFactor;
+            let ny = sign * ry * domeGain * curveFactor;
+
+            /* 2. 厚玻璃曲面邊緣 Snell 強折彎（形成強烈透鏡水珠邊與內凹厚壁） */
             if (fromEdge <= bevelPx) {
               const gx = rrSdf(px + 1, py, hw, hh, r) - rrSdf(px - 1, py, hw, hh, r);
               const gy = rrSdf(px, py + 1, hw, hh, r) - rrSdf(px, py - 1, hw, hh, r);
               const gl = Math.hypot(gx, gy) || 1;
               const t = Math.max(0, Math.min(1, 1 - fromEdge / bevelPx));
-              const bend = Math.pow(t, 1.55);
-              nx += -(gx / gl) * bend;
-              ny += -(gy / gl) * bend;
+              /* 凸透鏡：最外緣達最大包覆彎曲；凹透鏡：內壁波峰柔和收邊避免外採樣撕裂 */
+              const edgeProfile = mode === 'concave'
+                ? (Math.sin(t * Math.PI * 0.78) * 0.92)
+                : Math.pow(t, 1.35);
+              nx += sign * (gx / gl) * edgeProfile * 0.85;
+              ny += sign * (gy / gl) * edgeProfile * 0.85;
             }
-            if (domeAmt > 0 && fromEdge > 0) {
-              const rx = px / hw, ry = py / hh;
-              const fade = Math.min(1, fromEdge / (bevelPx * 0.65));
-              nx += -rx * domeAmt * fade;
-              ny += -ry * domeAmt * fade;
-            }
+
             const idx = (y * w + x) * 4;
             d[idx]     = Math.max(0, Math.min(255, Math.round(128 + Math.max(-1, Math.min(1, nx)) * 124)));
             d[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + Math.max(-1, Math.min(1, ny)) * 124)));
@@ -3778,7 +3960,9 @@
           }
         }
         ctx.putImageData(img, 0, 0);
-        return c.toDataURL('image/png');
+        const url = c.toDataURL('image/png');
+        lensMapCache[key] = url;
+        return url;
       }
 
       function setFeImgUrl(id, url) {
@@ -3788,21 +3972,35 @@
         el.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
       }
 
+      function setRgbDispScale(prefix, baseScale, dispRatio) {
+        const eR = document.getElementById(prefix + 'R');
+        const eG = document.getElementById(prefix + 'G');
+        const eB = document.getElementById(prefix + 'B');
+        const sR = Math.round(baseScale * (1 + dispRatio));
+        const sG = Math.round(baseScale);
+        const sB = Math.round(baseScale * (1 - dispRatio));
+        if (eR) eR.setAttribute('scale', String(sR));
+        if (eG) eG.setAttribute('scale', String(sG));
+        if (eB) eB.setAttribute('scale', String(sB));
+      }
+
       function buildLiquidDispMap() {
-        setFeImgUrl('lgDispImgPill', makeSdfDispDataUrl(128, 48, 24, 11, 0.10));
-        setFeImgUrl('lgDispImgCard', makeSdfDispDataUrl(128, 128, 16, 16, 0.12));
-        setFeImgUrl('lgDispImgTile', makeSdfDispDataUrl(128, 84, 17, 17, 0.14));
+        const m = lgLensMode === 'concave' ? 'concave' : 'convex';
+        setFeImgUrl('lgDispImgPill', makeOpticalLensMap(m, 128, 48, 24, 0.56, 0.42));
+        setFeImgUrl('lgDispImgCard', makeOpticalLensMap(m, 128, 128, 18, 0.34, 0.36));
+        setFeImgUrl('lgDispImgTile', makeOpticalLensMap(m, 128, 84, 18, 0.44, 0.44));
       }
 
       function applyLiquidGlassTuning() {
-        const f = lgClarity / 100; /* 0 = 極清透煙燻水晶折射, 1 = 深柔霧高護眼 */
-        const cardBlur = 1.8 + f * 20.2;
-        const navBlur  = 1.5 + f * 18.5;
-        const gHi   = 0.13 - f * 0.03;
-        const gMid  = 0.24 + f * 0.26;
-        const gDark = 0.36 + f * 0.28;
-        const gRim  = 0.80 - f * 0.26;
-        const shOp  = 0.68 - f * 0.20;
+        const f = lgClarity / 100; /* 0 = 水晶清透, 1 = 深柔霧 */
+        const pwr = lgLensPower / 100; /* 0.15 .. 1.0 透鏡曲率強度 */
+        const cardBlur = 1.2 + f * 20.8;
+        const navBlur  = 0.8 + f * 18.2;
+        const gHi   = 0.16 - f * 0.05;
+        const gMid  = 0.21 + f * 0.27;
+        const gDark = 0.33 + f * 0.30;
+        const gRim  = 0.88 - f * 0.28;
+        const shOp  = 0.70 - f * 0.20;
         const root = document.documentElement.style;
         root.setProperty('--card-blur', cardBlur.toFixed(1) + 'px');
         root.setProperty('--nav-blur', navBlur.toFixed(1) + 'px');
@@ -3812,27 +4010,32 @@
         root.setProperty('--glass-rim', gRim.toFixed(2));
         root.setProperty('--glass-text-shadow', '0 1px 8px rgba(0, 0, 0, ' + shOp.toFixed(2) + ')');
 
-        const strength = (lgRefractOn && !reducedMotion) ? Math.max(0, 1 - f * 0.88) : 0;
-        const scPill = Math.round(26 * strength);
-        const scCard = Math.round(30 * strength);
-        const scTile = Math.round(26 * strength);
-        const dPill = document.getElementById('lgDispMapPill');
-        const dCard = document.getElementById('lgDispMapCard');
-        const dTile = document.getElementById('lgDispMapTile');
-        if (dPill) dPill.setAttribute('scale', String(scPill));
-        if (dCard) dCard.setAttribute('scale', String(scCard));
-        if (dTile) dTile.setAttribute('scale', String(scTile));
-        document.body.classList.toggle('lg-refract-on', !!(isChromium && lgRefractOn && !reducedMotion && scPill > 1));
+        document.body.setAttribute('data-lens', lgLensMode);
+        const activeLens = lgLensMode !== 'flat' && !reducedMotion;
+        const effStr = activeLens ? Math.max(0.15, pwr * (1 - f * 0.65)) : 0;
+        const scPill = Math.round(52 * effStr);
+        const scCard = Math.round(62 * effStr);
+        const scTile = Math.round(56 * effStr);
+        /* RGB 稜鏡色散：曲率越強、玻璃越清透，邊緣紅／青虹彩折射越真實 */
+        const prism = lgLensMode === 'concave' ? 0.13 : 0.15;
+        setRgbDispScale('lgDispPill', scPill, prism);
+        setRgbDispScale('lgDispCard', scCard, prism * 0.85);
+        setRgbDispScale('lgDispTile', scTile, prism);
+        document.body.classList.toggle('lg-refract-on', !!(isChromium && activeLens && scPill > 2));
+
+        document.querySelectorAll('#pvLensRow .pv-lens-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lens') === lgLensMode));
+        const pRng = document.getElementById('lgPowerRange');
+        if (pRng && Number(pRng.value) !== Math.round(lgLensPower)) pRng.value = String(Math.round(lgLensPower));
+        const pVal = document.getElementById('lgPowerVal');
+        if (pVal) pVal.textContent = lgLensMode === 'flat' ? '已關閉' : ('曲率 ' + Math.round(lgLensPower) + '%');
 
         const rng = document.getElementById('lgClarityRange');
         if (rng && Number(rng.value) !== Math.round(lgClarity)) rng.value = String(Math.round(lgClarity));
         const valEl = document.getElementById('lgClarityVal');
         if (valEl) {
-          const tag = lgClarity <= 18 ? '極清透' : (lgClarity <= 45 ? '強液態' : (lgClarity <= 75 ? '平衡' : '柔霧'));
+          const tag = lgClarity <= 18 ? '清透' : (lgClarity <= 45 ? '水晶' : (lgClarity <= 75 ? '平衡' : '柔霧'));
           valEl.textContent = tag + ' ' + Math.round(lgClarity) + '%';
         }
-        const rfBtn = document.getElementById('btnPvRefract');
-        if (rfBtn) rfBtn.classList.toggle('active', !!(lgRefractOn && !reducedMotion));
       }
 
       /* 72 顆真實色溫星海（冷藍白 / 純白 / 淡暖金） */
@@ -4466,33 +4669,46 @@
           if (skyRaf) { cancelAnimationFrame(skyRaf); skyRaf = 0; }
         } else {
           startSky();
-          if ((Date.now() - lastRefreshTs) >= RESUME_TTL) loadAll(true);
+          if ((Date.now() - lastRefreshTs) >= RESUME_TTL) {
+            userManualCity = false;
+            autoLocateOnStart(true);
+            loadAll(true);
+          }
         }
       });
 
-      /* 場景預覽列與起霧開關 */
+      /* 場景預覽列與凸／凹透鏡光學調校 */
       const pvDock = document.getElementById('previewDock');
       function togglePreviewDock(forceOpen) {
         const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !pvDock.classList.contains('open');
         pvDock.classList.toggle('open', willOpen);
+      }
+      function saveLgPref() {
+        setObj(K_LG_PREF, { mode: lgLensMode, power: lgLensPower, clarity: lgClarity });
       }
       document.getElementById('heroCond').addEventListener('click', () => togglePreviewDock());
       document.getElementById('footer').addEventListener('click', e => {
         if (e.target && e.target.closest('#btnFooterPv')) togglePreviewDock();
       });
       document.getElementById('btnPvClose').addEventListener('click', () => togglePreviewDock(false));
-      document.getElementById('btnPvRefract').addEventListener('click', () => {
-        lgRefractOn = !lgRefractOn;
-        setObj(K_LG_PREF, { clarity: lgClarity, refract: lgRefractOn });
+      document.getElementById('pvLensRow').addEventListener('click', e => {
+        const b = e.target.closest('[data-lens]'); if (!b) return;
+        lgLensMode = b.getAttribute('data-lens');
+        buildLiquidDispMap();
+        applyLiquidGlassTuning();
+        saveLgPref();
+      });
+      document.getElementById('lgPowerRange').addEventListener('input', e => {
+        lgLensPower = Number(e.target.value);
+        if (lgLensMode === 'flat') { lgLensMode = 'convex'; buildLiquidDispMap(); }
         applyLiquidGlassTuning();
       });
+      document.getElementById('lgPowerRange').addEventListener('change', saveLgPref);
       document.getElementById('lgClarityRange').addEventListener('input', e => {
         lgClarity = Number(e.target.value);
         applyLiquidGlassTuning();
       });
-      document.getElementById('lgClarityRange').addEventListener('change', () => {
-        setObj(K_LG_PREF, { clarity: lgClarity, refract: lgRefractOn });
-      });
+      document.getElementById('lgClarityRange').addEventListener('change', saveLgPref);
       document.getElementById('btnPvFog').addEventListener('click', () => {
         const curOn = targetFog > 0.5;
         previewFog = !curOn;
@@ -4515,6 +4731,7 @@
       setTimeout(() => document.body.classList.remove('app-reveal'), 1100);
       renderTabs();
       loadAll(false);
+      autoLocateOnStart(false);
     })();
   </script>
 </body>

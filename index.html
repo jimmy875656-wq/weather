@@ -210,10 +210,10 @@
       top: 0;
       left: 0;
       right: 0;
-      height: calc(92px + env(safe-area-inset-top, 0px));
+      height: calc(104px + env(safe-area-inset-top, 0px));
       z-index: 50;
       pointer-events: none;
-      background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.96) 54%, rgba(0, 0, 0, 0.58) 78%, rgba(0, 0, 0, 0) 100%);
+      background: linear-gradient(180deg, #000000 0%, #000000 62%, rgba(0, 0, 0, 0.90) 76%, rgba(0, 0, 0, 0) 100%);
       opacity: 0;
       transition: opacity 0.2s ease;
     }
@@ -993,13 +993,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 8px 13px;
       border-radius: var(--r-md);
       background: var(--sub-bg);
       border: 1px solid var(--sub-border);
       font-size: var(--fs-xs);
       color: var(--t2);
+      text-align: left;
       transition: background 0.18s ease, transform 0.24s var(--gel);
+    }
+    .hub-foot-pill > span:first-child {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hub-foot-pill > span:last-child {
+      flex-shrink: 0;
+      white-space: nowrap;
+      color: var(--ai-hi);
+      font-weight: 600;
     }
     .hub-foot-pill:active { background: rgba(255, 255, 255, 0.14); transform: scale(0.985); }
     .hub-foot-pill strong { color: #ffffff; }
@@ -1136,12 +1150,13 @@
     }
     .learn-row {
       display: grid;
-      grid-template-columns: 72px 1fr 34px 40px 56px;
+      grid-template-columns: 74px 1fr 34px 44px 52px;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: var(--fs-xs);
       font-variant-numeric: tabular-nums;
     }
+    .learn-row > span { white-space: nowrap; }
     .lbar-bg { height: 6px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.12); overflow: hidden; }
     .lbar-fg { height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--ai-deep), var(--ai-hi)); }
 
@@ -1559,8 +1574,8 @@
       <div class="hub-pane" id="paneModels">
         <div class="models-grid" id="modelsGrid"></div>
         <button class="hub-foot-pill lg-react" id="btnJumpLearn" type="button">
-          <span id="learnLineTxt">雲端雙軌學習：累積中</span>
-          <span>查看對帳／手動修正 ▸</span>
+          <span id="learnLineTxt">雙軌學習：累積中</span>
+          <span>對帳／修正 ▸</span>
         </button>
       </div>
 
@@ -3198,7 +3213,7 @@
         document.getElementById('learnList').innerHTML = MODELS.map(m => {
           const s = getCombinedScore(city.id, m.id);
           const pct = s.total > 0.05 ? Math.round((s.hits / s.total) * 100) : 50;
-          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '長線主力';
+          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '僅長線';
           const ts = getCloudTempStats(city.id, m.id);
           let tTxt = '溫待測', tCol = 'var(--t3)';
           if (ts && ts.total >= 1.5) {
@@ -3636,7 +3651,7 @@
             const s = x.st, p3 = s.p3h || 0, pD = s.pDay || 0;
             const w = s.p10 >= 0.5, r = !w && (s.p10 > 0 || s.p1h >= 0.5), r3 = !w && !r && p3 >= 0.5;
             const dayHtml = showDayRow ? ('<div class="st-sub2' + (pD >= 0.5 ? ' has-rain' : '') + '">今日 ' + pD.toFixed(1) + ' mm</div>') : '';
-            return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub' + (r3 ? ' recent' : '') + '">1h ' + s.p1h.toFixed(1) + ' · 3h ' + p3.toFixed(1) + '</div>' + dayHtml + '</div>';
+            return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km · 10分</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub' + (r3 ? ' recent' : '') + '">1h ' + s.p1h.toFixed(1) + ' · 3h ' + p3.toFixed(1) + '</div>' + dayHtml + '</div>';
           }).join('') : '';
         }
 
@@ -3661,7 +3676,7 @@
         const cloudTempCnt = (cWCity && cWCity.tempCount) || 0;
         const cloudLongCnt = (cWCity && cWCity.longCount) || 0;
         const totLrn = rec.manualCount + (isCloudManagedCity(city.id) ? cloudAutoCnt : (rec.autoCount + cloudAutoCnt));
-        document.getElementById('learnLineTxt').innerHTML = '長短雙軌學習：<strong>短雨 ' + totLrn + '</strong>' + (cloudLongCnt > 0 ? (' · <strong>長線 ' + cloudLongCnt + '</strong>') : ' · 長線先驗') + (cloudTempCnt > 0 ? (' · 溫 ' + cloudTempCnt) : '');
+        document.getElementById('learnLineTxt').innerHTML = '雙軌：<strong>短 ' + totLrn + '</strong>' + (cloudLongCnt > 0 ? (' · <strong>長 ' + cloudLongCnt + '</strong>') : ' · 長先驗') + (cloudTempCnt > 0 ? (' · 溫 ' + cloudTempCnt) : '');
 
         lastHubCtx = { city: city, cons: cons, totLrn: totLrn, cloudTempCnt: cloudTempCnt, cloudLongCnt: cloudLongCnt, hasK: hasK, isDay: isDay, cWCity: cWCity, rec: rec };
         renderHubStage(city, cons, totLrn, cloudTempCnt);
@@ -3712,7 +3727,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v58 長短雙軌版</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v58.1 長短雙軌精修版</span>' +
           '<button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 

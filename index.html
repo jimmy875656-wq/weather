@@ -338,6 +338,10 @@
       box-shadow: 0 0 8px rgba(88, 196, 246, 0.95);
       flex-shrink: 0;
     }
+    .ctab-rain-dot.recent {
+      background: var(--yamabuki);
+      box-shadow: 0 0 7px rgba(251, 191, 36, 0.85);
+    }
     .ctab-gps-ico {
       display: inline-flex;
       align-items: center;
@@ -902,6 +906,9 @@
     .st-10m.wet { color: #a5e8ff; text-shadow: 0 0 10px rgba(56, 189, 248, 0.45), 0 1px 6px rgba(0, 0, 0, 0.48); }
     .st-10m.recent { color: #fde68a; text-shadow: 0 0 10px rgba(251, 191, 36, 0.40), 0 1px 6px rgba(0, 0, 0, 0.48); }
     .st-sub { font-size: 10.5px; color: var(--t3); font-variant-numeric: tabular-nums; }
+    .st-sub.recent { color: #fde68a; font-weight: 600; }
+    .st-sub2 { font-size: 10px; color: var(--t3); opacity: 0.88; font-variant-numeric: tabular-nums; }
+    .st-sub2.has-rain { color: var(--t2); font-weight: 600; }
 
     /* =========================================================
        7. 三合一精密驗證中樞（iOS 26 滑動液滴透鏡：6 模型 | 動態雷達 | 學習修正）
@@ -1615,6 +1622,13 @@
           <button class="fb-btn" data-c="drizzle" type="button"></button>
           <button class="fb-btn" data-c="rain" type="button"></button>
         </div>
+        <div class="rsub-bar">
+          <div class="rsub-pills" id="lsubPills">
+            <button class="rsub-btn active" data-lsub="short" type="button">短線 3-6h</button>
+            <button class="rsub-btn" data-lsub="long" type="button">長線 3-5天</button>
+          </div>
+          <span class="sec-sub" id="learnSubMeta">今明兩天權重</span>
+        </div>
         <div id="learnList" style="display:flex;flex-direction:column;gap:8px;"></div>
         <div class="note-box" id="learnLogs"></div>
         <button class="btn-dan" id="btnResetLearn" type="button">重置本機學習紀錄</button>
@@ -1724,12 +1738,12 @@
       ];
 
       const MODELS = [
-        { id: 'jma',   name: '日本',   res: '5km',     hi: true,  ai: false, rainShort: true,  mult: 1.55, tempMult: 1.20, midMult: 1.05, tries: ['jma_seamless', 'jma_msm'] },
-        { id: 'ecmwf', name: '歐洲',   res: '9km',     hi: true,  ai: false, rainShort: true,  mult: 1.35, tempMult: 1.30, midMult: 1.25, tries: ['ecmwf_ifs', 'ecmwf_ifs025'] },
-        { id: 'aifs',  name: '歐洲AI', res: '28km',     hi: false, ai: true,  rainShort: false, mult: 0.0,  tempMult: 1.25, midMult: 1.20, tries: ['ecmwf_aifs025', 'ecmwf_aifs025_single'] },
-        { id: 'ukmo',  name: '英國',   res: '10km',    hi: false, ai: false, rainShort: true,  mult: 1.10, tempMult: 1.05, midMult: 1.05, tries: ['ukmo_global_deterministic_10km', 'ukmo_seamless', 'gem_seamless'] },
-        { id: 'icon',  name: '德國',   res: '11km',    hi: false, ai: false, rainShort: true,  mult: 1.05, tempMult: 1.05, midMult: 1.00, tries: ['icon_seamless', 'icon_global'] },
-        { id: 'gfs',   name: '美國',   res: '13km',    hi: false, ai: false, rainShort: true,  mult: 0.85, tempMult: 0.95, midMult: 0.95, tries: ['gfs_seamless', 'gfs_global'] }
+        { id: 'jma',   name: '日本',   res: '5km',     hi: true,  ai: false, rainShort: true,  mult: 1.55, tempMult: 1.20, midMult: 0.72, longTempMult: 0.85, tries: ['jma_seamless', 'jma_msm'] },
+        { id: 'ecmwf', name: '歐洲',   res: '9km',     hi: true,  ai: false, rainShort: true,  mult: 1.35, tempMult: 1.30, midMult: 1.45, longTempMult: 1.40, tries: ['ecmwf_ifs', 'ecmwf_ifs025'] },
+        { id: 'aifs',  name: '歐洲AI', res: '28km',    hi: false, ai: true,  rainShort: false, mult: 0.0,  tempMult: 1.25, midMult: 1.55, longTempMult: 1.45, tries: ['ecmwf_aifs025', 'ecmwf_aifs025_single'] },
+        { id: 'ukmo',  name: '英國',   res: '10km',    hi: false, ai: false, rainShort: true,  mult: 1.10, tempMult: 1.05, midMult: 1.05, longTempMult: 1.05, tries: ['ukmo_global_deterministic_10km', 'ukmo_seamless', 'gem_seamless'] },
+        { id: 'icon',  name: '德國',   res: '11km',    hi: false, ai: false, rainShort: true,  mult: 1.05, tempMult: 1.05, midMult: 1.00, longTempMult: 1.00, tries: ['icon_seamless', 'icon_global'] },
+        { id: 'gfs',   name: '美國',   res: '13km',    hi: false, ai: false, rainShort: true,  mult: 0.85, tempMult: 0.95, midMult: 0.90, longTempMult: 0.95, tries: ['gfs_seamless', 'gfs_global'] }
       ];
 
       const CWA_3D = { '新北市': 'F-D0047-069', '臺北市': 'F-D0047-061', '台北市': 'F-D0047-061', '桃園市': 'F-D0047-005', '基隆市': 'F-D0047-049' };
@@ -1776,7 +1790,7 @@
       const savedLastId = getStr(K_LAST_CITY);
       let activeId = cities.some(c => c.id === savedLastId) ? savedLastId : 'sanxia';
       let autoLocatedCityId = null, userManualCity = false;
-      let hubTab = 'models', radarSub = 'windy', radarResetSeq = 0, previewFog = null;
+      let hubTab = 'models', radarSub = 'windy', learnSub = 'short', radarResetSeq = 0, previewFog = null;
       let wxCache = {}, cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' };
       let fc3Cache = {}, fc7Cache = {}, prefRoute = null, radarCorridor = false, lastGps = null, lastRefreshTs = 0, resetArmed = false;
       let cloudRadar = null, cloudWeights = null, liveWarnings = {}, currentActiveWarns = [], aqiCache = {}, currentAqi = null;
@@ -2121,6 +2135,17 @@
         if (!ts || !ts.total || ts.total < 0.05) return null;
         return { total: ts.total, bias: ts.biasSum / ts.total, mae: ts.absErrSum / ts.total };
       }
+      function getLongScore(cid, mid) {
+        const cCity = cloudWeights && cloudWeights.cities && cloudWeights.cities[cid];
+        const ls = cCity && cCity.longScores && cCity.longScores[mid];
+        return ls ? { hits: ls.hits || 0, total: ls.total || 0 } : { hits: 0, total: 0 };
+      }
+      function getLongTempStats(cid, mid) {
+        const cCity = cloudWeights && cloudWeights.cities && cloudWeights.cities[cid];
+        const ts = cCity && cCity.longTempScores && cCity.longTempScores[mid];
+        if (!ts || !ts.total || ts.total < 0.05) return null;
+        return { total: ts.total, bias: ts.biasSum / ts.total, mae: ts.absErrSum / ts.total };
+      }
       function getCombinedScore(cid, mid) {
         const loc = getLearn(cid).scores[mid] || { hits: 0, total: 0 };
         const cCity = cloudWeights && cloudWeights.cities && cloudWeights.cities[cid];
@@ -2133,18 +2158,36 @@
           const base = (d && d.tempMult) || 1.0;
           const ts = getCloudTempStats(cid, mid);
           if (ts && ts.total >= 3.0) {
-            /* 氣溫誤差 (MAE) 越低的模型，在共識溫度佔比越重（平滑限幅 0.65x~1.45x） */
+            /* 短線氣溫 MAE 越低佔比越重（平滑限幅 0.65x~1.45x） */
             const tMult = Math.max(0.65, Math.min(1.45, 2.2 / (ts.mae + 1.1)));
             return base * tMult;
           }
           return base;
         }
+        if (mode === 'tempLong') {
+          const base = (d && (d.longTempMult || d.tempMult)) || 1.0;
+          const ts = getLongTempStats(cid, mid);
+          if (ts && ts.total >= 2.0) {
+            const blend = Math.min(1.0, ts.total / 12.0);
+            const tMult = Math.max(0.68, Math.min(1.42, 2.5 / (ts.mae + 1.25)));
+            return base * (1 - blend + blend * tMult);
+          }
+          return base;
+        }
+        if (mode === 'rainMid') {
+          /* 長線（Day 3–7）徹底與短線脫鉤：以物理先驗保底，隨長線 3d/5d 考卷累積漸進混入實測成績，並設安全上下限 */
+          const prior = (d && d.midMult) || 1.0;
+          const ls = getLongScore(cid, mid);
+          if (ls.total <= 0.05) return prior;
+          const emp = Math.max(0.62, Math.min(1.48, 0.55 + ((ls.hits + 2.5) / (ls.total + 5.0)) * 0.95));
+          const blend = Math.min(1.0, ls.total / 15.0);
+          return Math.max(0.45, Math.min(2.20, prior * (1 - blend + blend * emp)));
+        }
         const s = getCombinedScore(cid, mid);
         let lw = 1.0;
         if (s.total > 0.05) lw = Math.max(0.55, Math.min(1.65, 0.5 + ((s.hits + 1.5) / (s.total + 3.0)) * 1.15));
         if (!d) return lw;
-        if (mode === true || mode === 'rainShort') return lw * (d.mult || 1.0);
-        return lw * (d.midMult || 1.0);
+        return lw * (d.mult || 1.0);
       }
       const inCooldown = cid => { const l = getLearn(cid).last; return !!(l && (Date.now() - l.ts) < COOLDOWN); };
 
@@ -2257,7 +2300,7 @@
         const ctrl = extCtrl || new AbortController();
         const t = setTimeout(() => ctrl.abort(), ms || 10000);
         try {
-          const r = await fetch(url, { signal: ctrl.signal });
+          const r = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
           if (!r.ok) { const e = new Error('HTTP ' + r.status); e.httpStatus = r.status; throw e; }
           return await r.json();
         } finally { clearTimeout(t); }
@@ -2321,8 +2364,12 @@
           const pos = extWgs(st); if (!pos) return;
           const re = st.RainfallElement || {};
           const p10 = pRain(re.Past10Min && re.Past10Min.Precipitation), p1h = pRain(re.Past1hr && re.Past1hr.Precipitation);
+          const p3h = pRain(re.Past3hr && re.Past3hr.Precipitation), pDay = pRain(re.Now && re.Now.Precipitation);
           if (p10 === null && p1h === null) return;
-          out.push({ name: st.StationName || '測站', obs: (st.ObsTime && st.ObsTime.DateTime) || '', lat: pos.lat, lon: pos.lon, p10: p10 || 0, p1h: p1h || 0 });
+          out.push({
+            name: st.StationName || '測站', obs: (st.ObsTime && st.ObsTime.DateTime) || '',
+            lat: pos.lat, lon: pos.lon, p10: p10 || 0, p1h: p1h || 0, p3h: p3h || 0, pDay: pDay || 0
+          });
         });
         return out;
       }
@@ -2521,11 +2568,13 @@
         const use = picked.length ? picked : top3;
         if (!use.length) { cwaSumCache[cKey] = null; return null; }
 
-        let max10 = 0, max1h = 0, wetStName = '';
+        let max10 = 0, max1h = 0, max3h = 0, maxDay = 0, wetStName = '';
         for (let i = 0; i < use.length; i++) {
           const s = use[i].st;
           if (s.p10 > max10) { max10 = s.p10; wetStName = s.name; }
           if (s.p1h > max1h) max1h = s.p1h;
+          if ((s.p3h || 0) > max3h) max3h = s.p3h || 0;
+          if ((s.pDay || 0) > maxDay) maxDay = s.pDay || 0;
         }
         let nWx = null, bestWxDist = 12.001;
         for (let i = 0; i < cwaCache.wx.length; i++) {
@@ -2549,7 +2598,7 @@
           intensity = 'recent';
         }
         const res = {
-          status: status, intensity: intensity, max10: max10, max1h: max1h,
+          status: status, intensity: intensity, max10: max10, max1h: max1h, max3h: max3h, maxDay: maxDay,
           wetStName: wetStName || use[0].st.name, wxReportsRain: wxReportsRain, wxReportsStorm: wxReportsStorm,
           obs: (use[0].st.obs || '').slice(11, 16), stations: use, nearestWx: nWx
         };
@@ -2803,7 +2852,7 @@
             const mms = m.daily.precipitation_sum ? (m.daily.precipitation_sum[di] || 0) : 0;
             const cd = m.daily.weather_code ? m.daily.weather_code[di] : 3;
             const st = detectDailyState(mms, cd);
-            const tw = m.id === 'aux' ? 1 : modelWeight(cid, m.id, 'temp');
+            const tw = m.id === 'aux' ? 1 : modelWeight(cid, m.id, i <= 1 ? 'temp' : 'tempLong');
             dtw += tw; mnS += lo * tw; mxS += hi * tw;
             if ((i > 1) || useRainMs.includes(m)) {
               const w = m.id === 'aux' ? 1 : modelWeight(cid, m.id, i <= 1 ? 'rainShort' : 'rainMid');
@@ -2960,7 +3009,7 @@
         }
         const items = cities.map(c => {
           const isAct = c.id === activeId;
-          let ct = null, isWet = false;
+          let ct = null, isWet = false, isRec = false;
           if (!isAct) {
             const ccwa = getCwaSummary(c);
             const cb = wxCache[c.id], cc = cb ? computeConsensus(cb) : null;
@@ -2968,22 +3017,24 @@
             if (ccwa && ccwa.nearestWx) {
               ct = Math.round(ccwa.nearestWx.st.temp);
               isWet = ccwa.status === 'wet' || ccwa.status === 'drizzle' || !!(cc && cc.isRain);
+              isRec = !isWet && (ccwa.status === 'recent' || (ccwa.max3h || 0) >= 1.0);
             } else if (cc) {
               ct = cc.temp;
               isWet = cc.isRain;
             }
           }
-          return { c: c, isAct: isAct, ct: ct, isWet: isWet, gps: autoLocatedCityId === c.id };
+          return { c: c, isAct: isAct, ct: ct, isWet: isWet, isRec: isRec, gps: autoLocatedCityId === c.id };
         });
 
-        const sig = items.map(x => x.c.id + ':' + x.c.name + ':' + (x.isAct ? 1 : 0) + ':' + (x.ct !== null ? x.ct : '') + ':' + (x.isWet ? 1 : 0) + ':' + (x.gps ? 1 : 0) + ':' + (x.c.pinned ? 1 : 0)).join('|');
+        const sig = items.map(x => x.c.id + ':' + x.c.name + ':' + (x.isAct ? 1 : 0) + ':' + (x.ct !== null ? x.ct : '') + ':' + (x.isWet ? 1 : 0) + ':' + (x.isRec ? 1 : 0) + ':' + (x.gps ? 1 : 0) + ':' + (x.c.pinned ? 1 : 0)).join('|');
         document.getElementById('gpsBanner').classList.toggle('hidden', activeId !== 'loc_current' || !lastGps);
         if (sig === lastTabsSig) return;
         lastTabsSig = sig;
 
         Array.from(tabsEl.querySelectorAll('.ctab')).forEach(el => el.remove());
         const fragHtml = items.map(x => {
-          const metaHtml = x.ct !== null ? ('<span class="ctab-meta">' + (x.isWet ? '<i class="ctab-rain-dot"></i>' : '') + x.ct + '°</span>') : '';
+          const dotHtml = x.isWet ? '<i class="ctab-rain-dot"></i>' : (x.isRec ? '<i class="ctab-rain-dot recent"></i>' : '');
+          const metaHtml = x.ct !== null ? ('<span class="ctab-meta">' + dotHtml + x.ct + '°</span>') : '';
           const gpsBadge = x.gps ? '<span class="ctab-gps-ico" aria-label="目前所在">' + sw(11, '<path d="M12 2L19 21l-7-4-7 4 7-19z" fill="currentColor" stroke="none"/>') + '</span>' : '';
           return '<button class="ctab' + (x.isAct ? ' active' : '') + (x.isWet ? ' wet' : '') + '" data-city="' + x.c.id + '" type="button">' +
             gpsBadge + '<span>' + esc(x.c.name) + '</span>' + metaHtml + (x.c.pinned ? '' : '<span class="del-x" data-del="' + x.c.id + '">✕</span>') + '</button>';
@@ -3032,9 +3083,10 @@
         document.getElementById('paneLearn').classList.toggle('hidden', hubTab !== 'learn');
 
         const hs = document.getElementById('hubSummary');
-        if (hubTab === 'models') hs.textContent = cons.rCnt + '/' + cons.tot + ' 物理看雨 · AI 僅校溫';
+        const longCnt = (lastHubCtx && lastHubCtx.cloudLongCnt) || 0;
+        if (hubTab === 'models') hs.textContent = cons.rCnt + '/' + cons.tot + ' 物理看雨 · 長線 AI 主力';
         else if (hubTab === 'radar') hs.textContent = radarSub === 'windy' ? 'Windy 即時動態回波' : '氣象署官方雷達全圖';
-        else hs.textContent = '雨 ' + totLrn + ' 筆' + (cloudTempCnt > 0 ? (' · 溫 ' + cloudTempCnt + ' 筆') : '');
+        else hs.textContent = '短 ' + totLrn + ' · 長 ' + longCnt + (cloudTempCnt > 0 ? (' · 溫 ' + cloudTempCnt) : '');
 
         if (hubTab !== 'radar') { unloadWindyRadar(); return; }
         document.querySelectorAll('#rsubPills .rsub-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-rsub') === radarSub));
@@ -3079,27 +3131,34 @@
         }
       }
 
-      /* 懶載入＋髒檢查渲染學習修正頁（未切到「學習修正」分頁時 0 DOM 寫入、0 日誌排序，大幅加速冷啟動） */
+      /* 懶載入＋髒檢查渲染學習修正頁（支援短線 3-6h 與長線 3-5天雙榜切換） */
       function renderLearnPane(ctx) {
         if (!ctx || hubTab !== 'learn') return;
         const city = ctx.city, rec = ctx.rec, cWCity = ctx.cWCity, hasK = ctx.hasK, isDay = ctx.isDay;
         const cloudAutoCnt = (cWCity && cWCity.autoCount) || 0;
         const cloudTempCnt = (cWCity && cWCity.tempCount) || 0;
+        const cloudLongCnt = (cWCity && cWCity.longCount) || 0;
+        const cloudLongTempCnt = (cWCity && cWCity.longTempCount) || 0;
         const cldPend = (cWCity && cWCity.pendingCount) || 0;
+        const cldLongPend = (cWCity && cWCity.longPendingCount) || 0;
         const aCh = inCooldown(city.id) && rec.last ? rec.last.choice : null;
-        const lKey = city.id + '|' + learnRev + '|' + (hasK ? 1 : 0) + '|' + (autoEnabled ? 1 : 0) + '|' + (isDay ? 1 : 0) + '|' + (aCh || '') + '|' + cloudAutoCnt + '|' + cloudTempCnt + '|' + cldPend + '|' + snaps.length;
+        const lKey = city.id + '|' + learnSub + '|' + learnRev + '|' + (hasK ? 1 : 0) + '|' + (autoEnabled ? 1 : 0) + '|' + (isDay ? 1 : 0) + '|' + (aCh || '') + '|' + cloudAutoCnt + '|' + cloudTempCnt + '|' + cloudLongCnt + '|' + cloudLongTempCnt + '|' + cldPend + '|' + cldLongPend + '|' + snaps.length;
         if (lKey === lastLearnKey) return;
         lastLearnKey = lKey;
+
+        document.querySelectorAll('#lsubPills .rsub-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lsub') === learnSub));
+        const subMeta = document.getElementById('learnSubMeta');
+        if (subMeta) subMeta.textContent = learnSub === 'long' ? ('Day 3–7 權重 · 已改 ' + cloudLongCnt + ' 張') : ('今明兩天權重 · 已改 ' + cloudAutoCnt + ' 張');
 
         const pend = isCloudManagedCity(city.id) ? [] : snaps.filter(s => s && !s.graded && s.cityId === city.id && Date.now() <= s.targetMs + 110 * 60000);
         const ar = document.getElementById('autoRow'), atBtn = document.getElementById('btnAutoToggle');
         if (!hasK) {
           ar.classList.add('off'); document.getElementById('autoT1').textContent = '自動對帳：需設定氣象署';
-          document.getElementById('autoT2').textContent = '綁定免費授權碼後自動批改 3h/6h 預報';
+          document.getElementById('autoT2').textContent = '綁定免費授權碼後自動批改短線與長線預報';
           atBtn.textContent = '去設定'; atBtn.className = 'pill-switch off';
         } else if (autoEnabled) {
-          ar.classList.remove('off'); document.getElementById('autoT1').textContent = '雙軌延遲對帳：自動運作中';
-          document.getElementById('autoT2').textContent = '降雨 ' + cloudAutoCnt + ' 筆 · 氣溫 ' + cloudTempCnt + ' 筆' + (rec.manualCount ? (' · 手動 ' + rec.manualCount) : '') + ' · 待批 ' + (pend.length + cldPend) + ' 張';
+          ar.classList.remove('off'); document.getElementById('autoT1').textContent = '長短雙軌延遲對帳：自動運作中';
+          document.getElementById('autoT2').textContent = '短雨 ' + cloudAutoCnt + ' · 短溫 ' + cloudTempCnt + ' · 長線 ' + cloudLongCnt + ' · 待批 ' + (pend.length + cldPend + cldLongPend) + ' 張';
           atBtn.textContent = '開啟中'; atBtn.className = 'pill-switch';
         } else {
           ar.classList.add('off'); document.getElementById('autoT1').textContent = '延遲對帳學習：已暫停';
@@ -3112,10 +3171,34 @@
           btn.classList.toggle('selected', sel);
           btn.innerHTML = wxIcon(fbMeta[i][1], 14) + '<span>' + fbMeta[i][2] + (sel ? ' ✓' : '') + '</span>';
         });
+
+        if (learnSub === 'long') {
+          document.getElementById('learnList').innerHTML = MODELS.map(m => {
+            const ls = getLongScore(city.id, m.id);
+            const hasLong = ls.total > 0.05;
+            const pct = hasLong ? Math.round((ls.hits / ls.total) * 100) : Math.min(92, Math.max(36, Math.round((m.midMult / 1.65) * 100)));
+            const wTxt = modelWeight(city.id, m.id, 'rainMid').toFixed(2) + 'x';
+            const ts = getLongTempStats(city.id, m.id);
+            let tTxt = '溫待測', tCol = 'var(--t3)';
+            if (ts && ts.total >= 1.5) {
+              const absB = Math.abs(ts.bias);
+              if (absB < 0.45) { tTxt = '溫±' + ts.mae.toFixed(1) + '°'; tCol = 'var(--tokiwa)'; }
+              else { tTxt = (ts.bias > 0 ? '暖+' : '冷') + ts.bias.toFixed(1) + '°'; tCol = ts.bias > 0 ? 'var(--yamabuki)' : 'var(--ai)'; }
+            }
+            return '<div class="learn-row"><span>' + m.name + ' ' + m.res + '</span><div class="lbar-bg"><div class="lbar-fg" style="width:' + pct + '%"></div></div><span style="text-align:right;font-weight:700">' + (hasLong ? pct + '%' : '先驗') + '</span><span style="text-align:right;color:var(--t2);font-weight:700">' + wTxt + '</span><span style="text-align:right;color:' + tCol + ';font-weight:600">' + tTxt + '</span></div>';
+          }).join('');
+
+          const lLogs = (cWCity && Array.isArray(cWCity.longLogs)) ? cWCity.longLogs.slice(0, 6) : [];
+          document.getElementById('learnLogs').innerHTML = lLogs.length
+            ? ('<div style="font-weight:700;color:#ffffff;margin-bottom:4px">長線 3天／5天對帳紀錄（✓命中 △微偏 ✗誤判）</div>' + lLogs.map(x => '<div>' + esc(x.text) + '</div>').join(''))
+            : 'Day 3–7 已優先套用歐洲 AI／歐洲高權重基準；雲端每日自動存 3 天、5 天長線考卷，滿 3 天後開始批改並漸進混入實測成績（目前待批 ' + cldLongPend + ' 張）。';
+          return;
+        }
+
         document.getElementById('learnList').innerHTML = MODELS.map(m => {
           const s = getCombinedScore(city.id, m.id);
           const pct = s.total > 0.05 ? Math.round((s.hits / s.total) * 100) : 50;
-          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '溫/中期';
+          const wTxt = m.rainShort ? (modelWeight(city.id, m.id, 'rainShort').toFixed(2) + 'x') : '長線主力';
           const ts = getCloudTempStats(city.id, m.id);
           let tTxt = '溫待測', tCol = 'var(--t3)';
           if (ts && ts.total >= 1.5) {
@@ -3150,7 +3233,7 @@
           mergedLogs.push(x);
         });
         document.getElementById('learnLogs').innerHTML = mergedLogs.length
-          ? ('<div style="font-weight:700;color:#ffffff;margin-bottom:4px">最近自動對帳紀錄（✓命中 △微偏 ✗誤判）</div>' + mergedLogs.map(x => '<div>' + esc(x.text) + '</div>').join(''))
+          ? ('<div style="font-weight:700;color:#ffffff;margin-bottom:4px">短線 3h／6h 對帳紀錄（✓命中 △微偏 ✗誤判）</div>' + mergedLogs.map(x => '<div>' + esc(x.text) + '</div>').join(''))
           : '雲端每小時自動批改 3h／6h 降雨命中與氣溫誤差。';
       }
 
@@ -3282,7 +3365,7 @@
         } else aqEl.className = 'aqi-pill hidden';
 
         /* 4. 實測來源 + 同步城市膠囊 */
-        const isStale = (Date.now() - b.ts) > 20 * 60000;
+        const isStale = ((Date.now() - b.ts) > 20 * 60000) || (cwaCache.ok && (Date.now() - cwaCache.ts) > 20 * 60000);
         const srcEl = document.getElementById('heroSrc');
         if (cwa) {
           const stName = wx ? wx.name : cwa.stations[0].st.name;
@@ -3405,6 +3488,7 @@
         }
 
         const subNotes = [];
+        if (cwa && cwa.status === 'dry' && (cwa.max3h || 0) >= 1.0) subNotes.push('近 3 小時曾有降雨（' + cwa.max3h.toFixed(1) + ' mm），路面仍可能濕滑');
         if (tempDrop8 >= 4 && minHr8) subNotes.push(dropPeriodName(minHr8) + '驟降至 ' + minTemp8 + '° · 記得多帶外套');
         if (gustBft >= 6 && (dType === 'rain' || dType === 'danger' || dType === 'warn')) subNotes.push('陣風 ' + gustBft + ' 級易開花，改穿雨衣更佳');
 
@@ -3544,12 +3628,15 @@
         const stEl = document.getElementById('stGrid');
         const hasStations = !!(cwa && cwa.stations && cwa.stations.length);
         stEl.classList.toggle('hidden', !hasStations);
-        const stKey = hasStations ? (city.id + '|' + cwaCache.ts + '|' + cwa.stations.map(x => x.st.name + x.st.p10 + ':' + x.st.p1h).join(',')) : 'empty';
+        const showDayRow = hasStations && cwa.stations.some(x => (x.st.pDay || 0) >= 0.5);
+        const stKey = hasStations ? (city.id + '|' + cwaCache.ts + '|' + cwa.stations.map(x => x.st.name + x.st.p10 + ':' + x.st.p1h + ':' + (x.st.p3h || 0) + ':' + (x.st.pDay || 0)).join(',')) : 'empty';
         if (stKey !== lastStKey) {
           lastStKey = stKey;
           stEl.innerHTML = hasStations ? cwa.stations.map(x => {
-            const s = x.st, w = s.p10 >= 0.5, r = !w && (s.p10 > 0 || s.p1h >= 0.5);
-            return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub">10分 · 1h ' + s.p1h.toFixed(1) + '</div></div>';
+            const s = x.st, p3 = s.p3h || 0, pD = s.pDay || 0;
+            const w = s.p10 >= 0.5, r = !w && (s.p10 > 0 || s.p1h >= 0.5), r3 = !w && !r && p3 >= 0.5;
+            const dayHtml = showDayRow ? ('<div class="st-sub2' + (pD >= 0.5 ? ' has-rain' : '') + '">今日 ' + pD.toFixed(1) + ' mm</div>') : '';
+            return '<div class="st-cell' + (w ? ' wet' : '') + '"><div class="st-name">' + esc(s.name) + '</div><div class="st-dist">' + x.dist.toFixed(1) + ' km</div><div class="st-10m' + (w ? ' wet' : (r ? ' recent' : '')) + '">' + s.p10.toFixed(1) + ' mm</div><div class="st-sub' + (r3 ? ' recent' : '') + '">1h ' + s.p1h.toFixed(1) + ' · 3h ' + p3.toFixed(1) + '</div>' + dayHtml + '</div>';
           }).join('') : '';
         }
 
@@ -3572,10 +3659,11 @@
         const cWCity = cloudWeights && cloudWeights.cities && cloudWeights.cities[city.id];
         const cloudAutoCnt = (cWCity && cWCity.autoCount) || 0;
         const cloudTempCnt = (cWCity && cWCity.tempCount) || 0;
+        const cloudLongCnt = (cWCity && cWCity.longCount) || 0;
         const totLrn = rec.manualCount + (isCloudManagedCity(city.id) ? cloudAutoCnt : (rec.autoCount + cloudAutoCnt));
-        document.getElementById('learnLineTxt').innerHTML = '雲端雙軌學習：<strong>雨 ' + totLrn + ' 筆</strong>' + (cloudTempCnt > 0 ? (' · 溫 ' + cloudTempCnt + ' 筆') : '（24h 運作中）');
+        document.getElementById('learnLineTxt').innerHTML = '長短雙軌學習：<strong>短雨 ' + totLrn + '</strong>' + (cloudLongCnt > 0 ? (' · <strong>長線 ' + cloudLongCnt + '</strong>') : ' · 長線先驗') + (cloudTempCnt > 0 ? (' · 溫 ' + cloudTempCnt) : '');
 
-        lastHubCtx = { city: city, cons: cons, totLrn: totLrn, cloudTempCnt: cloudTempCnt, hasK: hasK, isDay: isDay, cWCity: cWCity, rec: rec };
+        lastHubCtx = { city: city, cons: cons, totLrn: totLrn, cloudTempCnt: cloudTempCnt, cloudLongCnt: cloudLongCnt, hasK: hasK, isDay: isDay, cWCity: cWCity, rec: rec };
         renderHubStage(city, cons, totLrn, cloudTempCnt);
         if (hubTab === 'learn') renderLearnPane(lastHubCtx);
 
@@ -3624,7 +3712,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v57 實景雨幕精修版</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v58 長短雙軌版</span>' +
           '<button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3694,6 +3782,11 @@
       document.getElementById('rsubPills').addEventListener('click', e => {
         const b = e.target.closest('[data-rsub]'); if (!b) return;
         radarSub = b.getAttribute('data-rsub');
+        renderHubOnly();
+      });
+      document.getElementById('lsubPills').addEventListener('click', e => {
+        const b = e.target.closest('[data-lsub]'); if (!b) return;
+        learnSub = b.getAttribute('data-lsub');
         renderHubOnly();
       });
       document.getElementById('btnRadarMode').addEventListener('click', () => { radarCorridor = !radarCorridor; renderHubOnly(); });

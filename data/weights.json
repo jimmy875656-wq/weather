@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T11:06:21+08:00",
+  "updated_at": "2026-12-24T11:58:54+08:00",
   "last_snapshot_hour": "2026-12-23T18:00",
   "cities": {
     "sanxia": {
@@ -75,7 +75,8 @@
         "2026-12-24T07": 1798068534711,
         "2026-12-24T08": 1798074772267,
         "2026-12-24T09": 1798078482793,
-        "2026-12-24T10": 1798081581467
+        "2026-12-24T10": 1798081581467,
+        "2026-12-24T11": 1798084734833
       },
       "logs": [
         {
@@ -111,40 +112,40 @@
           "text": "[雲端] 12/20 14:00（6h前）實測 1.5mm → 日✓ 歐✓ 英✓ 德✓ 美✓"
         }
       ],
-      "pendingCount": 10,
+      "pendingCount": 9,
       "tempScores": {
         "jma": {
-          "biasSum": -20.427,
-          "absErrSum": 24.3547,
-          "total": 20.9707
+          "biasSum": -22.0142,
+          "absErrSum": 25.8241,
+          "total": 21.3416
         },
         "ecmwf": {
-          "biasSum": -22.7874,
-          "absErrSum": 32.3626,
-          "total": 20.9707
+          "biasSum": -20.2038,
+          "absErrSum": 33.2917,
+          "total": 21.3416
         },
         "ukmo": {
-          "biasSum": -18.8759,
-          "absErrSum": 24.0119,
-          "total": 20.9707
+          "biasSum": -18.1096,
+          "absErrSum": 23.4915,
+          "total": 21.3416
         },
         "icon": {
-          "biasSum": -14.5268,
-          "absErrSum": 21.1261,
-          "total": 20.9707
+          "biasSum": -14.491,
+          "absErrSum": 20.8923,
+          "total": 21.3416
         },
         "gfs": {
-          "biasSum": -23.1179,
-          "absErrSum": 28.0773,
-          "total": 20.9707
+          "biasSum": -21.5244,
+          "absErrSum": 28.135,
+          "total": 21.3416
         },
         "aifs": {
-          "biasSum": -0.0039,
-          "absErrSum": 0.0039,
-          "total": 0.0355
+          "biasSum": -0.0038,
+          "absErrSum": 0.0038,
+          "total": 0.0344
         }
       },
-      "tempCount": 93,
+      "tempCount": 94,
       "tempGradedTargets": {
         "2026-12-21T18:00": 1797852564932,
         "2026-12-21T19:00": 1797852564932,
@@ -329,7 +330,8 @@
         "2026-12-24T07": 1798068534711,
         "2026-12-24T08": 1798074772267,
         "2026-12-24T09": 1798078482793,
-        "2026-12-24T10": 1798081581467
+        "2026-12-24T10": 1798081581467,
+        "2026-12-24T11": 1798084734833
       },
       "logs": [
         {
@@ -365,32 +367,32 @@
           "text": "[雲端] 12/20 13:00（6h前）實測 2.0mm → 日✓ 歐✓ 英✓ 德✓ 美✓"
         }
       ],
-      "pendingCount": 10,
+      "pendingCount": 9,
       "tempScores": {
         "jma": {
-          "biasSum": -22.1538,
-          "absErrSum": 24.3625,
-          "total": 20.9707
+          "biasSum": -23.2892,
+          "absErrSum": 25.4316,
+          "total": 21.3416
         },
         "ecmwf": {
-          "biasSum": -23.6971,
-          "absErrSum": 30.2858,
-          "total": 20.9707
+          "biasSum": -21.8862,
+          "absErrSum": 30.4772,
+          "total": 21.3416
         },
         "ukmo": {
-          "biasSum": -27.9163,
-          "absErrSum": 28.0549,
-          "total": 20.9707
+          "biasSum": -28.0788,
+          "absErrSum": 28.2133,
+          "total": 21.3416
         },
         "icon": {
-          "biasSum": -19.4532,
-          "absErrSum": 21.181,
-          "total": 20.9707
+          "biasSum": -19.2696,
+          "absErrSum": 20.9456,
+          "total": 21.3416
         },
         "gfs": {
-          "biasSum": -34.061,
-          "absErrSum": 35.5732,
-          "total": 20.9707
+          "biasSum": -32.6392,
+          "absErrSum": 34.906,
+          "total": 21.3416
         },
         "aifs": {
           "biasSum": 0.0,
@@ -398,7 +400,7 @@
           "total": 0.0
         }
       },
-      "tempCount": 93,
+      "tempCount": 94,
       "tempGradedTargets": {
         "2026-12-21T18:00": 1797852564932,
         "2026-12-21T19:00": 1797852564932,

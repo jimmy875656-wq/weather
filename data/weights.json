@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T19:28:16+08:00",
+  "updated_at": "2026-12-24T20:11:52+08:00",
   "last_snapshot_hour": "2026-12-23T18:00",
   "cities": {
     "sanxia": {
@@ -120,7 +120,7 @@
           "text": "[雲端] 12/20 15:00（6h前）實測 0.5mm → 日✓ 歐✓ 英✓ 德✓ 美✓"
         }
       ],
-      "pendingCount": 7,
+      "pendingCount": 9,
       "tempScores": {
         "jma": {
           "biasSum": -35.8412,
@@ -383,7 +383,7 @@
           "text": "[雲端] 12/20 14:00（6h前）實測 2.0mm → 日✓ 歐✓ 英✓ 德✓ 美✓"
         }
       ],
-      "pendingCount": 7,
+      "pendingCount": 9,
       "tempScores": {
         "jma": {
           "biasSum": -32.082,

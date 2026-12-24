@@ -271,7 +271,9 @@
       display: flex;
       align-items: center;
       gap: 2px;
+      border-radius: var(--r-pill);
       overflow-x: auto;
+      overflow-y: hidden;
       scrollbar-width: none;
     }
     .city-tabs::-webkit-scrollbar { display: none; }
@@ -2996,6 +2998,27 @@
       function relTime(ts) { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? '剛剛' : (m < 60 ? (m + '分前') : fmt24(ts)); }
 
       let prevActiveCityId = null;
+      function ensureActiveTabVisible(smooth) {
+        const tabsEl = document.getElementById('cityTabs');
+        const actBtn = tabsEl && tabsEl.querySelector('.ctab.active');
+        if (!tabsEl || !actBtn) return;
+        const maxScroll = Math.max(0, tabsEl.scrollWidth - tabsEl.clientWidth);
+        if (maxScroll <= 1) return;
+        const leftEdge = actBtn.offsetLeft;
+        const rightEdge = leftEdge + actBtn.offsetWidth;
+        const viewLeft = tabsEl.scrollLeft;
+        const viewRight = viewLeft + tabsEl.clientWidth;
+        if (smooth || leftEdge < viewLeft + 2 || rightEdge > viewRight - 2) {
+          const target = Math.max(0, Math.min(maxScroll, leftEdge - (tabsEl.clientWidth - actBtn.offsetWidth) / 2));
+          if (Math.abs(tabsEl.scrollLeft - target) >= 1) {
+            if (smooth && typeof tabsEl.scrollTo === 'function') {
+              tabsEl.scrollTo({ left: target, behavior: 'smooth' });
+            } else {
+              tabsEl.scrollLeft = target;
+            }
+          }
+        }
+      }
       function syncCityLens(animateMorph) {
         const tabsEl = document.getElementById('cityTabs');
         const lensEl = document.getElementById('cityLens');
@@ -3012,7 +3035,7 @@
         if (!lensEl.classList.contains('ready')) requestAnimationFrame(() => lensEl.classList.add('ready'));
       }
 
-      function renderTabs() {
+      function renderTabs(forceScroll) {
         const tabsEl = document.getElementById('cityTabs');
         let lensEl = document.getElementById('cityLens');
         if (!lensEl) {
@@ -3043,9 +3066,13 @@
 
         const sig = items.map(x => x.c.id + ':' + x.c.name + ':' + (x.isAct ? 1 : 0) + ':' + (x.ct !== null ? x.ct : '') + ':' + (x.isWet ? 1 : 0) + ':' + (x.isRec ? 1 : 0) + ':' + (x.gps ? 1 : 0) + ':' + (x.c.pinned ? 1 : 0)).join('|');
         document.getElementById('gpsBanner').classList.toggle('hidden', activeId !== 'loc_current' || !lastGps);
-        if (sig === lastTabsSig) return;
+        if (sig === lastTabsSig) {
+          if (forceScroll) requestAnimationFrame(() => ensureActiveTabVisible(true));
+          return;
+        }
         lastTabsSig = sig;
 
+        const prevScroll = tabsEl.scrollLeft;
         Array.from(tabsEl.querySelectorAll('.ctab')).forEach(el => el.remove());
         const fragHtml = items.map(x => {
           const dotHtml = x.isWet ? '<i class="ctab-rain-dot"></i>' : (x.isRec ? '<i class="ctab-rain-dot recent"></i>' : '');
@@ -3055,9 +3082,13 @@
             gpsBadge + '<span>' + esc(x.c.name) + '</span>' + metaHtml + (x.c.pinned ? '' : '<span class="del-x" data-del="' + x.c.id + '">✕</span>') + '</button>';
         }).join('');
         tabsEl.insertAdjacentHTML('beforeend', fragHtml);
+        tabsEl.scrollLeft = prevScroll;
         const switched = prevActiveCityId !== null && prevActiveCityId !== activeId;
         prevActiveCityId = activeId;
-        requestAnimationFrame(() => syncCityLens(switched));
+        requestAnimationFrame(() => {
+          syncCityLens(switched);
+          ensureActiveTabVisible(switched || !!forceScroll);
+        });
       }
 
       function buildAnchoredHourly(cons, cwa) {
@@ -3727,7 +3758,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v58.1 長短雙軌精修版</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v58.2 膠囊視角對齊版</span>' +
           '<button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3755,7 +3786,7 @@
         if (isManual) userManualCity = true;
         activeId = id;
         if (id && id !== 'loc_current') setStr(K_LAST_CITY, id);
-        renderTabs();
+        renderTabs(true);
         const cur = cities.find(c => c.id === activeId) || cities[0];
         fetchAqi(cur, false);
         if (getCwaKey()) fetchCwaForecasts(cur, false);
@@ -3895,7 +3926,7 @@
         activeId = 'loc_current';
         delete wxCache.loc_current;
         document.getElementById('gpsBannerTxt').textContent = '目前自動定位在「' + lb + '」，要釘選成常用點嗎？';
-        renderTabs();
+        renderTabs(true);
         if (changed || isResume) toast('已自動定位至目前所在：' + lb);
         loadAll(true);
       }
@@ -3919,7 +3950,7 @@
         autoLocatedCityId = 'loc_current';
         activeId = 'loc_current'; delete wxCache.loc_current;
         document.getElementById('gpsBannerTxt').textContent = '目前定位「' + lb + '」，要釘選成常用點嗎？';
-        renderTabs(); toast('已定位至 ' + lb); loadAll(true);
+        renderTabs(true); toast('已定位至 ' + lb); loadAll(true);
       });
 
       /* 設定彈窗 */
@@ -3969,7 +4000,7 @@
         cities.push({ id: id, name: fn, lat: Number(p.lat.toFixed(5)), lon: Number(p.lon.toFixed(5)), elev: elev, town: p.town || '', county: p.county || '', pinned: false });
         setObj(K_CITIES, cities.filter(c => !c.pinned && c.id !== 'loc_current'));
         activeId = id; addM.classList.add('hidden'); document.getElementById('gpsName').value = '';
-        renderTabs(); toast('已釘選「' + fn + '」'); loadAll(true);
+        renderTabs(true); toast('已釘選「' + fn + '」'); loadAll(true);
       });
       async function doSearch() {
         const q = document.getElementById('searchInp').value.trim(), bx = document.getElementById('resList'); if (!q) return;
@@ -3992,7 +4023,7 @@
           cities.push({ id: id, name: p.name, lat: p.latitude, lon: p.longitude, elev: typeof p.elevation === 'number' ? Math.round(p.elevation) : null, county: p.admin1 || '', pinned: false });
           setObj(K_CITIES, cities.filter(c => !c.pinned && c.id !== 'loc_current'));
         }
-        activeId = id; addM.classList.add('hidden'); renderTabs(); loadAll(true);
+        activeId = id; addM.classList.add('hidden'); renderTabs(true); loadAll(true);
       });
 
       let tmr = null;
@@ -4172,6 +4203,7 @@
         clearTimeout(resizeT);
         resizeT = setTimeout(() => {
           syncCityLens(false);
+          ensureActiveTabVisible(false);
           if (curSceneName) drawSkyFx(curSceneName, true);
         }, 120);
       }, { passive: true });

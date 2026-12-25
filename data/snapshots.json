@@ -921,11 +921,11 @@
         "obsCount": 29
       },
       "2026-12-26": {
-        "maxDayRain": 2.5,
+        "maxDayRain": 3.5,
         "max1hRain": 3.0,
         "minTemp": 11.7,
         "maxTemp": 11.8,
-        "obsCount": 2
+        "obsCount": 3
       }
     },
     "banqiao": {
@@ -955,7 +955,7 @@
         "max1hRain": 0.5,
         "minTemp": 11.3,
         "maxTemp": 12.2,
-        "obsCount": 2
+        "obsCount": 3
       }
     }
   }

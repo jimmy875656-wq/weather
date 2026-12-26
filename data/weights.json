@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T23:32:48+08:00",
+  "updated_at": "2026-12-27T00:15:01+08:00",
   "last_snapshot_hour": "2026-12-23T18:00",
   "cities": {
     "sanxia": {
@@ -126,7 +126,7 @@
           "text": "[雲端] 12/26 14:00（6h前）實測無雨 → 日✓ 歐✗ 英✗ 德△ 美△"
         }
       ],
-      "pendingCount": 9,
+      "pendingCount": 11,
       "tempScores": {
         "jma": {
           "biasSum": -31.5528,
@@ -212,40 +212,40 @@
       },
       "longScores": {
         "jma": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 0.45,
+          "total": 1.0
         },
         "ecmwf": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 1.0,
+          "total": 1.0
         },
         "aifs": {
           "hits": 0.0,
           "total": 0.0
         },
         "ukmo": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 1.0,
+          "total": 1.0
         },
         "icon": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 1.0,
+          "total": 1.0
         },
         "gfs": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 1.0,
+          "total": 1.0
         }
       },
       "longTempScores": {
         "jma": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 0.05,
+          "absErrSum": 0.55,
+          "total": 1.0
         },
         "ecmwf": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 0.35,
+          "absErrSum": 0.45,
+          "total": 1.0
         },
         "aifs": {
           "biasSum": 0.0,
@@ -253,26 +253,33 @@
           "total": 0.0
         },
         "ukmo": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 0.65,
+          "absErrSum": 0.65,
+          "total": 1.0
         },
         "icon": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": -0.55,
+          "absErrSum": 0.55,
+          "total": 1.0
         },
         "gfs": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": -0.3,
+          "absErrSum": 0.3,
+          "total": 1.0
         }
       },
-      "longCount": 0,
-      "longTempCount": 0,
-      "longPendingCount": 8,
-      "longGradedTargets": {},
-      "longLogs": []
+      "longCount": 1,
+      "longTempCount": 1,
+      "longPendingCount": 7,
+      "longGradedTargets": {
+        "2026-12-26_D3": 1798301701204
+      },
+      "longLogs": [
+        {
+          "ts": 1798301701204,
+          "text": "[長線] 12/26（3天前）實測12.5mm 10°/12° → 日△ 歐✓ 英✓ 德✓ 美✓"
+        }
+      ]
     },
     "banqiao": {
       "scores": {
@@ -398,7 +405,7 @@
           "text": "[雲端] 12/26 11:00（6h前）實測無雨 → 日✓ 歐△ 英✗ 德✗ 美✗"
         }
       ],
-      "pendingCount": 9,
+      "pendingCount": 11,
       "tempScores": {
         "jma": {
           "biasSum": -19.5253,
@@ -484,40 +491,40 @@
       },
       "longScores": {
         "jma": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 0.45,
+          "total": 1.0
         },
         "ecmwf": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 0.45,
+          "total": 1.0
         },
         "aifs": {
           "hits": 0.0,
           "total": 0.0
         },
         "ukmo": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 1.0,
+          "total": 1.0
         },
         "icon": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 1.0,
+          "total": 1.0
         },
         "gfs": {
-          "hits": 0.0,
-          "total": 0.0
+          "hits": 1.0,
+          "total": 1.0
         }
       },
       "longTempScores": {
         "jma": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 0.65,
+          "absErrSum": 0.65,
+          "total": 1.0
         },
         "ecmwf": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 1.4,
+          "absErrSum": 1.4,
+          "total": 1.0
         },
         "aifs": {
           "biasSum": 0.0,
@@ -525,26 +532,33 @@
           "total": 0.0
         },
         "ukmo": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 0.6,
+          "absErrSum": 0.6,
+          "total": 1.0
         },
         "icon": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 0.25,
+          "absErrSum": 0.25,
+          "total": 1.0
         },
         "gfs": {
-          "biasSum": 0.0,
-          "absErrSum": 0.0,
-          "total": 0.0
+          "biasSum": 0.75,
+          "absErrSum": 0.75,
+          "total": 1.0
         }
       },
-      "longCount": 0,
-      "longTempCount": 0,
-      "longPendingCount": 8,
-      "longGradedTargets": {},
-      "longLogs": []
+      "longCount": 1,
+      "longTempCount": 1,
+      "longPendingCount": 7,
+      "longGradedTargets": {
+        "2026-12-26_D3": 1798301701204
+      },
+      "longLogs": [
+        {
+          "ts": 1798301701204,
+          "text": "[長線] 12/26（3天前）實測7.5mm 9°/12° → 日△ 歐△ 英✓ 德✓ 美✓"
+        }
+      ]
     }
   }
 }

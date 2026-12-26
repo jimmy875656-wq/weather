@@ -1012,7 +1012,7 @@
         "max1hRain": 0.0,
         "minTemp": 10.7,
         "maxTemp": 10.8,
-        "obsCount": 6
+        "obsCount": 7
       }
     },
     "banqiao": {
@@ -1049,7 +1049,7 @@
         "max1hRain": 0.0,
         "minTemp": 11.0,
         "maxTemp": 11.4,
-        "obsCount": 6
+        "obsCount": 7
       }
     }
   }

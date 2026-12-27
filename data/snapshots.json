@@ -1,52 +1,6 @@
 {
   "snaps": [
     {
-      "id": "sanxia_2026-12-28T07:00_6h",
-      "cityId": "sanxia",
-      "targetIso": "2026-12-28T07:00",
-      "targetMs": 1798412400000,
-      "lead": 6,
-      "preds": {
-        "jma": "dry",
-        "ecmwf": "dry",
-        "aifs": "dry",
-        "ukmo": "dry",
-        "icon": "dry",
-        "gfs": "dry"
-      },
-      "temps": {
-        "jma": 10.4,
-        "ecmwf": 11.5,
-        "ukmo": 10.6,
-        "icon": 10.8,
-        "gfs": 10.3
-      },
-      "graded": false
-    },
-    {
-      "id": "banqiao_2026-12-28T07:00_6h",
-      "cityId": "banqiao",
-      "targetIso": "2026-12-28T07:00",
-      "targetMs": 1798412400000,
-      "lead": 6,
-      "preds": {
-        "jma": "dry",
-        "ecmwf": "dry",
-        "aifs": "dry",
-        "ukmo": "dry",
-        "icon": "dry",
-        "gfs": "dry"
-      },
-      "temps": {
-        "jma": 11.0,
-        "ecmwf": 11.5,
-        "ukmo": 10.5,
-        "icon": 11.3,
-        "gfs": 11.8
-      },
-      "graded": false
-    },
-    {
       "id": "sanxia_2026-12-28T08:00_6h",
       "cityId": "sanxia",
       "targetIso": "2026-12-28T08:00",
@@ -139,29 +93,6 @@
       "graded": false
     },
     {
-      "id": "sanxia_2026-12-28T07:00_3h",
-      "cityId": "sanxia",
-      "targetIso": "2026-12-28T07:00",
-      "targetMs": 1798412400000,
-      "lead": 3,
-      "preds": {
-        "jma": "dry",
-        "ecmwf": "dry",
-        "aifs": "dry",
-        "ukmo": "dry",
-        "icon": "dry",
-        "gfs": "dry"
-      },
-      "temps": {
-        "jma": 10.9,
-        "ecmwf": 11.6,
-        "ukmo": 11.7,
-        "icon": 10.9,
-        "gfs": 10.3
-      },
-      "graded": false
-    },
-    {
       "id": "sanxia_2026-12-28T10:00_6h",
       "cityId": "sanxia",
       "targetIso": "2026-12-28T10:00",
@@ -181,29 +112,6 @@
         "ukmo": 16.4,
         "icon": 16.0,
         "gfs": 16.9
-      },
-      "graded": false
-    },
-    {
-      "id": "banqiao_2026-12-28T07:00_3h",
-      "cityId": "banqiao",
-      "targetIso": "2026-12-28T07:00",
-      "targetMs": 1798412400000,
-      "lead": 3,
-      "preds": {
-        "jma": "dry",
-        "ecmwf": "dry",
-        "aifs": "dry",
-        "ukmo": "dry",
-        "icon": "dry",
-        "gfs": "dry"
-      },
-      "temps": {
-        "jma": 11.6,
-        "ecmwf": 11.7,
-        "ukmo": 11.2,
-        "icon": 11.3,
-        "gfs": 11.7
       },
       "graded": false
     },
@@ -1191,7 +1099,7 @@
         "max1hRain": 0.0,
         "minTemp": 12.6,
         "maxTemp": 13.2,
-        "obsCount": 12
+        "obsCount": 13
       }
     },
     "banqiao": {
@@ -1235,7 +1143,7 @@
         "max1hRain": 0.0,
         "minTemp": 12.5,
         "maxTemp": 13.2,
-        "obsCount": 12
+        "obsCount": 13
       }
     }
   }

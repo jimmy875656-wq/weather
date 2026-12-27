@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:19:37+08:00",
+  "updated_at": "2026-12-27T12:19:37+08:00",
   "last_snapshot_hour": "2026-12-23T18:00",
   "cities": {
     "sanxia": {
@@ -31,6 +31,7 @@
       },
       "autoCount": 75,
       "gradedTargets": {
+        "2026-12-27T11": 1798345177292,
         "2026-12-27T10": 1798338481390,
         "2026-12-27T09": 1798335779336,
         "2026-12-27T08": 1798332140171,
@@ -89,8 +90,7 @@
         "2026-12-25T03": 1798141202544,
         "2026-12-25T02": 1798138640294,
         "2026-12-25T01": 1798133095071,
-        "2026-12-25T00": 1798130454371,
-        "2026-12-24T23": 1798127794419
+        "2026-12-25T00": 1798130454371
       },
       "logs": [
         {
@@ -129,37 +129,37 @@
       "pendingCount": 11,
       "tempScores": {
         "jma": {
-          "biasSum": -37.5967,
-          "absErrSum": 46.5881,
-          "total": 31.954
+          "biasSum": -35.4688,
+          "absErrSum": 46.1905,
+          "total": 31.9954
         },
         "ecmwf": {
-          "biasSum": -27.7551,
-          "absErrSum": 37.1609,
-          "total": 31.954
+          "biasSum": -26.3224,
+          "absErrSum": 36.6461,
+          "total": 31.9954
         },
         "ukmo": {
-          "biasSum": -18.7343,
-          "absErrSum": 23.916,
-          "total": 31.954
+          "biasSum": -18.2723,
+          "absErrSum": 23.2985,
+          "total": 31.9954
         },
         "icon": {
-          "biasSum": -27.3406,
-          "absErrSum": 35.7106,
-          "total": 31.954
+          "biasSum": -27.5204,
+          "absErrSum": 35.6393,
+          "total": 31.9954
         },
         "gfs": {
-          "biasSum": -34.6629,
-          "absErrSum": 40.3139,
-          "total": 31.954
+          "biasSum": -33.723,
+          "absErrSum": 39.2045,
+          "total": 31.9954
         },
         "aifs": {
           "biasSum": -0.0016,
           "absErrSum": 0.0016,
-          "total": 0.0041
+          "total": 0.004
         }
       },
-      "tempCount": 165,
+      "tempCount": 166,
       "tempGradedTargets": {
         "2026-12-21T18:00": 1797852564932,
         "2026-12-21T19:00": 1797852564932,
@@ -270,7 +270,7 @@
       },
       "longCount": 1,
       "longTempCount": 1,
-      "longPendingCount": 7,
+      "longPendingCount": 9,
       "longGradedTargets": {
         "2026-12-26_D3": 1798301701204
       },
@@ -310,6 +310,7 @@
       },
       "autoCount": 71,
       "gradedTargets": {
+        "2026-12-27T11": 1798345177292,
         "2026-12-27T10": 1798338481390,
         "2026-12-27T09": 1798335779336,
         "2026-12-27T08": 1798332140171,
@@ -368,8 +369,7 @@
         "2026-12-25T03": 1798141202544,
         "2026-12-25T02": 1798138640294,
         "2026-12-25T01": 1798133095071,
-        "2026-12-25T00": 1798130454371,
-        "2026-12-24T23": 1798127794419
+        "2026-12-25T00": 1798130454371
       },
       "logs": [
         {
@@ -408,29 +408,29 @@
       "pendingCount": 11,
       "tempScores": {
         "jma": {
-          "biasSum": -24.6995,
-          "absErrSum": 39.5389,
-          "total": 31.954
+          "biasSum": -23.1585,
+          "absErrSum": 39.1527,
+          "total": 31.9954
         },
         "ecmwf": {
-          "biasSum": -15.1228,
-          "absErrSum": 36.5269,
-          "total": 31.954
+          "biasSum": -13.8691,
+          "absErrSum": 36.2311,
+          "total": 31.9954
         },
         "ukmo": {
-          "biasSum": -29.4083,
-          "absErrSum": 32.1379,
-          "total": 31.954
+          "biasSum": -28.5261,
+          "absErrSum": 31.1738,
+          "total": 31.9954
         },
         "icon": {
-          "biasSum": -21.8231,
-          "absErrSum": 36.3007,
-          "total": 31.954
+          "biasSum": -22.1684,
+          "absErrSum": 36.2117,
+          "total": 31.9954
         },
         "gfs": {
-          "biasSum": -14.8405,
-          "absErrSum": 29.0706,
-          "total": 31.954
+          "biasSum": -14.0953,
+          "absErrSum": 28.4985,
+          "total": 31.9954
         },
         "aifs": {
           "biasSum": 0.0,
@@ -438,7 +438,7 @@
           "total": 0.0
         }
       },
-      "tempCount": 165,
+      "tempCount": 166,
       "tempGradedTargets": {
         "2026-12-21T18:00": 1797852564932,
         "2026-12-21T19:00": 1797852564932,
@@ -549,7 +549,7 @@
       },
       "longCount": 1,
       "longTempCount": 1,
-      "longPendingCount": 7,
+      "longPendingCount": 9,
       "longGradedTargets": {
         "2026-12-26_D3": 1798301701204
       },

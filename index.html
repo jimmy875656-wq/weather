@@ -1808,7 +1808,7 @@
       let activeId = cities.some(c => c.id === savedLastId) ? savedLastId : 'sanxia';
       let autoLocatedCityId = null, userManualCity = false;
       let hubTab = 'models', radarSub = 'windy', learnSub = 'short', radarResetSeq = 0, previewFog = null;
-      let wxCache = {}, cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' };
+      let wxCache = {}, cwaCache = { ts: 0, wxTs: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' };
       let fc3Cache = {}, fc7Cache = {}, prefRoute = null, radarCorridor = false, lastGps = null, lastRefreshTs = 0, resetArmed = false;
       let cloudRadar = null, cloudWeights = null, liveWarnings = {}, currentActiveWarns = [], aqiCache = {}, currentAqi = null;
       let previewScene = 'auto', lastLiveAtmo = 'cloudy-night', lastLiveFog = false;
@@ -2400,8 +2400,10 @@
           const g = parseFloat(we.GustInfo && we.GustInfo.PeakGustSpeed);
           const wx = typeof we.Weather === 'string' && we.Weather !== '-99' ? we.Weather.trim() : '';
           if (isNaN(t) || t < -40 || t > 55) return;
+          const obsStr = (st.ObsTime && st.ObsTime.DateTime) || '';
+          const obsMs = Date.parse(obsStr);
           out.push({
-            name: st.StationName || '氣象站', obs: (st.ObsTime && st.ObsTime.DateTime) || '',
+            name: st.StationName || '氣象站', obs: obsStr, obsMs: isNaN(obsMs) ? 0 : obsMs,
             lat: pos.lat, lon: pos.lon, temp: t,
             hum: (!isNaN(h) && h >= 0 && h <= 100) ? Math.round(h) : null,
             windSpeed: (!isNaN(ws) && ws >= 0 && ws < 90) ? ws : null,
@@ -2517,9 +2519,20 @@
         }
       }
 
+      function mergeWxLists(lists) {
+        const byName = new Map();
+        lists.forEach(arr => {
+          (arr || []).forEach(st => {
+            const prev = byName.get(st.name);
+            if (!prev || (st.obsMs || 0) >= (prev.obsMs || 0)) byName.set(st.name, st);
+          });
+        });
+        return Array.from(byName.values());
+      }
+
       async function fetchCwa(force) {
         const key = getCwaKey();
-        if (!key) { cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' }; return; }
+        if (!key) { cwaCache = { ts: 0, wxTs: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' }; cwaSumCache = {}; upwindCache = {}; return; }
         const cur = cities.find(c => c.id === activeId) || cities[0];
         if (!force && cwaCache.ok && (Date.now() - cwaCache.ts) < LIVE_TTL) { fetchCwaForecasts(cur, false); return; }
 
@@ -2527,23 +2540,56 @@
         const enc = encodeURIComponent(key);
         const rUrl = 'https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0002-001?Authorization=' + enc + '&format=JSON';
         const wUrl = 'https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0001-001?Authorization=' + enc + '&format=JSON';
+        const w3Url = 'https://opendata.cwa.gov.tw/api/v1/rest/datastore/O-A0003-001?Authorization=' + enc + '&format=JSON';
+
+        const fetchWxAll = () => Promise.allSettled([fetchCwaBest(wUrl), fetchCwaBest(w3Url)]).then(rs => {
+          const lists = [];
+          rs.forEach(r => { if (r.status === 'fulfilled' && r.value && r.value.data) lists.push(parseWx(r.value.data)); });
+          return mergeWxLists(lists);
+        });
 
         try {
-          const rRes = await fetchCwaBest(rUrl);
+          /* 若已鎖定直連或最佳代理，雨量與測溫同步並發，避免先閃舊氣溫再更新 */
+          let rRes, preWx = null;
+          if (prefRoute) {
+            const [rr, wxList] = await Promise.all([fetchCwaBest(rUrl), fetchWxAll().catch(() => [])]);
+            rRes = rr;
+            if (wxList && wxList.length) preWx = wxList;
+          } else {
+            rRes = await fetchCwaBest(rUrl);
+          }
           const rl = parseRain(rRes.data);
           if (!rl.length) throw new Error('EMPTY');
-          cwaCache = { ts: Date.now(), rain: rl, wx: cwaCache.wx || [], ok: true, loading: false, route: rRes.label, err: '' };
+          const nowTs = Date.now();
+          cwaCache = {
+            ts: nowTs,
+            wxTs: preWx ? nowTs : (cwaCache.wxTs || 0),
+            rain: rl,
+            wx: preWx || cwaCache.wx || [],
+            ok: true, loading: false, route: rRes.label, err: ''
+          };
+          cwaSumCache = {};
+          upwindCache = {};
+          if (preWx) {
+            const g = gradeSnapshots(); if (g > 0) toast('自動批改 ' + g + ' 筆歷史預報，權重已更新');
+          }
           renderAll();
 
-          fetchCwaBest(wUrl).then(wRes => {
-            const wl = parseWx(wRes.data);
-            if (wl.length) cwaCache.wx = wl;
-            const g = gradeSnapshots(); if (g > 0) toast('自動批改 ' + g + ' 筆歷史預報，權重已更新');
-            renderAll();
-          }).catch(() => {
-            const g = gradeSnapshots(); if (g > 0) toast('自動批改 ' + g + ' 筆歷史預報，權重已更新');
-            renderAll();
-          });
+          if (!preWx) {
+            fetchWxAll().then(wl => {
+              if (wl.length) {
+                cwaCache.wx = wl;
+                cwaCache.wxTs = Date.now();
+                cwaSumCache = {};
+                upwindCache = {};
+              }
+              const g = gradeSnapshots(); if (g > 0) toast('自動批改 ' + g + ' 筆歷史預報，權重已更新');
+              renderAll();
+            }).catch(() => {
+              const g = gradeSnapshots(); if (g > 0) toast('自動批改 ' + g + ' 筆歷史預報，權重已更新');
+              renderAll();
+            });
+          }
           fetchCwaForecasts(cur, force);
           fetchCwaBest('https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0033-001?Authorization=' + enc + '&format=JSON')
             .then(wRes => {
@@ -2557,14 +2603,17 @@
             }).catch(() => {});
         } catch (err) {
           const msg = (err && (err.isAuth || err.httpStatus === 401)) ? '授權碼無效 (401)' : '氣象署連線忙碌，請點重試';
-          cwaCache = { ts: Date.now(), rain: [], wx: [], ok: false, loading: false, route: '', err: msg };
+          cwaCache = { ts: Date.now(), wxTs: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: msg };
+          cwaSumCache = {};
+          upwindCache = {};
           renderAll();
         }
       }
 
       function getCwaSummary(city) {
         if (!cwaCache.ok || !city) return null;
-        const cKey = cwaCache.ts + '|' + cwaCache.wx.length + '|' + city.id + '|' + city.lat.toFixed(4) + '|' + city.lon.toFixed(4);
+        const nowMs = Date.now();
+        const cKey = cwaCache.ts + '|' + (cwaCache.wxTs || 0) + '|' + cwaCache.wx.length + '|' + Math.floor(nowMs / 300000) + '|' + city.id + '|' + city.lat.toFixed(4) + '|' + city.lon.toFixed(4);
         if (cwaSumCache[cKey] !== undefined) return cwaSumCache[cKey];
 
         /* O(N) 快速篩選最近 3 座雨量站（免排序全台 1,000+ 測站，速度快 10 倍） */
@@ -2593,10 +2642,12 @@
           if ((s.p3h || 0) > max3h) max3h = s.p3h || 0;
           if ((s.pDay || 0) > maxDay) maxDay = s.pDay || 0;
         }
+        /* 僅採用 75 分鐘內仍在正常回報的測站，避開故障卡死或斷線殘留的舊氣溫 */
         let nWx = null, bestWxDist = 12.001;
         for (let i = 0; i < cwaCache.wx.length; i++) {
           const st = cwaCache.wx[i];
           if (Math.abs(st.lat - city.lat) > 0.14 || Math.abs(st.lon - city.lon) > 0.15) continue;
+          if (st.obsMs && (nowMs - st.obsMs) > 75 * 60000) continue;
           const dist = haversineKm(city.lat, city.lon, st.lat, st.lon);
           if (dist < bestWxDist) { bestWxDist = dist; nWx = { st: st, dist: dist }; }
         }
@@ -2614,10 +2665,12 @@
           status = 'recent';
           intensity = 'recent';
         }
+        const wxObs = (nWx && nWx.st && nWx.st.obs) ? nWx.st.obs.slice(11, 16) : '';
+        const wxObsMs = (nWx && nWx.st && nWx.st.obsMs) ? nWx.st.obsMs : 0;
         const res = {
           status: status, intensity: intensity, max10: max10, max1h: max1h, max3h: max3h, maxDay: maxDay,
           wetStName: wetStName || use[0].st.name, wxReportsRain: wxReportsRain, wxReportsStorm: wxReportsStorm,
-          obs: (use[0].st.obs || '').slice(11, 16), stations: use, nearestWx: nWx
+          obs: (use[0].st.obs || '').slice(11, 16), wxObs: wxObs, wxObsMs: wxObsMs, stations: use, nearestWx: nWx
         };
         if (Object.keys(cwaSumCache).length > 16) cwaSumCache = {};
         cwaSumCache[cKey] = res;
@@ -3096,11 +3149,12 @@
         const wx = (cwa && cwa.nearestWx) ? cwa.nearestWx.st : null;
         let tempBias = 0;
         if (wx && typeof wx.temp === 'number' && cons.hourly.length) {
-          const wxObsMs = Date.parse(wx.obs || '');
-          const wxFresh = isNaN(wxObsMs) || (Date.now() - wxObsMs) <= 95 * 60000;
-          if (wxFresh) {
-            const rawDiff = wx.temp - (typeof cons.hourly[0].rawTemp === 'number' ? cons.hourly[0].rawTemp : cons.hourly[0].temp);
-            tempBias = Math.max(-4.0, Math.min(4.0, rawDiff));
+          const wxObsMs = wx.obsMs || Date.parse(wx.obs || '');
+          const ageMin = !isNaN(wxObsMs) && wxObsMs > 0 ? ((Date.now() - wxObsMs) / 60000) : 999;
+          if (ageMin >= -10 && ageMin <= 65) {
+            const freshK = ageMin <= 20 ? 1.0 : Math.max(0.35, 1.0 - (ageMin - 20) / 65);
+            const rawDiff = (wx.temp - (typeof cons.hourly[0].rawTemp === 'number' ? cons.hourly[0].rawTemp : cons.hourly[0].temp)) * freshK;
+            tempBias = Math.max(-3.0, Math.min(3.0, rawDiff));
           }
         }
         const hourly = cons.hourly.map((h, idx) => {
@@ -3410,14 +3464,17 @@
           aqEl.textContent = 'AQI ' + currentAqi.aqi + (isBad ? ' · 空品不良' : ' · 敏感警示');
         } else aqEl.className = 'aqi-pill hidden';
 
-        /* 4. 實測來源 + 同步城市膠囊 */
-        const isStale = ((Date.now() - b.ts) > 20 * 60000) || (cwaCache.ok && (Date.now() - cwaCache.ts) > 20 * 60000);
+        /* 4. 實測來源 + 同步城市膠囊（改顯示氣溫測站本身的觀測時間，不再拿雨量站時間冒充） */
+        const wxAgeMin = (cwa && cwa.wxObsMs) ? Math.max(0, Math.round((Date.now() - cwa.wxObsMs) / 60000)) : 0;
+        const isStale = ((Date.now() - b.ts) > 20 * 60000) || (cwaCache.ok && (Date.now() - cwaCache.ts) > 20 * 60000) || (!!wx && wxAgeMin > 45);
         const srcEl = document.getElementById('heroSrc');
-        if (cwa) {
-          const stName = wx ? wx.name : cwa.stations[0].st.name;
-          const dist = wx ? cwa.nearestWx.dist.toFixed(1) : cwa.stations[0].dist.toFixed(1);
-          const obsTag = cwa.obs ? (cwa.obs + ' 觀測') : (fmt24(b.ts) + ' 更新');
-          srcEl.innerHTML = '<span class="live-dot' + (isStale ? ' stale' : '') + '"></span><span>' + esc(stName) + ' ' + dist + 'km · ' + obsTag + (isStale ? ' · 久未更新' : '') + '</span>';
+        if (cwa && wx) {
+          const dist = cwa.nearestWx.dist.toFixed(1);
+          const obsTag = cwa.wxObs ? (cwa.wxObs + ' 觀測') : (cwa.obs ? (cwa.obs + ' 觀測') : (fmt24(b.ts) + ' 更新'));
+          srcEl.innerHTML = '<span class="live-dot' + (isStale ? ' stale' : '') + '"></span><span>' + esc(wx.name) + ' ' + dist + 'km · ' + obsTag + (wxAgeMin > 45 ? ' · 測站稍舊' : (isStale ? ' · 久未更新' : '')) + '</span>';
+        } else if (cwa) {
+          const obsTag = cwa.obs ? ('雨量 ' + cwa.obs) : (fmt24(b.ts) + ' 更新');
+          srcEl.innerHTML = '<span class="live-dot model"></span><span>模型測溫 · ' + esc(cwa.stations[0].st.name) + ' ' + obsTag + '</span>';
         } else {
           srcEl.innerHTML = '<span class="live-dot model"></span><span>5–13km 物理＋AI · ' + relTime(b.ts) + '</span>';
         }
@@ -3758,7 +3815,7 @@
         document.getElementById('footer').innerHTML =
           '<span><i class="fdot ' + (okN >= 5 ? 'ok' : 'load') + '"></i>' + okN + '/' + MODELS.length + ' 模型' + (hasAi ? '(含AI)' : '') + '</span>' +
           '<span>·</span><span><i class="fdot ' + fCwa + '"></i>' + (!hasK ? '氣象署未設' : (cwaCache.ok ? ('氣象署' + cwaCache.route) : '氣象署連線中')) + '</span>' +
-          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v58.2 膠囊視角對齊版</span>' +
+          '<span>·</span><span>' + (upwind ? ('上風' + upwind.compass + '監控中') : '門檻 ≥0.2mm') + ' · v58.3 即時測溫修正版</span>' +
           '<button class="footer-pv-btn" id="btnFooterPv" type="button">天幕預覽</button>';
       }
 
@@ -3978,7 +4035,7 @@
         if (cwaCache.ok) toast('氣象署連線成功！');
       });
       document.getElementById('btnDelCwa').addEventListener('click', () => {
-        setStr(K_CWA, ''); prefRoute = null; cwaCache = { ts: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' }; fc3Cache = {}; fc7Cache = {};
+        setStr(K_CWA, ''); prefRoute = null; cwaCache = { ts: 0, wxTs: 0, rain: [], wx: [], ok: false, loading: false, route: '', err: '' }; cwaSumCache = {}; upwindCache = {}; fc3Cache = {}; fc7Cache = {};
         cwaM.classList.add('hidden'); renderAll(); toast('已移除授權碼');
       });
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T09:55:39+08:00",
+  "updated_at": "2027-01-01T17:22:20+08:00",
   "last_snapshot_hour": "2026-12-23T18:00",
   "cities": {
     "sanxia": {
@@ -126,7 +126,7 @@
           "text": "[雲端] 12/30 13:00（6h前）實測無雨 → 日✓ 歐✗ 英△ 德✓ 美△"
         }
       ],
-      "pendingCount": 3,
+      "pendingCount": 2,
       "tempScores": {
         "jma": {
           "biasSum": 9.3653,
@@ -270,7 +270,7 @@
       },
       "longCount": 6,
       "longTempCount": 8,
-      "longPendingCount": 8,
+      "longPendingCount": 10,
       "longGradedTargets": {
         "2026-12-26_D3": 1798301701204,
         "2026-12-27_D3": 1798388147650,
@@ -434,7 +434,7 @@
           "text": "[雲端] 12/30 12:00（6h前）實測無雨 → 日✓ 歐✓ 英△ 德✓ 美✓"
         }
       ],
-      "pendingCount": 3,
+      "pendingCount": 2,
       "tempScores": {
         "jma": {
           "biasSum": 32.2579,
@@ -578,7 +578,7 @@
       },
       "longCount": 6,
       "longTempCount": 8,
-      "longPendingCount": 8,
+      "longPendingCount": 10,
       "longGradedTargets": {
         "2026-12-26_D3": 1798301701204,
         "2026-12-27_D3": 1798388147650,
